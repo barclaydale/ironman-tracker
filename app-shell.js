@@ -174,12 +174,15 @@ async function syncWorkouts(force) {
     return;
   }
   const { events, remove } = rpIntervalsEvents(localDate(), IV_DAYS);
-  const hash = hashStr(JSON.stringify([events, remove]));
+  const thresholdPace = rpSpeed('T', rpVdotOn(localDate())) / 60; // m/s
+  const hash = hashStr(JSON.stringify([events, remove, thresholdPace.toFixed(2)]));
   if (!force && localStorage.getItem(IV_SENT_KEY) === hash) return;
   try {
-    const r = await api('intervals', { method: 'POST', body: JSON.stringify({ events, remove }) });
+    const r = await api('intervals', { method: 'POST', body: JSON.stringify({ events, remove, thresholdPace }) });
     localStorage.setItem(IV_SENT_KEY, hash);
-    if (force) shellToast(`Sent ${r.upserted} run${r.upserted === 1 ? '' : 's'} to Intervals.icu → Garmin`);
+    if (r.threshold === 'failed')
+      shellToast(`Sent ${r.upserted} runs, but couldn't set your threshold pace — set Run threshold pace in Intervals.icu (${rpFmtPace(thresholdPace * 60)}) or pace targets won't reach the watch`);
+    else if (force) shellToast(`Sent ${r.upserted} run${r.upserted === 1 ? '' : 's'} to Intervals.icu → Garmin${r.threshold === 'set' ? ' · threshold pace updated' : ''}`);
   } catch (e) {
     if (force) shellToast('Garmin sync failed: ' + e.message);
   }
