@@ -61,13 +61,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "coach": "Easy, conversational effort. Rebuilding run volume after IRONMAN Florida — finish feeling like you could keep going."
   },
   {
-   "d": "2026-12-02",
-   "t": "mob",
-   "title": "Roll out + stretch",
-   "min": 10,
-   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
    "d": "2026-12-03",
    "t": "run",
    "title": "Easy 3 mi",
@@ -85,13 +78,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "coach": "Easy, conversational effort. Rebuilding run volume after IRONMAN Florida — finish feeling like you could keep going."
   },
   {
-   "d": "2026-12-03",
-   "t": "mob",
-   "title": "Roll out + stretch",
-   "min": 10,
-   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
    "d": "2026-12-04",
    "t": "run",
    "title": "Easy 4 mi",
@@ -107,13 +93,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ],
    "sub": "Easy · rebuilding after IMFL",
    "coach": "Easy, conversational effort. Rebuilding run volume after IRONMAN Florida — finish feeling like you could keep going."
-  },
-  {
-   "d": "2026-12-04",
-   "t": "mob",
-   "title": "Roll out + stretch",
-   "min": 10,
-   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
   },
   {
    "d": "2026-12-05",
