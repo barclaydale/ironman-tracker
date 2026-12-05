@@ -169,7 +169,7 @@ const RP_RACES = [
   { meters: 21097.5, label: 'Half marathon', w: 5 },
 ];
 const RP_HALF_LIFE = 28; // days: older evidence fades
-let rpCalCache = { key: '', cal: null };
+const rpCalCache = new Map();
 // How much a run's overall average says about fitness: easy pace is loose, paced work tighter
 function rpSignal(segs) {
   let all = 0,
@@ -243,14 +243,16 @@ function rpEvidence() {
   });
   return out;
 }
-function rpCalibration() {
+// asOf: only what had been logged by that date, aged from it (the fitness chart)
+function rpCalibration(asOf) {
   const plan = RUN_PLAN;
-  const today = localDate();
+  const today = asOf || localDate();
   const logKey = PLAN.filter((s) => s.type === 'run' && completions[s.id]).map((s) => s.id + JSON.stringify(completions[s.id]) + effectiveDate(s)).join('|');
   const custKey = Object.values(customWorkouts).filter((w) => w.type === 'run' && w.done).map((w) => [w.date, w.distance, w.duration].join()).join('|');
-  const key = [logKey, custKey, plan.startMarathon, GOAL, today].join('#');
-  if (rpCalCache.key === key) return rpCalCache.cal;
-  const pts = rpEvidence().map((p) => {
+  const key = [logKey, custKey, plan.startMarathon, GOAL, today, !!asOf].join('#');
+  if (rpCalCache.has(key)) return rpCalCache.get(key);
+  const evidence = asOf ? rpEvidence().filter((p) => p.date <= asOf) : rpEvidence();
+  const pts = evidence.map((p) => {
     const age = Math.max(0, (new Date(today) - new Date(p.date)) / 864e5);
     return { ...p, delta: p.v - rpPlannedVdot(plan, p.date), wt: p.w * Math.pow(0.5, age / RP_HALF_LIFE) };
   });
@@ -261,7 +263,8 @@ function rpCalibration() {
   // Shrink toward the plan while evidence is thin (total weight under ~1 key session)
   const offset = mean * (wsum / (wsum + 2));
   const cal = { offset: Math.max(-8, Math.min(8, offset)), runs: new Set(pts.map((p) => p.s)).size, points: pts, wsum, spread, shortShare };
-  rpCalCache = { key, cal };
+  if (rpCalCache.size > 60) rpCalCache.clear();
+  rpCalCache.set(key, cal);
   return cal;
 }
 
@@ -284,6 +287,31 @@ function rpProjection() {
   const at = (v) => rpRaceMinutes(v, 42195) * endurance;
   const mid = at(vRace);
   return { mid, lo: Math.min(at(vRace + sigma), mid - 2.5), hi: Math.max(at(vRace - sigma), mid + 2.5), vRace, peak, endurance, cal };
+}
+// Marathon-equivalent fitness per training week: what the plan expects, what
+// your logs said at the end of each week so far, and each logged result
+function rpFitnessSeries() {
+  const plan = RUN_PLAN;
+  const today = localDate();
+  const marathon = (v) => rpRaceMinutes(v, 42195);
+  const weekOf = (date) => Math.floor(Math.round((new Date(date + 'T12:00:00') - new Date(EVENT.startDate + 'T12:00:00')) / 864e5) / 7) + 1;
+  const weeks = [];
+  for (let wk = 1; wk <= TRAINING_WEEKS; wk++) {
+    const startD = addDays(EVENT.startDate, (wk - 1) * 7);
+    const endD = [addDays(startD, 6), plan.raceDate].sort()[0];
+    const asOf = [endD, today].sort()[0];
+    weeks.push({
+      wk,
+      plan: marathon(rpPlannedVdot(plan, endD)),
+      you: startD <= today ? marathon(rpPlannedVdot(plan, asOf) + rpCalibration(asOf).offset) : null,
+      results: [],
+    });
+  }
+  rpCalibration().points.forEach((p) => {
+    const w = weeks[weekOf(p.date) - 1];
+    if (w) w.results.push({ min: marathon(p.v), w: p.w, label: p.label, title: p.s.title || '' });
+  });
+  return { weeks, goal: goalMinutesFor(GOAL || plan.goal) };
 }
 function rpFmtHms(min, secs) {
   const t = Math.round(min * 60),
@@ -479,7 +507,7 @@ function rpKnownText(s) {
   return s.known.mi ? s.known.mi + ' mi' : (s.known.km / 1.609344).toFixed(1) + ' mi (' + s.known.km + ' km)';
 }
 function rpEstText(s, est) {
-  return s.known.min ? '≈' + rpFmtMi(est.meters) : '≈' + rpFmtMin(est.min);
+  return s.known.min ? '≈' + rpFmtMi(est.meters) : '≈' + rpFmtMin(Math.round(est.min));
 }
 function rpCardLine(s) {
   const est = rpEstimate(s);

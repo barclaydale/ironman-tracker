@@ -8409,6 +8409,7 @@
         time: 'Training Time by Week',
         pacing: 'Pace per Session',
         speed: 'Speed by Week',
+        fitness: 'Marathon Fitness by Week',
         'breakdown-dist': 'Distance Breakdown',
         'breakdown-time': 'Time Breakdown',
       };
@@ -8418,6 +8419,7 @@
         if (ov && ov.style.display !== 'none') drawChart();
       }
       function openChartModal() {
+        document.getElementById('ctype-fitness').hidden = !RUN_PLAN; // personal run plans only
         ['swim', 'bike', 'run', 'total'].forEach((d) => {
           if (!CHART_DISCS.includes(d)) document.getElementById('cdisc-' + d).style.display = 'none';
         });
@@ -8449,8 +8451,8 @@
         document.getElementById('donut-body').style.display = isBreakdown ? 'flex' : 'none';
         const discGrp = document.querySelector('.chart-disc-grp');
         const sep = document.querySelector('.chart-ctrl-sep');
-        if (discGrp) discGrp.style.display = isBreakdown ? 'none' : '';
-        if (sep) sep.style.display = isBreakdown ? 'none' : '';
+        if (discGrp) discGrp.style.display = isBreakdown || type === 'fitness' ? 'none' : '';
+        if (sep) sep.style.display = isBreakdown || type === 'fitness' ? 'none' : '';
 
         const totBtn = document.getElementById('cdisc-total');
         if (totBtn)
@@ -8634,6 +8636,7 @@
           'volume',
           'cumulative',
           'time',
+          'fitness',
         ];
         if (!hoverable.includes(chartType)) return;
         const canvas = document.getElementById('chart-canvas');
@@ -8645,7 +8648,8 @@
         const useXSnap =
           chartType === 'volume' ||
           chartType === 'cumulative' ||
-          chartType === 'time';
+          chartType === 'time' ||
+          chartType === 'fitness';
         let best = null,
           bestD = useXSnap ? 40 : 18;
         _scatterPts.forEach((p) => {
@@ -8665,7 +8669,17 @@
               minimumFractionDigits: 1,
               maximumFractionDigits: 1,
             });
-          if (best.isVolume) {
+          if (best.isFitness) {
+            const hm = (m) => Math.floor(Math.round(m) / 60) + ':' + String(Math.round(m) % 60).padStart(2, '0');
+            const lines = [`<span style="color:var(--muted)">Plan</span>  ${hm(best.plan)}`];
+            if (best.you != null) {
+              const d = Math.round(best.you - best.plan);
+              const c = d <= 0 ? '#2FC87A' : d <= 3 ? '#fbbf24' : '#E8002D';
+              lines.unshift(`<span style="color:${CHART_COLORS.run};font-weight:700">You</span>  ${hm(best.you)} <span style="color:${c};font-size:10px">${d === 0 ? 'on plan' : Math.abs(d) + ' min ' + (d < 0 ? 'ahead' : 'behind')}</span>`);
+            }
+            best.results.forEach((r) => lines.push(`<span style="color:var(--muted);font-size:10px">${esc(r.title)} · ${esc(r.label)} → ${hm(r.min)}</span>`));
+            html = `<b>Week ${best.wk}</b> <span style="color:var(--muted);font-size:11px">marathon equivalent · goal ${hm(best.goal)}</span><br>${lines.join('<br>')}`;
+          } else if (best.isVolume) {
             const label = chartType === 'volume' ? 'this week' : 'cumulative';
             const sections = [];
             ['swim', 'bike', 'run', 'total'].forEach((d) => {
@@ -8909,6 +8923,157 @@
           ctx.rotate(-Math.PI / 2);
           ctx.fillText(yLabel, 0, 0);
           ctx.restore();
+        }
+
+        // ── MARATHON FITNESS BY WEEK (personal run plans) ──
+        // y = marathon-equivalent time, faster at the top
+        if (chartType === 'fitness') {
+          _scatterPts = [];
+          const fs = rpFitnessSeries();
+          const xMax = fs.weeks.length;
+          const all = [fs.goal];
+          fs.weeks.forEach((w) => {
+            all.push(w.plan);
+            if (w.you != null) all.push(w.you);
+            w.results.forEach((r) => all.push(r.min));
+          });
+          const step = Math.max(...all) - Math.min(...all) > 40 ? 10 : 5;
+          const lo = Math.floor((Math.min(...all) - 2) / step) * step;
+          const hi = Math.ceil((Math.max(...all) + 2) / step) * step;
+          const tx = (wk) => PL + ((wk - 1) / Math.max(xMax - 1, 1)) * CW;
+          const ty = (m) => PT + CH * ((m - lo) / (hi - lo));
+          const hm = (m) => Math.floor(Math.round(m) / 60) + ':' + String(Math.round(m) % 60).padStart(2, '0');
+          // grid + y labels
+          ctx.font = FN;
+          ctx.textAlign = 'right';
+          for (let m = lo; m <= hi; m += step) {
+            ctx.strokeStyle = gridC;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(PL, ty(m));
+            ctx.lineTo(PL + CW, ty(m));
+            ctx.stroke();
+            ctx.fillStyle = numC;
+            ctx.fillText(hm(m), PL - 8, ty(m) + 5);
+          }
+          // x ticks + labels
+          const xStep = weekStep(xMax);
+          ctx.textAlign = 'center';
+          for (let wk = 1; wk <= xMax; wk++) {
+            if (wk !== 1 && wk !== xMax && wk % xStep) continue;
+            if (wk === xMax && xMax % xStep && xMax - Math.floor(xMax / xStep) * xStep < xStep * 0.75) continue;
+            ctx.strokeStyle = tickC;
+            ctx.beginPath();
+            ctx.moveTo(tx(wk), PT + CH);
+            ctx.lineTo(tx(wk), PT + CH + 5);
+            ctx.stroke();
+            ctx.fillStyle = numC;
+            ctx.fillText('W' + wk, tx(wk), PT + CH + (narrow ? 20 : 24));
+          }
+          ctx.strokeStyle = axisC;
+          ctx.beginPath();
+          ctx.moveTo(PL, PT);
+          ctx.lineTo(PL, PT + CH);
+          ctx.lineTo(PL + CW, PT + CH);
+          ctx.stroke();
+          ctx.fillStyle = lblC;
+          ctx.font = FL;
+          ctx.fillText('Training Week', PL + CW / 2, H - (narrow ? 10 : 14));
+          ctx.save();
+          ctx.translate(narrow ? 14 : 20, PT + CH / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.fillText('Marathon equivalent', 0, 0);
+          ctx.restore();
+          // goal reference line
+          ctx.save();
+          ctx.strokeStyle = lblC;
+          ctx.setLineDash([3, 4]);
+          ctx.beginPath();
+          ctx.moveTo(PL, ty(fs.goal));
+          ctx.lineTo(PL + CW, ty(fs.goal));
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = lblC;
+          ctx.font = FS;
+          ctx.textAlign = 'right';
+          ctx.fillText('Goal ' + hm(fs.goal), PL + CW - 4, ty(fs.goal) - 6);
+          const planC = isLight ? '#888' : '#8a8a8a';
+          const youC = COLORS.run;
+          // plan line (dashed)
+          ctx.save();
+          ctx.strokeStyle = planC;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          fs.weeks.forEach((w, i) => (i ? ctx.lineTo(tx(w.wk), ty(w.plan)) : ctx.moveTo(tx(w.wk), ty(w.plan))));
+          ctx.stroke();
+          ctx.restore();
+          // logged results: dots sized by how much they count, ringed in the surface colour
+          const surf = isLight ? '#ffffff' : '#141414';
+          fs.weeks.forEach((w) =>
+            w.results.forEach((r, j) => {
+              const cx = tx(w.wk) + (j - (w.results.length - 1) / 2) * 6;
+              ctx.beginPath();
+              ctx.arc(cx, ty(r.min), 3 + Math.min(4, r.w), 0, Math.PI * 2);
+              ctx.fillStyle = youC;
+              ctx.globalAlpha = 0.35;
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            }),
+          );
+          // your line (solid) with markers
+          const you = fs.weeks.filter((w) => w.you != null);
+          if (you.length) {
+            ctx.strokeStyle = youC;
+            ctx.lineWidth = 2;
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            you.forEach((w, i) => (i ? ctx.lineTo(tx(w.wk), ty(w.you)) : ctx.moveTo(tx(w.wk), ty(w.you))));
+            ctx.stroke();
+            you.forEach((w) => {
+              ctx.beginPath();
+              ctx.arc(tx(w.wk), ty(w.you), 4, 0, Math.PI * 2);
+              ctx.fillStyle = youC;
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = surf;
+              ctx.stroke();
+            });
+          }
+          // legend
+          ctx.font = FS;
+          ctx.textAlign = 'left';
+          let lx = PL + 8;
+          const ly = PT + 14;
+          [
+            ['You', youC, 'solid'],
+            ['Plan', planC, 'dash'],
+            ['Logged result', youC, 'dot'],
+          ].forEach(([label, c, kind]) => {
+            ctx.save();
+            ctx.strokeStyle = ctx.fillStyle = c;
+            ctx.lineWidth = 2;
+            if (kind === 'dot') {
+              ctx.globalAlpha = 0.35;
+              ctx.beginPath();
+              ctx.arc(lx + 8, ly - 4, 5, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              if (kind === 'dash') ctx.setLineDash([6, 4]);
+              ctx.beginPath();
+              ctx.moveTo(lx, ly - 4);
+              ctx.lineTo(lx + 16, ly - 4);
+              ctx.stroke();
+            }
+            ctx.restore();
+            ctx.fillStyle = lblC;
+            ctx.fillText(label, lx + 22, ly);
+            lx += 22 + ctx.measureText(label).width + 16;
+          });
+          fs.weeks.forEach((w) =>
+            _scatterPts.push({ isFitness: true, cx: tx(w.wk), cy: ty(w.you != null ? w.you : w.plan), wk: w.wk, plan: w.plan, you: w.you, results: w.results, goal: fs.goal }),
+          );
+          return;
         }
 
         // ── PACING SCATTER ──
@@ -9514,6 +9679,14 @@
               onclick="setChartType('speed', this)"
             >
               Speed by Week
+            </button>
+            <button
+              class="chart-type-btn"
+              id="ctype-fitness"
+              hidden
+              onclick="setChartType('fitness', this)"
+            >
+              Fitness by Week
             </button>
             <button
               class="chart-type-btn"
