@@ -1178,6 +1178,9 @@
       .log-input.time-input {
         width: 70px;
       }
+      .log-input.sec-input {
+        width: 60px;
+      }
       .log-btn {
         padding: 5px 12px;
         background: var(--red);
@@ -1423,6 +1426,19 @@
         overflow: hidden;
         text-overflow: ellipsis;
         flex: 1;
+      }
+      .cf-done-btn {
+        margin-top: 6px;
+        padding: 4px 10px;
+        border: 1px solid var(--cf);
+        border-radius: 99px;
+        background: transparent;
+        color: var(--cf);
+        font: 600 12px var(--body);
+        cursor: pointer;
+      }
+      .cf-done-btn:hover {
+        background: rgba(74, 222, 128, 0.12);
       }
       .sc-s1 {
         font-size: 11px;
@@ -3131,7 +3147,17 @@
               min="0"
               placeholder="minutes"
             />
-            <span class="add-unit">min</span>
+            <span class="add-unit" id="add-dur-unit">min</span>
+            <input
+              class="add-inp add-sec"
+              id="add-dur-sec"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="59"
+              placeholder="sec"
+            />
+            <span class="add-unit add-sec">sec</span>
           </div>
           <div class="add-row">
             <span class="add-lbl">Note</span>
@@ -6673,8 +6699,8 @@
       }
       function calendarSnapshot() {
         const label = (t) => (ADD_TYPES.find((a) => a.type === t) || { label: typeMeta(t).label }).label;
-        const logged = (c, unit) =>
-          [c.distance ? c.distance.toLocaleString() + ' ' + unit : '', c.duration ? c.duration + ' min' : '']
+        const logged = (c, unit, type) =>
+          [c.distance ? c.distance.toLocaleString() + ' ' + unit : '', c.duration ? fmtDur(c.duration, type) : '']
             .filter(Boolean)
             .join(' · ');
         const plan = activePlan().map((s) => {
@@ -6685,7 +6711,7 @@
             title: s.id === 'race-day' ? EVENT.name : label(s.type) + ': ' + s.title,
             desc: [s.summary1, s.summary2, htmlToText(s.detail)].filter(Boolean).join('\n'),
             done: !!c,
-            log: c ? logged(c, typeMeta(s.type).unit) : '',
+            log: c ? logged(c, typeMeta(s.type).unit, s.type) : '',
           };
         });
         const custom = Object.values(customWorkouts).map((w) => ({
@@ -6694,7 +6720,7 @@
           title: w.title,
           desc: w.note || '',
           done: !!w.done,
-          log: w.done ? logged(w, w.unit) : '',
+          log: w.done ? logged(w, w.unit, w.type) : '',
         }));
         return plan.concat(custom).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
       }
@@ -6721,9 +6747,31 @@
       }
 
       function fmtTime(min) {
+        min = Math.round(min);
         const h = Math.floor(min / 60),
           m = min % 60;
         return `${h}:${String(m).padStart(2, '0')}`;
+      }
+
+      // Runs log time as minutes + seconds; everything is stored as decimal minutes
+      function durInputHTML(id, isRun) {
+        return isRun
+          ? `<input class="log-input time-input" type="number" inputmode="numeric" min="0" id="${id}" placeholder="Min"><span class="log-unit">:</span><input class="log-input sec-input" type="number" inputmode="numeric" min="0" max="59" id="${id}-sec" placeholder="Sec">`
+          : `<input class="log-input time-input" type="text" id="${id}" placeholder="Min"><span class="log-unit">min</span>`;
+      }
+      function readDur(id) {
+        const min = parseInt(document.getElementById(id)?.value) || 0;
+        const sec = Math.min(59, parseInt(document.getElementById(id + '-sec')?.value) || 0);
+        return Math.round((min + sec / 60) * 1000) / 1000;
+      }
+      // "19:30" / "1:05:12" for runs, "45 min" otherwise
+      function fmtDur(min, type) {
+        if (type !== 'run') return `${min} min`;
+        const t = Math.round(min * 60),
+          h = Math.floor(t / 3600),
+          m = Math.floor((t % 3600) / 60),
+          sec = String(t % 60).padStart(2, '0');
+        return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
       }
 
       function calcStats() {
@@ -7147,12 +7195,16 @@
               const dist = c.distance != null ? Number(c.distance).toLocaleString() : 0;
               resultText = `${dist} yds &middot; ${c.duration || 0} min`;
             } else {
-              resultText = `${c.distance || 0} mi &middot; ${c.duration || 0} min`;
+              resultText = `${c.distance || 0} mi &middot; ${fmtDur(c.duration || 0, s.type)}`;
             }
             subHTML = `<div class="sc-s1">${resultText}</div>`;
           } else {
             subHTML = `<div class="sc-s1">${esc(s.summary1)}</div><div class="sc-s2">${esc(s.summary2)}</div>`;
           }
+        } else if (s.type === 'cf') {
+          subHTML = done
+            ? `<div class="sc-s1">${c.duration || CF_MINUTES} min</div>`
+            : `<button class="cf-done-btn" onclick="event.stopPropagation();markCfDone('${s.id}')">&#x2713; Mark complete</button>`;
         }
         return `
     <div class="session-card${done ? ' done' : ''}" id="card-${s.id}"
@@ -7174,7 +7226,7 @@
             ? w.type === 'brick'
               ? `Bike ${w.bikeDist || 0} mi &middot; ${w.bikeDur || 0} min &nbsp;| Run ${w.runDist || 0} mi &middot; ${w.runDur || 0} min`
               : m.unit
-                ? `${esc(String(w.distance))} ${m.unit} &middot; ${esc(String(w.duration))} min`
+                ? `${esc(String(w.distance))} ${m.unit} &middot; ${fmtDur(w.duration, w.type)}`
                 : `${esc(String(w.duration || 0))} min`
             : '<span style="color:var(--dim)">Not logged &mdash; click to log</span>';
         return `
@@ -7281,7 +7333,7 @@
                 ? brickDoneText(done)
                 : s.type === 'swimrun'
                 ? swimrunDoneText(done)
-                : `${esc(String(done.distance || '')) || '&mdash;'} ${esc(s.unit || '')} &middot; ${esc(String(done.duration || '')) || '&mdash;'} min`;
+                : `${esc(String(done.distance || '')) || '&mdash;'} ${esc(s.unit || '')} &middot; ${done.duration ? fmtDur(done.duration, s.type) : '&mdash; min'}`;
             formHTML = `<div class="log-form"><div class="completed-badge">&#x2713; ${doneText}</div></div>`;
           } else if (s.type === 'brick') {
             formHTML = `<div class="log-form"><div class="log-form-row">
@@ -7298,7 +7350,7 @@
         <label class="log-check"><input type="checkbox" id="chk-${slot}" onchange="toggleForm('${slot}')"> Mark complete</label>
       </div><div id="form-fields-${slot}" style="display:none;margin-top:6px"><div class="log-form-row">
         ${s.unit ? `<input class="log-input" type="number" id="inp-dist-${slot}" placeholder="Dist" step="0.1" min="0">${s.type === 'swim' || s.type === 'swimrun' ? swimUnitToggleHTML() : `<span class="log-unit">${esc(s.unit)}</span>`}` : ''}
-        <input class="log-input time-input" type="text" id="inp-dur-${slot}" placeholder="Min"><span class="log-unit">min</span>
+        ${durInputHTML('inp-dur-' + slot, s.type === 'run')}
         <button class="log-btn" onclick="logWorkout('${s.id}','${slot}','${esc(s.unit || '')}')">SAVE</button>
       </div></div></div>`;
           }
@@ -7321,8 +7373,7 @@
 
       function logWorkout(sid, slot, unit) {
         const di = document.getElementById('inp-dist-' + slot);
-        const dur =
-          parseInt(document.getElementById('inp-dur-' + slot)?.value) || 0;
+        const dur = readDur('inp-dur-' + slot);
         const raw = di ? parseFloat(di.value) || 0 : 0;
         const dist = unit === 'yds' ? toYds(raw) : raw;
         completions[sid] = {
@@ -7457,13 +7508,17 @@
               ? brickDoneText(c)
               : s.type === 'swimrun'
               ? swimrunDoneText(c)
-              : `${esc(String(c.distance || '')) || '&mdash;'} ${esc(s.unit || '')} &middot; ${esc(String(c.duration || '')) || '&mdash;'} min`;
+              : s.type === 'cf'
+              ? `${c.duration || CF_MINUTES} min`
+              : `${esc(String(c.distance || '')) || '&mdash;'} ${esc(s.unit || '')} &middot; ${c.duration ? fmtDur(c.duration, s.type) : '&mdash; min'}`;
           logDiv.innerHTML = `<div class="completed-badge" style="margin-top:12px">&#x2713; ${doneText}<br><span style="font-size:11px;color:var(--dim);font-weight:400">on ${new Date(c.loggedAt).toLocaleDateString()}</span></div>
       <button onclick="clearLog('${sid}')" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;margin-top:4px">Clear log</button>${actionBtn}`;
         } else {
           let logForm = '';
           if (!isDeleted) {
-            if (s.type === 'brick') {
+            if (s.type === 'cf') {
+              logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><button class="log-btn" onclick="markCfDone('${sid}', true)">&#x2713; Mark complete &middot; ${CF_MINUTES} min</button></div>`;
+            } else if (s.type === 'brick') {
               logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">${brickFormHTML(`logBrickFromModal('${sid}')`)}</div>`;
             } else if (s.type === 'swimrun') {
               logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">${swimrunFormHTML(`logSwimrunFromModal('${sid}')`)}</div>`;
@@ -7473,7 +7528,7 @@
                 ? `<input class="log-input" type="number" id="m-dist" placeholder="Distance" step="0.1" min="0">${isSwimType ? swimUnitToggleHTML() : `<span class="log-unit">${esc(s.unit)}</span>`}`
                 : '';
               logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="log-form-row">${hu}
-          <input class="log-input time-input" type="text" id="m-dur" placeholder="Min"><span class="log-unit">min</span>
+          ${durInputHTML('m-dur', s.type === 'run')}
           <button class="log-btn" onclick="logFromModal('${sid}','${esc(s.unit || '')}')">SAVE LOG</button>
         </div></div>`;
             }
@@ -7508,7 +7563,7 @@
 
       function logFromModal(sid, unit) {
         const raw = parseFloat(document.getElementById('m-dist')?.value) || 0;
-        const dur = parseInt(document.getElementById('m-dur')?.value) || 0;
+        const dur = readDur('m-dur');
         const dist = unit === 'yds' ? toYds(raw) : raw;
         completions[sid] = {
           done: true,
@@ -7522,6 +7577,18 @@
         renderTodayTomorrow();
         renderCalendar();
         openModal(sid);
+        maybeRefreshChart();
+      }
+
+      // CrossFit is always logged as one 60-minute class
+      const CF_MINUTES = 60;
+      function markCfDone(sid, fromModal) {
+        completions[sid] = { done: true, distance: 0, duration: CF_MINUTES, loggedAt: new Date().toISOString() };
+        saveCompletions();
+        renderStats();
+        renderTodayTomorrow();
+        renderCalendar();
+        if (fromModal) openModal(sid);
         maybeRefreshChart();
       }
 
@@ -7571,6 +7638,7 @@
         [
           'add-dist',
           'add-dur',
+          'add-dur-sec',
           'add-note',
           'add-bike-dist',
           'add-bike-dur',
@@ -7616,6 +7684,7 @@
         document.getElementById('add-dur-row').style.display = isBrick
           ? 'none'
           : '';
+        document.querySelectorAll('#add-dur-row .add-sec').forEach((el) => (el.style.display = _addType === 'run' ? '' : 'none'));
         document.getElementById('add-brick-rows').style.display = isBrick
           ? ''
           : 'none';
@@ -7659,7 +7728,7 @@
             parseFloat(document.getElementById('add-dist').value) || 0;
           const isSwimAdd = _addType === 'swim' || _addType === 'swimrun';
           const dist = isSwimAdd ? toYds(rawDist) : rawDist;
-          const dur = parseInt(document.getElementById('add-dur').value) || 0;
+          const dur = readDur('add-dur');
           customWorkouts[id] = {
             id,
             date: _addDate,
@@ -7712,7 +7781,7 @@
           const doneText =
             w.type === 'brick'
               ? brickDoneText(w)
-              : `${esc(String(w.distance || '')) || '&mdash;'} ${esc(w.unit || '')} &middot; ${esc(String(w.duration || '')) || '&mdash;'} min`;
+              : `${esc(String(w.distance || '')) || '&mdash;'} ${esc(w.unit || '')} &middot; ${w.duration ? fmtDur(w.duration, w.type) : '&mdash; min'}`;
           logDiv.innerHTML = `<div class="completed-badge" style="margin-top:12px">&#x2713; ${doneText}</div>
       <button onclick="clearCustomLog('${wid}')" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;margin-top:4px">Clear log</button>`;
         } else if (w.type === 'brick') {
@@ -7723,7 +7792,7 @@
             ? `<input class="log-input" type="number" id="m-dist" placeholder="Distance" step="0.1" min="0">${isSwimCust ? swimUnitToggleHTML() : `<span class="log-unit">${esc(m.unit)}</span>`}`
             : '';
           logDiv.innerHTML = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="log-form-row">${hu}
-      <input class="log-input time-input" type="text" id="m-dur" placeholder="Min"><span class="log-unit">min</span>
+      ${durInputHTML('m-dur', w.type === 'run')}
       <button class="log-btn" onclick="logCustom('${wid}')">SAVE LOG</button>
     </div></div>`;
         }
@@ -7736,7 +7805,7 @@
         const raw = parseFloat(document.getElementById('m-dist')?.value) || 0;
         const isSwimCust = w.type === 'swim' || w.type === 'swimrun';
         w.distance = isSwimCust ? toYds(raw) : raw;
-        w.duration = parseInt(document.getElementById('m-dur')?.value) || 0;
+        w.duration = readDur('m-dur');
         w.done = true;
         w.loggedAt = new Date().toISOString();
         saveCustom();
@@ -7956,6 +8025,7 @@
           tdActive = false, tdLastCol = null;
 
       function onTouchDragStart(ev, sid) {
+        if (ev.target.closest('button')) return; // card buttons (CrossFit complete) get a normal tap
         ev.preventDefault(); // Block iOS scroll takeover so drag always gets events
         tdId = sid;
         tdActive = false;
