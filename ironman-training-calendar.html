@@ -1729,6 +1729,103 @@
         line-height: 1.5;
       }
 
+      .rp-tag {
+        display: inline-block;
+        margin-right: 5px;
+        padding: 0 5px;
+        border-radius: 4px;
+        font: 700 10px var(--mono);
+        letter-spacing: 0.04em;
+        vertical-align: 1px;
+      }
+      .rp-tag.key {
+        background: rgba(250, 204, 21, 0.16);
+        color: #facc15;
+      }
+      .rp-tag.hr {
+        background: rgba(244, 114, 182, 0.16);
+        color: #f472b6;
+      }
+      .rp-proj-tap {
+        cursor: pointer;
+      }
+            .rp-why {
+        display: flex;
+        gap: 6px;
+        align-items: baseline;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .rp-why b {
+        color: var(--text);
+      }
+      .rp-measure {
+        display: grid;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .rp-m-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 10px;
+      }
+      .rp-m-row label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .rp-m-row > span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .rp-m-race summary {
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+        margin-bottom: 6px;
+      }
+      .rp-m-race .log-input[type='text'] {
+        width: 140px;
+      }
+      .rp-m-race select.log-input {
+        width: auto;
+      }
+      .rp-evs {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .rp-ev {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 6px;
+        font-size: 13px;
+      }
+      .rp-ev small {
+        color: var(--dim);
+      }
+      .rp-ev b {
+        font-family: var(--mono);
+        font-weight: 600;
+      }
+      .rp-ev i {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: #facc15;
+      }
+
       /* ── Detail HTML styles ── */
       .chip {
         display: inline-block;
@@ -6538,6 +6635,7 @@
         return ['swim', 'bike', 'run'].filter(eventHas).concat('total');
       }
       function renderProjections() {
+        if (RUN_PLAN) return rpRenderProjection();
         projKeys().forEach((k) => {
           const p = projections[k] || PROJ_DEFAULTS[k];
           document.getElementById('proj-' + k).textContent = p.time;
@@ -6959,6 +7057,7 @@
       }
 
       function renderStats() {
+        if (RUN_PLAN) renderProjections(); // projection follows every log
         const st = calcStats();
         document.getElementById('countdown').textContent = daysToRaceText();
         document.getElementById('stat-swim').textContent =
@@ -7195,11 +7294,11 @@
               const dist = c.distance != null ? Number(c.distance).toLocaleString() : 0;
               resultText = `${dist} yds &middot; ${c.duration || 0} min`;
             } else {
-              resultText = `${c.distance || 0} mi &middot; ${fmtDur(c.duration || 0, s.type)}`;
+              resultText = `${c.distance || 0} mi &middot; ${fmtDur(c.duration || 0, s.type)}${RUN_PLAN ? rpMeasureText(c) : ''}`;
             }
             subHTML = `<div class="sc-s1">${resultText}</div>`;
           } else {
-            subHTML = `<div class="sc-s1">${esc(s.summary1)}</div><div class="sc-s2">${esc(s.summary2)}</div>`;
+            subHTML = `<div class="sc-s1">${esc(s.summary1)}</div><div class="sc-s2">${RUN_PLAN ? rpTagHTML(s) : ''}${esc(s.summary2)}</div>`;
           }
         } else if (s.type === 'cf') {
           subHTML = done
@@ -7510,7 +7609,7 @@
               ? swimrunDoneText(c)
               : s.type === 'cf'
               ? `${c.duration || CF_MINUTES} min`
-              : `${esc(String(c.distance || '')) || '&mdash;'} ${esc(s.unit || '')} &middot; ${c.duration ? fmtDur(c.duration, s.type) : '&mdash; min'}`;
+              : `${esc(String(c.distance || '')) || '&mdash;'} ${esc(s.unit || '')} &middot; ${c.duration ? fmtDur(c.duration, s.type) : '&mdash; min'}${RUN_PLAN ? rpMeasureText(c) : ''}`;
           logDiv.innerHTML = `<div class="completed-badge" style="margin-top:12px">&#x2713; ${doneText}<br><span style="font-size:11px;color:var(--dim);font-weight:400">on ${new Date(c.loggedAt).toLocaleDateString()}</span></div>
       <button onclick="clearLog('${sid}')" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;margin-top:4px">Clear log</button>${actionBtn}`;
         } else {
@@ -7527,10 +7626,12 @@
               const hu = s.unit
                 ? `<input class="log-input" type="number" id="m-dist" placeholder="Distance" step="0.1" min="0">${isSwimType ? swimUnitToggleHTML() : `<span class="log-unit">${esc(s.unit)}</span>`}`
                 : '';
+              const saveBtn = `<button class="log-btn" onclick="logFromModal('${sid}','${esc(s.unit || '')}')">SAVE LOG</button>`;
+              const measure = RUN_PLAN && s.measure ? rpMeasureInputsHTML(s) : '';
               logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="log-form-row">${hu}
           ${durInputHTML('m-dur', s.type === 'run')}
-          <button class="log-btn" onclick="logFromModal('${sid}','${esc(s.unit || '')}')">SAVE LOG</button>
-        </div></div>`;
+          ${measure ? '' : saveBtn}
+        </div>${measure ? measure + `<div class="log-form-row">${saveBtn}</div>` : ''}</div>`;
             }
           }
           logDiv.innerHTML = logForm + actionBtn;
@@ -7565,12 +7666,15 @@
         const raw = parseFloat(document.getElementById('m-dist')?.value) || 0;
         const dur = readDur('m-dur');
         const dist = unit === 'yds' ? toYds(raw) : raw;
+        const ps = PLAN.find((x) => x.id === sid);
         completions[sid] = {
           done: true,
           distance: dist,
           duration: dur,
           loggedAt: new Date().toISOString(),
           unit: 'yds',
+          ...(RUN_PLAN && ps && ps.measure ? rpReadMeasure() : {}),
+          ...(RUN_PLAN ? rpFreezeFields(ps) : {}),
         };
         saveCompletions();
         renderStats();
@@ -9334,6 +9438,7 @@
         });
         if (changed) saveCollapsed();
       })();
+      if (RUN_PLAN) rpFreezeLogged();
       renderEventHeader();
       renderStats();
       renderTodayTomorrow();

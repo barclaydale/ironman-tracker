@@ -58,6 +58,7 @@ function applyEventState(st) {
   deletedSessions = new Set(st.deletedSessions || []);
   projections = st.projections || JSON.parse(JSON.stringify(PROJ_DEFAULTS));
   writeLocalState(LS, st);
+  if (RUN_PLAN) rpFreezeLogged();
   renderStats();
   renderTodayTomorrow();
   renderCalendar();

@@ -258,7 +258,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "4×5 min @ 10K + 4×30s @ 3K"
+   "sub": "4×5 min @ 10K + 4×30s @ 3K",
+   "measure": {
+    "tier": "key",
+    "effort": "10k",
+    "label": "the 5-min reps"
+   }
   },
   {
    "d": "2026-12-09",
@@ -363,7 +368,10 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      1
     ]
    ],
-   "sub": "Hilly long run · easy → mod, slight negative split"
+   "sub": "Hilly long run · easy → mod, slight negative split",
+   "measure": {
+    "tier": "hr"
+   }
   },
   {
    "d": "2026-12-13",
@@ -463,7 +471,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "4×(1k @ 10K + 200m @ 5K)"
+   "sub": "4×(1k @ 10K + 200m @ 5K)",
+   "measure": {
+    "tier": "key",
+    "effort": "10k",
+    "label": "the 1k reps"
+   }
   },
   {
    "d": "2026-12-16",
@@ -583,7 +596,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "Easy → upper Z2 → marathon → half effort"
+   "sub": "Easy → upper Z2 → marathon → half effort",
+   "measure": {
+    "tier": "key",
+    "effort": "M",
+    "label": "the 20-min marathon-effort block"
+   }
   },
   {
    "d": "2026-12-20",
@@ -698,7 +716,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "TEST: 5×1k @ 5K pace — best average"
+   "sub": "TEST: 5×1k @ 5K pace — best average",
+   "measure": {
+    "tier": "key",
+    "effort": "5k",
+    "label": "the five 1k reps",
+    "race": true
+   }
   },
   {
    "d": "2026-12-23",
@@ -796,7 +820,10 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "mod"
     ]
    ],
-   "sub": "Recovery-week long run · easy-mod"
+   "sub": "Recovery-week long run · easy-mod",
+   "measure": {
+    "tier": "hr"
+   }
   },
   {
    "d": "2026-12-27",
@@ -881,7 +908,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "7×3 min @ threshold"
+   "sub": "7×3 min @ threshold",
+   "measure": {
+    "tier": "key",
+    "effort": "T",
+    "label": "the threshold reps"
+   }
   },
   {
    "d": "2026-12-30",
@@ -996,7 +1028,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "Easy → upper Z2 → marathon → half effort"
+   "sub": "Easy → upper Z2 → marathon → half effort",
+   "measure": {
+    "tier": "key",
+    "effort": "M",
+    "label": "the 20-min marathon-effort block"
+   }
   },
   {
    "d": "2027-01-03",
@@ -1096,7 +1133,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "4×5 min @ threshold + 4×30s @ mile"
+   "sub": "4×5 min @ threshold + 4×30s @ mile",
+   "measure": {
+    "tier": "key",
+    "effort": "T",
+    "label": "the threshold reps"
+   }
   },
   {
    "d": "2027-01-06",
@@ -1224,7 +1266,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "mod"
     ]
    ],
-   "sub": "3×(3k @ M + 1k @ HM)"
+   "sub": "3×(3k @ M + 1k @ HM)",
+   "measure": {
+    "tier": "key",
+    "effort": "M",
+    "label": "the 3k marathon-pace reps"
+   }
   },
   {
    "d": "2027-01-10",
@@ -1339,7 +1386,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "2×(6′ T · 4′ 10K · 2′ 5K)"
+   "sub": "2×(6′ T · 4′ 10K · 2′ 5K)",
+   "measure": {
+    "tier": "key",
+    "effort": "T",
+    "label": "the 6-min threshold reps"
+   }
   },
   {
    "d": "2027-01-13",
@@ -1441,7 +1493,10 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      1
     ]
    ],
-   "sub": "Hilly long run · easy → mod, slight negative split"
+   "sub": "Hilly long run · easy → mod, slight negative split",
+   "measure": {
+    "tier": "hr"
+   }
   },
   {
    "d": "2027-01-17",
@@ -1534,7 +1589,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "steady"
     ]
    ],
-   "sub": "50 min steady · RPE 5–6, not tempo"
+   "sub": "50 min steady · RPE 5–6, not tempo",
+   "measure": {
+    "tier": "key",
+    "effort": "steady",
+    "label": "the 50-min steady block"
+   }
   },
   {
    "d": "2027-01-21",
@@ -1606,7 +1666,10 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "mod"
     ]
    ],
-   "sub": "Recovery-week long run · easy-mod"
+   "sub": "Recovery-week long run · easy-mod",
+   "measure": {
+    "tier": "hr"
+   }
   },
   {
    "d": "2027-01-24",
@@ -1691,7 +1754,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "4×7.5 min @ threshold"
+   "sub": "4×7.5 min @ threshold",
+   "measure": {
+    "tier": "key",
+    "effort": "T",
+    "label": "the threshold reps"
+   }
   },
   {
    "d": "2027-01-27",
@@ -1799,7 +1867,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "M"
     ]
    ],
-   "sub": "10k easy → 10k steady → 10k @ M"
+   "sub": "10k easy → 10k steady → 10k @ M",
+   "measure": {
+    "tier": "key",
+    "effort": "M",
+    "label": "the last 10k at marathon pace"
+   }
   },
   {
    "d": "2027-01-31",
@@ -1899,7 +1972,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "5×6 min @ threshold + 3×20s fast"
+   "sub": "5×6 min @ threshold + 3×20s fast",
+   "measure": {
+    "tier": "key",
+    "effort": "T",
+    "label": "the threshold reps"
+   }
   },
   {
    "d": "2027-02-03",
@@ -2019,7 +2097,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "20k alternating 1k M/HM · 1k float"
+   "sub": "20k alternating 1k M/HM · 1k float",
+   "measure": {
+    "tier": "key",
+    "effort": "MHM",
+    "label": "the fast 1k reps"
+   }
   },
   {
    "d": "2027-02-07",
@@ -2119,7 +2202,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "4×8 min @ threshold"
+   "sub": "4×8 min @ threshold",
+   "measure": {
+    "tier": "key",
+    "effort": "T",
+    "label": "the threshold reps"
+   }
   },
   {
    "d": "2027-02-10",
@@ -2228,7 +2316,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "2 hr @ 90–95% marathon pace",
-   "rng": "2:30–2:50"
+   "rng": "2:30–2:50",
+   "measure": {
+    "tier": "key",
+    "effort": "steady",
+    "label": "the 2-hour steady block"
+   }
   },
   {
    "d": "2027-02-14",
@@ -2324,7 +2417,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "20 min @ half effort + 5 steep hill sprints"
+   "sub": "20 min @ half effort + 5 steep hill sprints",
+   "measure": {
+    "tier": "key",
+    "effort": "HM",
+    "label": "the 20-min tempo"
+   }
   },
   {
    "d": "2027-02-17",
@@ -2449,7 +2547,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "⭐ 4×(2k M · 1k HM · 2k M · 1k float)"
+   "sub": "⭐ 4×(2k M · 1k HM · 2k M · 1k float)",
+   "measure": {
+    "tier": "key",
+    "effort": "M",
+    "label": "the marathon-pace 2k reps"
+   }
   },
   {
    "d": "2027-02-21",
@@ -2692,7 +2795,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "Cutdown: 5k M → 3.5k HM → 3×1.6k T"
+   "sub": "Cutdown: 5k M → 3.5k HM → 3×1.6k T",
+   "measure": {
+    "tier": "key",
+    "effort": "M",
+    "label": "the 5k at marathon pace"
+   }
   },
   {
    "d": "2027-02-28",
@@ -2905,7 +3013,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "easy"
     ]
    ],
-   "sub": "15k with 2×3k @ marathon pace"
+   "sub": "15k with 2×3k @ marathon pace",
+   "measure": {
+    "tier": "key",
+    "effort": "M",
+    "label": "the 3k marathon-pace reps"
+   }
   },
   {
    "d": "2027-03-07",

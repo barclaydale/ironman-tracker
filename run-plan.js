@@ -73,6 +73,7 @@ function rpFmtPace(speed) {
   return Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + '/mi';
 }
 function rpFmtMin(min) {
+  if (min < 60 && Math.abs(min - Math.round(min)) > 0.01) return Math.floor(min) + ':' + String(Math.round((min % 1) * 60)).padStart(2, '0') + ' min';
   const m = Math.round(min);
   return m < 60 ? m + ' min' : Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
 }
@@ -152,12 +153,24 @@ function rpEvaluate(s, vdot) {
 }
 
 // ── Calibration from logged runs ──
-// Each logged run (distance + time) implies the VDOT that would have produced
-// that average pace for that session's mix of efforts. The gap to the planned
-// VDOT on that day, averaged over recent runs (newest weighted most, shrunk
-// toward zero while there are few), shifts every future estimate.
+// Every logged result becomes a piece of evidence: the fitness (VDOT) it
+// implies on that date, and how much to trust it. Best to worst:
+//   race result → main-set pace of a key session (marathon-pace work, threshold,
+//   5K/10K reps) → pace at a heart rate on long runs → a run's overall average.
+// The gap between that and the planned VDOT on the same day, weighted by trust
+// and recency, shifts every estimate and the race projection.
+const RP_SET_WEIGHT = { M: 2.5, MHM: 2.2, HM: 2.2, T: 2, '5k': 3, '10k': 1.5, steady: 1.2 };
+// Reps with rest run a little quicker than the same effort raced continuously
+const RP_REP_ADJ = { '5k': 0.985, '10k': 0.985 };
+const RP_SHORT = ['5k', '10k', 'T']; // short-effort evidence overrates marathon endurance
+const RP_RACES = [
+  { meters: 5000, label: '5K', w: 3.5 },
+  { meters: 10000, label: '10K', w: 4 },
+  { meters: 21097.5, label: 'Half marathon', w: 5 },
+];
+const RP_HALF_LIFE = 28; // days: older evidence fades
 let rpCalCache = { key: '', cal: null };
-// How much a run says about fitness: easy pace is loose (0.4), paced work is tight (1)
+// How much a run's overall average says about fitness: easy pace is loose, paced work tighter
 function rpSignal(segs) {
   let all = 0,
     quality = 0;
@@ -168,43 +181,197 @@ function rpSignal(segs) {
   });
   return 0.4 + 0.6 * (all ? quality / all : 0);
 }
-function rpCalibration() {
-  const plan = RUN_PLAN;
-  const logged = [];
+// Share of marathon-pace speed you run at a given heart rate (from the effort table)
+function rpHrFraction(hr) {
+  const pts = [
+    [130, 0.76],
+    [140, 0.81],
+    [146.5, 0.86],
+    [151.5, 0.925],
+    [156.5, 1],
+    [163, 1.04],
+    [166.5, 1.065],
+  ];
+  if (hr <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++)
+    if (hr <= pts[i][0]) {
+      const [h0, f0] = pts[i - 1],
+        [h1, f1] = pts[i];
+      return f0 + ((f1 - f0) * (hr - h0)) / (h1 - h0);
+    }
+  return pts[pts.length - 1][1];
+}
+// VDOT at which an effort's pace equals the given speed (m/min)
+function rpVdotForSpeed(effort, speed) {
+  return rpBisect((v) => speed - rpSpeed(effort, v), 20, 85);
+}
+function rpEvidence() {
+  const out = [];
   PLAN.forEach((s) => {
     const c = completions[s.id];
-    if (s.type === 'run' && s.segs && c && c.distance > 0 && c.duration > 0)
-      logged.push({ s, date: effectiveDate(s), mi: c.distance, min: c.duration, w: rpSignal(s.segs) });
+    if (s.type !== 'run' || !s.segs || !c) return;
+    const date = effectiveDate(s);
+    const m = s.measure || {};
+    if (c.race) {
+      const r = RP_RACES.find((x) => x.meters === c.race.meters) || { label: 'Race', w: 3 };
+      out.push({ date, v: rpVdot(c.race.meters, c.race.minutes), w: r.w, short: c.race.meters < 21000, label: `${r.label} race ${fmtDur(c.race.minutes, 'run')}`, s });
+    }
+    if (c.mainPace > 0 && m.effort) {
+      const speed = (RP_MILE / (c.mainPace / 60)) * (RP_REP_ADJ[m.effort] || 1);
+      out.push({ date, v: rpVdotForSpeed(m.effort, speed), w: RP_SET_WEIGHT[m.effort] || 1.5, short: RP_SHORT.includes(m.effort), label: `${RP_EFFORTS[m.effort].label} ${rpFmtPace(RP_MILE / (c.mainPace / 60))}`, s });
+    }
+    if (c.hr > 0 && m.tier === 'hr' && c.distance > 0 && c.duration > 0) {
+      const hilly = rpFlatten(s.segs).some((x) => x[3]);
+      const speed = (c.distance * RP_MILE) / c.duration / (hilly ? RP_HILLY : 1);
+      out.push({ date, v: rpVdotForSpeed('M', speed / rpHrFraction(c.hr)), w: 0.8, label: `${rpFmtPace((c.distance * RP_MILE) / c.duration)} at ${c.hr} bpm`, s });
+    }
+    const hasBetter = c.race || c.mainPace > 0 || (c.hr > 0 && m.tier === 'hr');
+    if (!hasBetter && c.distance > 0 && c.duration > 0) {
+      const actual = (c.distance * RP_MILE) / c.duration;
+      const seg = { segs: s.segs, known: { min: c.duration } }; // not {...s}: its getters call back in here
+      const v = rpBisect((x) => actual - rpEvaluate(seg, x).meters / rpEvaluate(seg, x).min, 20, 85);
+      out.push({ date, v, w: 0.4 * rpSignal(s.segs), label: `whole-run avg ${rpFmtPace(actual)}`, s });
+    }
   });
-  // Runs added by hand count as easy runs, at a lower weight still
+  // Runs added by hand count as easy runs, at a low weight
   Object.values(customWorkouts).forEach((w) => {
-    if (w.type === 'run' && w.done && w.distance > 0 && w.duration > 0 && w.date >= plan.startDate)
-      logged.push({ s: { segs: [[w.duration, 'min', 'easy']] }, date: w.date, mi: w.distance, min: w.duration, w: 0.3 });
+    if (w.type === 'run' && w.done && w.distance > 0 && w.duration > 0 && w.date >= RUN_PLAN.startDate) {
+      const seg = { segs: [[w.duration, 'min', 'easy']], known: { min: w.duration } };
+      const actual = (w.distance * RP_MILE) / w.duration;
+      out.push({ date: w.date, v: rpBisect((x) => actual - rpEvaluate(seg, x).meters / rpEvaluate(seg, x).min, 20, 85), w: 0.3, label: `added run ${rpFmtPace(actual)}`, s: { title: w.title } });
+    }
   });
-  const key = logged.map((l) => [l.date, l.mi, l.min].join()).join('|') + plan.startMarathon + GOAL;
+  return out;
+}
+function rpCalibration() {
+  const plan = RUN_PLAN;
+  const today = localDate();
+  const logKey = PLAN.filter((s) => s.type === 'run' && completions[s.id]).map((s) => s.id + JSON.stringify(completions[s.id]) + effectiveDate(s)).join('|');
+  const custKey = Object.values(customWorkouts).filter((w) => w.type === 'run' && w.done).map((w) => [w.date, w.distance, w.duration].join()).join('|');
+  const key = [logKey, custKey, plan.startMarathon, GOAL, today].join('#');
   if (rpCalCache.key === key) return rpCalCache.cal;
-  const pts = logged
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .slice(0, 8)
-    .map((l) => {
-      const actual = (l.mi * RP_MILE) / l.min;
-      const s = { segs: l.s.segs, known: { min: l.min } }; // not {...l.s}: its getters call back in here
-      const implied = rpBisect((v) => actual - rpEvaluate(s, v).meters / rpEvaluate(s, v).min, 20, 85);
-      return { delta: implied - rpPlannedVdot(plan, l.date), w: l.w, implied };
-    });
-  let sum = 0,
-    wsum = 0;
-  pts.forEach((p, i) => {
-    const w = p.w * Math.pow(0.85, i);
-    sum += p.delta * w;
-    wsum += w;
+  const pts = rpEvidence().map((p) => {
+    const age = Math.max(0, (new Date(today) - new Date(p.date)) / 864e5);
+    return { ...p, delta: p.v - rpPlannedVdot(plan, p.date), wt: p.w * Math.pow(0.5, age / RP_HALF_LIFE) };
   });
-  // Shrink toward the plan while evidence is thin (total weight under ~3 workouts)
-  const offset = wsum ? (sum / wsum) * (wsum / (wsum + 2)) : 0;
-  const cal = { offset: Math.max(-8, Math.min(8, offset)), runs: pts.length };
+  const wsum = pts.reduce((a, p) => a + p.wt, 0);
+  const mean = wsum ? pts.reduce((a, p) => a + p.delta * p.wt, 0) / wsum : 0;
+  const spread = wsum ? Math.sqrt(pts.reduce((a, p) => a + p.wt * (p.delta - mean) ** 2, 0) / wsum) : 0;
+  const shortShare = wsum ? pts.filter((p) => p.short).reduce((a, p) => a + p.wt, 0) / wsum : 0;
+  // Shrink toward the plan while evidence is thin (total weight under ~1 key session)
+  const offset = mean * (wsum / (wsum + 2));
+  const cal = { offset: Math.max(-8, Math.min(8, offset)), runs: new Set(pts.map((p) => p.s)).size, points: pts, wsum, spread, shortShare };
   rpCalCache = { key, cal };
   return cal;
 }
+
+// ── Race projection ──
+// Fitness now (planned + offset), plus 70% of the gain the plan still expects
+// (training rarely delivers all of it), minus an endurance discount when the
+// evidence is mostly short efforts and mileage is modest. The range widens
+// with sparse or disagreeing evidence and with time left before the race.
+function rpProjection() {
+  const plan = RUN_PLAN;
+  const cal = rpCalibration();
+  const today = localDate();
+  const ref = today < plan.startDate ? plan.startDate : today > plan.raceDate ? plan.raceDate : today;
+  const vRace = rpPlannedVdot(plan, ref) + cal.offset + 0.7 * (rpPlannedVdot(plan, plan.raceDate) - rpPlannedVdot(plan, ref));
+  let peak = 0;
+  for (let w = 1; w < PACE_TARGETS.length; w++) if (PACE_TARGETS[w] && PACE_TARGETS[w - 1]) peak = Math.max(peak, PACE_TARGETS[w].run - PACE_TARGETS[w - 1].run);
+  const endurance = 1 + cal.shortShare * Math.min(0.04, Math.max(0, (50 - peak) * 0.002));
+  const days = Math.max(0, (new Date(plan.raceDate) - new Date(ref)) / 864e5);
+  const sigma = Math.sqrt(cal.spread ** 2 / Math.max(1, cal.wsum) + (2.5 / (1 + cal.wsum / 2)) ** 2) + days * 0.012;
+  const at = (v) => rpRaceMinutes(v, 42195) * endurance;
+  const mid = at(vRace);
+  return { mid, lo: Math.min(at(vRace + sigma), mid - 2.5), hi: Math.max(at(vRace - sigma), mid + 2.5), vRace, peak, endurance, cal };
+}
+function rpFmtHms(min, secs) {
+  const t = Math.round(min * 60),
+    h = Math.floor(t / 3600),
+    m = Math.floor((t % 3600) / 60);
+  return h + ':' + String(m).padStart(2, '0') + (secs ? ':' + String(t % 60).padStart(2, '0') : '');
+}
+// Fills the Race Projections box from the model instead of the manual numbers
+function rpRenderProjection() {
+  const pr = rpProjection();
+  const conf = Math.round(Math.max(5, Math.min(95, 100 - (pr.hi - pr.lo) * 2.5)));
+  ['run', 'total'].forEach((k) => {
+    projections[k] = { time: rpFmtHms(pr.mid), conf };
+    document.getElementById('proj-' + k).textContent = rpFmtHms(pr.mid);
+    document.getElementById('proj-' + k + '-conf').textContent = `(${rpFmtPace(42195 / pr.mid)}) ${rpFmtHms(pr.lo)}–${rpFmtHms(pr.hi)}`;
+  });
+  // A marathon is one number: show Finish only, no manual Update. Tapping it lists what it's based on.
+  const bar = document.querySelector('.proj-bar:not(.goal-bar)');
+  bar.querySelector('.proj-bar-item.run').style.display = 'none';
+  bar.querySelector('.proj-update-btn').style.display = 'none';
+  const fin = bar.querySelector('.proj-bar-item.tot');
+  fin.classList.add('rp-proj-tap');
+  fin.title = 'What this projection is based on';
+  fin.onclick = rpOpenBasis;
+}
+function rpOpenBasis() {
+  const pr = rpProjection();
+  const pts = pr.cal.points.slice().sort((a, b) => b.wt - a.wt).slice(0, 12);
+  const rows = pts.length
+    ? pts
+        .map(
+          (p) =>
+            `<div class="rp-ev"><span>${esc(fmtEventDate(p.date, { month: 'short', day: 'numeric' }))} · ${esc(p.s.title || '')}<br><small>${esc(p.label)}</small></span><b>${rpFmtHms(rpRaceMinutes(p.v, 42195))}</b><i style="width:${Math.min(100, (p.wt / 5) * 100)}%"></i></div>`,
+        )
+        .join('')
+    : '<p class="shell-msg">Nothing logged yet. Log the ★ KEY sessions (main-set pace) and the ♥ long runs (average HR) and this fills in.</p>';
+  const m = shellModal(
+    'Race projection',
+    `<p class="shell-msg"><b>${rpFmtHms(pr.mid, true)}</b> projected (likely ${rpFmtHms(pr.lo)}–${rpFmtHms(pr.hi)}) · goal ${esc(GOAL || RUN_PLAN.goal)}</p>
+     <p class="shell-msg">Built from your logged sessions, most trusted first. Each one's marathon equivalent is shown on the right; the bar is how much it counts (recent, key sessions count most). It assumes you'll get about 70% of the fitness the plan still expects to build${pr.endurance > 1.001 ? `, and adds ${((pr.endurance - 1) * 100).toFixed(1)}% because short efforts overrate marathon endurance at ~${Math.round(pr.peak)} mi/week` : ''}.</p>
+     <div class="rp-evs">${rows}</div>`,
+    [{ label: 'Close', primary: true, onClick: () => m.close() }],
+    480,
+  );
+}
+
+// ── Logging the extra numbers on key sessions ──
+function rpTagHTML(s) {
+  if (!s.measure) return '';
+  return s.measure.tier === 'key'
+    ? '<span class="rp-tag key" title="Key session: log the main-set pace — it drives your race projection">&#x2605; KEY</span>'
+    : '<span class="rp-tag hr" title="Log your average heart rate — tracks aerobic fitness">&#x2665; HR</span>';
+}
+function rpMeasureInputsHTML(s) {
+  const m = s.measure;
+  if (!m) return '';
+  const pace =
+    m.tier === 'key'
+      ? `<div class="rp-m-row"><label for="m-mpace">Avg pace of ${esc(m.label)}</label><span><input class="log-input time-input" type="number" inputmode="numeric" min="0" id="m-mpace" placeholder="Min"><span class="log-unit">:</span><input class="log-input sec-input" type="number" inputmode="numeric" min="0" max="59" id="m-mpace-sec" placeholder="Sec"><span class="log-unit">/mi</span></span></div>`
+      : '';
+  const race = m.race
+    ? `<details class="rp-m-race"><summary>Raced a 5K / 10K / half instead?</summary><div class="rp-m-row"><select class="log-input" id="m-race-dist">${RP_RACES.map((r) => `<option value="${r.meters}">${r.label}</option>`).join('')}</select><input class="log-input" type="text" id="m-race-time" placeholder="h:mm:ss or mm:ss"></div></details>`
+    : '';
+  return `<div class="rp-measure">${pace}<div class="rp-m-row"><label for="m-hr">Avg heart rate (whole run)</label><span><input class="log-input sec-input" type="number" inputmode="numeric" min="60" max="220" id="m-hr" placeholder="bpm"><span class="log-unit">bpm</span></span></div>${race}</div>`;
+}
+function rpReadMeasure() {
+  const out = {};
+  const min = parseInt(document.getElementById('m-mpace')?.value) || 0;
+  const sec = Math.min(59, parseInt(document.getElementById('m-mpace-sec')?.value) || 0);
+  if (min || sec) out.mainPace = min * 60 + sec;
+  const hr = parseInt(document.getElementById('m-hr')?.value) || 0;
+  if (hr >= 60 && hr <= 220) out.hr = hr;
+  const rt = (document.getElementById('m-race-time')?.value || '').trim();
+  if (rt) {
+    const parts = rt.split(':').map(Number);
+    const minutes = parts.length === 3 ? parts[0] * 60 + parts[1] + parts[2] / 60 : parts.length === 2 ? parts[0] + parts[1] / 60 : NaN;
+    if (minutes > 0) out.race = { meters: Number(document.getElementById('m-race-dist').value), minutes };
+  }
+  return out;
+}
+function rpMeasureText(c) {
+  const bits = [];
+  if (c.race) bits.push((RP_RACES.find((r) => r.meters === c.race.meters) || { label: 'Race' }).label + ' ' + fmtDur(c.race.minutes, 'run'));
+  if (c.mainPace) bits.push('set ' + Math.floor(c.mainPace / 60) + ':' + String(c.mainPace % 60).padStart(2, '0') + '/mi');
+  if (c.hr) bits.push(c.hr + ' bpm');
+  return bits.length ? ' &middot; ' + bits.join(' &middot; ') : '';
+}
+
 function rpVdotOn(date) {
   return rpPlannedVdot(RUN_PLAN, date) + rpCalibration().offset;
 }
@@ -280,8 +447,32 @@ function runPlanTargets() {
 }
 
 // ── What each run shows ──
+// A logged run keeps the fitness its paces were prescribed at (saved with the
+// log), so looking back shows the paces you actually trained to
+function rpSessionVdot(s) {
+  const c = completions[s.id];
+  return c && c.vdot ? c.vdot : rpVdotOn(effectiveDate(s));
+}
 function rpEstimate(s) {
-  return rpEvaluate(s, rpVdotOn(effectiveDate(s)));
+  return rpEvaluate(s, rpSessionVdot(s));
+}
+// What to save with a new log: the paces this session showed right before it
+function rpFreezeFields(s) {
+  return s && s.type === 'run' && s.segs ? { vdot: +rpSessionVdot(s).toFixed(3) } : {};
+}
+// Logs saved before freezing existed: pin them to today's paces, once
+function rpFreezeLogged() {
+  let changed = false;
+  PLAN.forEach((s) => {
+    const c = completions[s.id];
+    if (s.type === 'run' && s.segs && c && !c.vdot) {
+      c.vdot = +rpVdotOn(effectiveDate(s)).toFixed(3);
+      changed = true;
+    }
+  });
+  // Straight to this device, not saveCompletions(): that would flag unsynced edits and,
+  // on a locked device, stop cloud updates loading. The next real save syncs these too.
+  if (changed) localStorage.setItem(LS + 'completions', JSON.stringify(completions));
 }
 function rpKnownText(s) {
   if (s.known.min) return s.rng || rpFmtMin(s.known.min);
@@ -322,34 +513,39 @@ function rpPaceTable(vdot) {
 function rpCalNote() {
   const cal = rpCalibration();
   return cal.runs
-    ? `Calibrated from your last ${cal.runs} logged run${cal.runs > 1 ? 's' : ''}: you're running ${Math.abs(cal.offset) < 0.3 ? 'right on plan' : cal.offset > 0 ? 'ahead of plan' : 'a bit behind plan'}.`
+    ? `Calibrated from ${cal.runs} logged run${cal.runs > 1 ? 's' : ''}: you're running ${Math.abs(cal.offset) < 0.3 ? 'right on plan' : cal.offset > 0 ? 'ahead of plan' : 'a bit behind plan'}.`
     : `No logged runs yet, so this assumes ${esc(RUN_PLAN.startMarathon)}-marathon fitness now, building to ${esc(GOAL || RUN_PLAN.goal)} by peak week. Log distance + time to calibrate it.`;
 }
 function rpRunDetail(s) {
-  const vdot = rpVdotOn(effectiveDate(s));
+  const vdot = rpSessionVdot(s);
+  const frozen = !!(completions[s.id] && completions[s.id].vdot);
   const est = rpEvaluate(s, vdot);
   const chips = [rpKnownText(s), rpEstText(s, est) + ' est.', 'Avg HR ~' + Math.round(est.hr) + ' bpm'];
+  const m = s.measure;
+  const why = !m
+    ? ''
+    : m.tier === 'key'
+      ? `<div class="rp-why">${rpTagHTML(s)} <span>Key session for your race projection. When you log it, add the <b>average pace of ${esc(m.label)}</b> (from your watch laps) and your average heart rate.${m.race ? ' Raced a 5K/10K/half instead? Log that result — it counts even more.' : ''}</span></div>`
+      : `<div class="rp-why">${rpTagHTML(s)} <span>Add your <b>average heart rate</b> when you log this one. Pace at a given heart rate on long runs tracks your aerobic fitness.</span></div>`;
   return (
+    why +
     chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('') +
     `<div class="t-block"><div class="t-lbl">PACE GUIDE · ${esc(fmtEventDate(effectiveDate(s), { month: 'short', day: 'numeric' }))}</div><div class="t-body">${rpSegRows(s.segs, vdot)}</div></div>` +
     `<div class="t-block"><div class="t-lbl">COACH NOTES</div><div class="t-body">${rpParas(s.coach)}</div></div>` +
     (s.steps ? `<div class="t-block"><div class="t-lbl">TRAININGPEAKS STEPS</div><div class="t-body"><p>${esc(s.steps)}</p></div></div>` : '') +
-    `<div class="rp-paces"><div class="rp-paces-h">Your paces for this day</div><div class="rp-paces-g">${rpPaceTable(vdot)}</div><div class="rp-paces-n">${rpCalNote()}</div></div>`
+    `<div class="rp-paces"><div class="rp-paces-h">${frozen ? 'Your paces when you logged this' : 'Your paces for this day'}</div><div class="rp-paces-g">${rpPaceTable(vdot)}</div><div class="rp-paces-n">${frozen ? 'Saved with your log, so they stay as they were. Clear the log to see today’s paces.' : rpCalNote()}</div></div>`
   );
 }
 function rpTextDetail(src) {
   return (src.min ? `<span class="chip">${src.min} min</span>` : '') + `<div class="t-block"><div class="t-body">${rpParas(src.coach)}</div></div>`;
 }
 function rpRaceDetail(plan) {
-  const vdot = rpVdotOn(plan.raceDate);
-  const pred = rpRaceMinutes(vdot, 42195);
-  const h = Math.floor(pred / 60),
-    m = Math.floor(pred % 60),
-    sec = Math.round((pred % 1) * 60);
+  const pr = rpProjection();
+  const vdot = pr.vRace;
   const goal = GOAL || plan.goal;
   return (
     `<span class="chip">26.2 mi</span><span class="chip">Goal ${esc(goal)} · ${rpFmtPace(42195 / goalMinutesFor(goal))}</span>` +
-    `<span class="chip">Model predicts ${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}</span>` +
+    `<span class="chip">Projected ${rpFmtHms(pr.mid, true)} (${rpFmtHms(pr.lo)}–${rpFmtHms(pr.hi)})</span>` +
     `<div class="t-block"><div class="t-lbl">RACE PLAN</div><div class="t-body">${rpParas(plan.raceCoach)}</div></div>` +
     `<div class="rp-paces"><div class="rp-paces-h">Predicted paces on race day</div><div class="rp-paces-g">${rpPaceTable(vdot)}</div><div class="rp-paces-n">${rpCalNote()}</div></div>`
   );

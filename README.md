@@ -47,8 +47,15 @@ Each run lists its segments (time or distance at an effort: easy, steady,
 marathon pace, threshold, 5K …). `run-plan.js` turns them into the known
 number, an estimate of the other one and a target average HR, using paces from
 a fitness level that moves from the plan's starting fitness to the goal by
-three weeks out. Logged runs (distance + time) shift it up or down; workouts
-count more than easy runs.
+three weeks out. Logged runs shift it up or down.
+
+Sessions tagged **★ KEY** ask for the main set's average pace (and HR); **♥ HR**
+long runs ask for average heart rate; the 5K-pace test also takes a race result.
+The Race Projections box is then computed: each logged result becomes a
+marathon-equivalent, weighted by how much it says (race > marathon-pace work >
+threshold > 5K/10K reps > pace-at-HR > whole-run average) and by recency, with
+an endurance discount for short efforts at modest mileage. It shows a range
+that narrows as evidence builds; **ⓘ How** lists what it's based on.
 
 ## Calendar feed
 
