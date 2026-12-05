@@ -201,6 +201,10 @@ function rpHrFraction(hr) {
     }
   return pts[pts.length - 1][1];
 }
+// Steady runs only (no reps, no race-pace parts): there average HR maps to one effort
+function rpContinuous(segs) {
+  return segs.every((x) => Array.isArray(x) && (x[1] === 'fill' || (RP_EFFORTS[x[2]] && RP_EFFORTS[x[2]].m)));
+}
 // VDOT at which an effort's pace equals the given speed (m/min)
 function rpVdotForSpeed(effort, speed) {
   return rpBisect((v) => speed - rpSpeed(effort, v), 20, 85);
@@ -220,12 +224,13 @@ function rpEvidence() {
       const speed = (RP_MILE / (c.mainPace / 60)) * (RP_REP_ADJ[m.effort] || 1);
       out.push({ date, v: rpVdotForSpeed(m.effort, speed), w: RP_SET_WEIGHT[m.effort] || 1.5, short: RP_SHORT.includes(m.effort), label: `${RP_EFFORTS[m.effort].label} ${rpFmtPace(RP_MILE / (c.mainPace / 60))}`, s });
     }
-    if (c.hr > 0 && m.tier === 'hr' && c.distance > 0 && c.duration > 0) {
+    const hrUsable = c.hr > 0 && c.distance > 0 && c.duration > 0 && rpContinuous(s.segs);
+    if (hrUsable) {
       const hilly = rpFlatten(s.segs).some((x) => x[3]);
       const speed = (c.distance * RP_MILE) / c.duration / (hilly ? RP_HILLY : 1);
-      out.push({ date, v: rpVdotForSpeed('M', speed / rpHrFraction(c.hr)), w: 0.8, label: `${rpFmtPace((c.distance * RP_MILE) / c.duration)} at ${c.hr} bpm`, s });
+      out.push({ date, v: rpVdotForSpeed('M', speed / rpHrFraction(c.hr)), w: m.tier === 'hr' ? 0.8 : 0.5, label: `${rpFmtPace((c.distance * RP_MILE) / c.duration)} at ${c.hr} bpm`, s });
     }
-    const hasBetter = c.race || c.mainPace > 0 || (c.hr > 0 && m.tier === 'hr');
+    const hasBetter = c.race || c.mainPace > 0 || hrUsable;
     if (!hasBetter && c.distance > 0 && c.duration > 0) {
       const actual = (c.distance * RP_MILE) / c.duration;
       const seg = { segs: s.segs, known: { min: c.duration } }; // not {...s}: its getters call back in here
@@ -233,11 +238,15 @@ function rpEvidence() {
       out.push({ date, v, w: 0.4 * rpSignal(s.segs), label: `whole-run avg ${rpFmtPace(actual)}`, s });
     }
   });
-  // Runs added by hand count as easy runs, at a low weight
+  // Runs added by hand count as easy runs, at a low weight (a bit more with HR)
   Object.values(customWorkouts).forEach((w) => {
     if (w.type === 'run' && w.done && w.distance > 0 && w.duration > 0 && w.date >= RUN_PLAN.startDate) {
-      const seg = { segs: [[w.duration, 'min', 'easy']], known: { min: w.duration } };
       const actual = (w.distance * RP_MILE) / w.duration;
+      if (w.hr > 0) {
+        out.push({ date: w.date, v: rpVdotForSpeed('M', actual / rpHrFraction(w.hr)), w: 0.4, label: `added run ${rpFmtPace(actual)} at ${w.hr} bpm`, s: { title: w.title } });
+        return;
+      }
+      const seg = { segs: [[w.duration, 'min', 'easy']], known: { min: w.duration } };
       out.push({ date: w.date, v: rpBisect((x) => actual - rpEvaluate(seg, x).meters / rpEvaluate(seg, x).min, 20, 85), w: 0.3, label: `added run ${rpFmtPace(actual)}`, s: { title: w.title } });
     }
   });
@@ -248,7 +257,7 @@ function rpCalibration(asOf) {
   const plan = RUN_PLAN;
   const today = asOf || localDate();
   const logKey = PLAN.filter((s) => s.type === 'run' && completions[s.id]).map((s) => s.id + JSON.stringify(completions[s.id]) + effectiveDate(s)).join('|');
-  const custKey = Object.values(customWorkouts).filter((w) => w.type === 'run' && w.done).map((w) => [w.date, w.distance, w.duration].join()).join('|');
+  const custKey = Object.values(customWorkouts).filter((w) => w.type === 'run' && w.done).map((w) => [w.date, w.distance, w.duration, w.hr].join()).join('|');
   const key = [logKey, custKey, plan.startMarathon, GOAL, today, !!asOf].join('#');
   if (rpCalCache.has(key)) return rpCalCache.get(key);
   const evidence = asOf ? rpEvidence().filter((p) => p.date <= asOf) : rpEvidence();
@@ -366,8 +375,7 @@ function rpTagHTML(s) {
     : '<span class="rp-tag hr" title="Log your average heart rate — tracks aerobic fitness">&#x2665; HR</span>';
 }
 function rpMeasureInputsHTML(s) {
-  const m = s.measure;
-  if (!m) return '';
+  const m = s.measure || {}; // every run gets the HR box; key sessions add main-set pace
   const pace =
     m.tier === 'key'
       ? `<div class="rp-m-row"><label for="m-mpace">Avg pace of ${esc(m.label)}</label><span><input class="log-input time-input" type="number" inputmode="numeric" min="0" id="m-mpace" placeholder="Min"><span class="log-unit">:</span><input class="log-input sec-input" type="number" inputmode="numeric" min="0" max="59" id="m-mpace-sec" placeholder="Sec"><span class="log-unit">/mi</span></span></div>`
@@ -376,6 +384,9 @@ function rpMeasureInputsHTML(s) {
     ? `<details class="rp-m-race"><summary>Raced a 5K / 10K / half instead?</summary><div class="rp-m-row"><select class="log-input" id="m-race-dist">${RP_RACES.map((r) => `<option value="${r.meters}">${r.label}</option>`).join('')}</select><input class="log-input" type="text" id="m-race-time" placeholder="h:mm:ss or mm:ss"></div></details>`
     : '';
   return `<div class="rp-measure">${pace}<div class="rp-m-row"><label for="m-hr">Avg heart rate (whole run)</label><span><input class="log-input sec-input" type="number" inputmode="numeric" min="60" max="220" id="m-hr" placeholder="bpm"><span class="log-unit">bpm</span></span></div>${race}</div>`;
+}
+function rpHrInputHTML() {
+  return `<div class="rp-measure"><div class="rp-m-row"><label for="m-hr">Avg heart rate (whole run)</label><span><input class="log-input sec-input" type="number" inputmode="numeric" min="60" max="220" id="m-hr" placeholder="bpm"><span class="log-unit">bpm</span></span></div></div>`;
 }
 function rpReadMeasure() {
   const out = {};
@@ -565,7 +576,56 @@ function rpRunDetail(s) {
   );
 }
 function rpTextDetail(src) {
-  return (src.min ? `<span class="chip">${src.min} min</span>` : '') + `<div class="t-block"><div class="t-body">${rpParas(src.coach)}</div></div>`;
+  const lifts = src.lifts
+    ? `<div class="t-block"><div class="t-lbl">EXERCISES</div><div class="t-body">${src.lifts.map((l) => `<div class="i-row"><span class="i-desc">${esc(l.name)}</span><span class="i-rest">${esc(l.sets)}</span></div>`).join('')}</div></div>`
+    : '';
+  return (src.min ? `<span class="chip">${src.min} min</span>` : '') + lifts + `<div class="t-block"><div class="t-body">${rpParas(src.coach)}</div></div>`;
+}
+
+// ── Strength sessions: a weight per lift ──
+// Each lift's last logged weight (by its key), from strength sessions logged before this date
+function rpLastLoads(beforeDate, exceptId) {
+  const loads = {};
+  PLAN.filter((s) => s.lifts && s.id !== exceptId && completions[s.id] && completions[s.id].lifts && effectiveDate(s) <= beforeDate)
+    .sort((a, b) => (effectiveDate(a) < effectiveDate(b) ? -1 : 1))
+    .forEach((s) => Object.assign(loads, completions[s.id].lifts));
+  return loads;
+}
+function rpLiftFormHTML(s) {
+  const last = rpLastLoads(effectiveDate(s), s.id);
+  // Only the loaded lifts need a box; the full list is in the session above
+  const rows = s.lifts
+    .filter((l) => l.load)
+    .map(
+      (l) =>
+        `<div class="rp-lift"><span><b>${esc(l.name)}</b><small>${esc(l.sets)}</small></span><span><input class="log-input sec-input" type="number" inputmode="decimal" min="0" step="2.5" id="lift-${l.k}" value="${last[l.k] != null ? last[l.k] : ''}" placeholder="lb"><span class="log-unit">lb</span></span></div>`,
+    )
+    .join('');
+  const hint =
+    '<div class="rp-lift-hint">' +
+    (Object.keys(last).length ? 'Filled in from last time — change any you went up on. ' : '') +
+    'Leave blank or 0 for bodyweight.</div>';
+  return `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="rp-lifts">${rows}</div>${hint}<div class="log-form-row" style="margin-top:10px"><button class="log-btn" onclick="rpSaveLifts('${s.id}')">&#x2713; Save &amp; complete</button></div></div>`;
+}
+function rpSaveLifts(sid) {
+  const s = PLAN.find((x) => x.id === sid);
+  const lifts = {};
+  s.lifts.forEach((l) => {
+    const v = parseFloat(document.getElementById('lift-' + l.k)?.value);
+    if (l.load && v >= 0) lifts[l.k] = v;
+  });
+  completions[sid] = { done: true, distance: 0, duration: s.min || 0, lifts, loggedAt: new Date().toISOString() };
+  saveCompletions();
+  renderStats();
+  renderTodayTomorrow();
+  renderCalendar();
+  openModal(sid);
+  maybeRefreshChart();
+}
+function rpLiftDoneText(s, c, short) {
+  const loaded = s.lifts.filter((l) => l.load && c.lifts && c.lifts[l.k] != null);
+  const parts = loaded.map((l) => `${esc(short ? l.name.replace(/ \(.*\)$/, '') : l.name)} ${c.lifts[l.k] ? c.lifts[l.k] + ' lb' : 'BW'}`);
+  return [`${c.duration || s.min} min`, ...parts].join(short ? ' &middot; ' : '<br>');
 }
 function rpRaceDetail(plan) {
   const pr = rpProjection();
@@ -581,4 +641,81 @@ function rpRaceDetail(plan) {
 function goalMinutesFor(hmm) {
   const [h, m] = String(hmm).split(':').map(Number);
   return h * 60 + m;
+}
+
+// ── Garmin, via Intervals.icu (api/intervals.js) ──
+// Each run becomes Intervals.icu workout text with pace ranges from that
+// session's paces, e.g. "- 6m 4:56-5:06/km Pace". Pace is written per km (the
+// syntax Intervals.icu documents); the watch shows it in your own units.
+function rpMmss(secs) {
+  const t = Math.round(secs);
+  return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+}
+function rpPaceRange(effort, vdot, hilly) {
+  const p = 1000 / (rpSpeed(effort, vdot) * (hilly ? RP_HILLY : 1)) * 60; // sec/km
+  const e = RP_EFFORTS[effort] || RP_EFFORTS.easy;
+  // easy-type running gets a wide band so the watch doesn't nag; paced work a tight one
+  const [fast, slow] = e.m && effort !== 'steady' ? [p - 15, p + 25] : [p - 5, p + 5];
+  return `${rpMmss(fast)}-${rpMmss(slow)}/km Pace`;
+}
+function rpStepAmount(min, km) {
+  if (km != null) return +km.toFixed(2) + 'km';
+  return Math.abs(min - Math.round(min)) < 0.01 ? Math.round(min) + 'm' : Math.round(min * 60) + 's';
+}
+function rpWorkoutText(s) {
+  const vdot = rpSessionVdot(s);
+  // What's left for a "rest of the run" step once everything else is counted
+  let fillMin = 0,
+    fillKm = 0;
+  if (rpFlatten(s.segs).some((x) => x[1] === 'fill')) {
+    let min = 0,
+      meters = 0;
+    rpFlatten(s.segs).forEach((seg) => {
+      if (seg[1] === 'fill') return;
+      const speed = rpSpeed(seg[2], vdot) * (seg[3] ? RP_HILLY : 1);
+      const t = rpSegMinutes(seg, speed);
+      min += t;
+      meters += t * speed;
+    });
+    const knownM = rpKnownMeters(s.known);
+    if (knownM) fillKm = Math.max(0, (knownM - meters) / 1000);
+    else fillMin = Math.max(0, s.known.min - min);
+  }
+  const step = (seg) => {
+    const [amt, unit, effort, hilly] = seg;
+    let amount;
+    if (unit === 'fill') {
+      if (fillKm < 0.2 && fillMin < 1) return null;
+      amount = fillKm ? rpStepAmount(0, fillKm) : rpStepAmount(Math.round(fillMin), null);
+    } else if (unit === 'km') amount = rpStepAmount(0, amt);
+    else if (unit === 'mi') amount = rpStepAmount(0, amt * 1.609344);
+    else amount = rpStepAmount(unit === 'sec' ? amt / 60 : amt, null);
+    return `- ${amount} ${rpPaceRange(effort, vdot, hilly)}`;
+  };
+  const lines = [];
+  s.segs.forEach((seg) => {
+    if (Array.isArray(seg)) {
+      const l = step(seg);
+      if (l) lines.push(l);
+    } else lines.push('', `${seg.x}x`, ...seg.s.map(step).filter(Boolean), '');
+  });
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+// Runs in [from, from+days): upsert what's scheduled there, remove deleted
+// sessions and ones dragged out of the window
+function rpIntervalsEvents(from, days) {
+  const to = addDays(from, days - 1);
+  const events = [],
+    remove = [];
+  PLAN.forEach((s) => {
+    if (s.type !== 'run' || !s.segs) return;
+    const d = effectiveDate(s);
+    const inWindow = d >= from && d <= to;
+    if (deletedSessions.has(s.id)) {
+      if (inWindow || (planDefaultDate(s) >= from && planDefaultDate(s) <= to)) remove.push(s.id);
+    } else if (inWindow) {
+      events.push({ external_id: s.id, name: s.title, start_date_local: d + 'T00:00:00', description: rpWorkoutText(s) });
+    } else if (planDefaultDate(s) >= from && planDefaultDate(s) <= to) remove.push(s.id);
+  });
+  return { events, remove };
 }

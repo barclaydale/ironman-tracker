@@ -306,6 +306,9 @@
       .gear-pop[hidden] {
         display: none;
       }
+      .gear-pop button[hidden] {
+        display: none;
+      }
       .gear-pop button {
         display: block;
         width: 100%;
@@ -1749,7 +1752,40 @@
       .rp-proj-tap {
         cursor: pointer;
       }
-            .rp-why {
+            .rp-lifts {
+        display: grid;
+        gap: 8px;
+      }
+      .rp-lift {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .rp-lift > span:first-child {
+        display: flex;
+        flex-direction: column;
+        font-size: 13px;
+      }
+      .rp-lift b {
+        font-weight: 600;
+      }
+      .rp-lift small,
+      .rp-lift-bw,
+      .rp-lift-hint {
+        font-size: 12px;
+        color: var(--dim);
+      }
+      .rp-lift > span:last-child {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .rp-lift-hint {
+        margin-top: 8px;
+      }
+      .rp-why {
         display: flex;
         gap: 6px;
         align-items: baseline;
@@ -2830,6 +2866,7 @@
                 <button role="menuitem" id="export-btn" onclick="gearPick(exportTrainingData)">Export</button>
                 <button role="menuitem" onclick="gearPick(openUploadModal)">Import</button>
                 <button role="menuitem" id="cal-btn" onclick="gearPick(openCalendarModal)">Calendar link</button>
+                <button role="menuitem" id="garmin-btn" hidden onclick="gearPick(() => syncWorkouts(true))">Send workouts to Garmin</button>
               </div>
             </div>
           </div>
@@ -7300,6 +7337,8 @@
           } else {
             subHTML = `<div class="sc-s1">${esc(s.summary1)}</div><div class="sc-s2">${RUN_PLAN ? rpTagHTML(s) : ''}${esc(s.summary2)}</div>`;
           }
+        } else if (RUN_PLAN && s.lifts && done) {
+          subHTML = `<div class="sc-s1">${rpLiftDoneText(s, c, true)}</div>`;
         } else if (s.type === 'cf') {
           subHTML = done
             ? `<div class="sc-s1">${c.duration || CF_MINUTES} min</div>`
@@ -7607,6 +7646,8 @@
               ? brickDoneText(c)
               : s.type === 'swimrun'
               ? swimrunDoneText(c)
+              : RUN_PLAN && s.lifts
+              ? rpLiftDoneText(s, c)
               : s.type === 'cf'
               ? `${c.duration || CF_MINUTES} min`
               : `${esc(String(c.distance || '')) || '&mdash;'} ${esc(s.unit || '')} &middot; ${c.duration ? fmtDur(c.duration, s.type) : '&mdash; min'}${RUN_PLAN ? rpMeasureText(c) : ''}`;
@@ -7615,7 +7656,9 @@
         } else {
           let logForm = '';
           if (!isDeleted) {
-            if (s.type === 'cf') {
+            if (RUN_PLAN && s.lifts) {
+              logForm = rpLiftFormHTML(s);
+            } else if (s.type === 'cf') {
               logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><button class="log-btn" onclick="markCfDone('${sid}', true)">&#x2713; Mark complete &middot; ${CF_MINUTES} min</button></div>`;
             } else if (s.type === 'brick') {
               logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">${brickFormHTML(`logBrickFromModal('${sid}')`)}</div>`;
@@ -7627,7 +7670,7 @@
                 ? `<input class="log-input" type="number" id="m-dist" placeholder="Distance" step="0.1" min="0">${isSwimType ? swimUnitToggleHTML() : `<span class="log-unit">${esc(s.unit)}</span>`}`
                 : '';
               const saveBtn = `<button class="log-btn" onclick="logFromModal('${sid}','${esc(s.unit || '')}')">SAVE LOG</button>`;
-              const measure = RUN_PLAN && s.measure ? rpMeasureInputsHTML(s) : '';
+              const measure = RUN_PLAN && s.type === 'run' && s.segs ? rpMeasureInputsHTML(s) : '';
               logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="log-form-row">${hu}
           ${durInputHTML('m-dur', s.type === 'run')}
           ${measure ? '' : saveBtn}
@@ -7673,7 +7716,7 @@
           duration: dur,
           loggedAt: new Date().toISOString(),
           unit: 'yds',
-          ...(RUN_PLAN && ps && ps.measure ? rpReadMeasure() : {}),
+          ...(RUN_PLAN && ps && ps.type === 'run' ? rpReadMeasure() : {}),
           ...(RUN_PLAN ? rpFreezeFields(ps) : {}),
         };
         saveCompletions();
@@ -7885,7 +7928,7 @@
           const doneText =
             w.type === 'brick'
               ? brickDoneText(w)
-              : `${esc(String(w.distance || '')) || '&mdash;'} ${esc(w.unit || '')} &middot; ${w.duration ? fmtDur(w.duration, w.type) : '&mdash; min'}`;
+              : `${esc(String(w.distance || '')) || '&mdash;'} ${esc(w.unit || '')} &middot; ${w.duration ? fmtDur(w.duration, w.type) : '&mdash; min'}${w.hr ? ' &middot; ' + w.hr + ' bpm' : ''}`;
           logDiv.innerHTML = `<div class="completed-badge" style="margin-top:12px">&#x2713; ${doneText}</div>
       <button onclick="clearCustomLog('${wid}')" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;margin-top:4px">Clear log</button>`;
         } else if (w.type === 'brick') {
@@ -7895,10 +7938,12 @@
           const hu = m.unit
             ? `<input class="log-input" type="number" id="m-dist" placeholder="Distance" step="0.1" min="0">${isSwimCust ? swimUnitToggleHTML() : `<span class="log-unit">${esc(m.unit)}</span>`}`
             : '';
+          const hrBox = RUN_PLAN && w.type === 'run' ? rpHrInputHTML() : '';
+          const saveBtn = `<button class="log-btn" onclick="logCustom('${wid}')">SAVE LOG</button>`;
           logDiv.innerHTML = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="log-form-row">${hu}
       ${durInputHTML('m-dur', w.type === 'run')}
-      <button class="log-btn" onclick="logCustom('${wid}')">SAVE LOG</button>
-    </div></div>`;
+      ${hrBox ? '' : saveBtn}
+    </div>${hrBox ? hrBox + `<div class="log-form-row">${saveBtn}</div>` : ''}</div>`;
         }
         document.getElementById('modal-overlay').classList.remove('hidden');
       }
@@ -7910,6 +7955,9 @@
         const isSwimCust = w.type === 'swim' || w.type === 'swimrun';
         w.distance = isSwimCust ? toYds(raw) : raw;
         w.duration = readDur('m-dur');
+        const hr = parseInt(document.getElementById('m-hr')?.value) || 0;
+        if (hr >= 60 && hr <= 220) w.hr = hr;
+        else delete w.hr;
         w.done = true;
         w.loggedAt = new Date().toISOString();
         saveCustom();
@@ -9604,6 +9652,7 @@
         if (changed) saveCollapsed();
       })();
       if (RUN_PLAN) rpFreezeLogged();
+      document.getElementById('garmin-btn').hidden = !RUN_PLAN;
       renderEventHeader();
       renderStats();
       renderTodayTomorrow();

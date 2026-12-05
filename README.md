@@ -57,6 +57,22 @@ threshold > 5K/10K reps > pace-at-HR > whole-run average) and by recency, with
 an endurance discount for short efforts at modest mileage. It shows a range
 that narrows as evidence builds; **ⓘ How** lists what it's based on.
 
+## Garmin workouts (via Intervals.icu)
+
+Runs from a personal plan can go to your watch as structured workouts with pace
+targets. Intervals.icu (free) sits in between and pushes the next 7 days to
+Garmin Connect.
+
+1. Intervals.icu → Settings: link Garmin Connect and tick **Upload planned
+   workouts**; set your **Run threshold pace** (without it, pace targets are
+   dropped on the way to Garmin); under **Developer Settings** generate an API key.
+2. Vercel → Settings → Environment Variables: add `INTERVALS_API_KEY` (and
+   `INTERVALS_ATHLETE_ID` only if `0` doesn't work), then redeploy.
+
+While unlocked, the page sends the next 14 days of runs whenever something in
+that window changes (paces, a moved or deleted session, a new day); **⚙ → Send
+workouts to Garmin** forces it.
+
 ## Calendar feed
 
 **⚙ → Calendar link** copies a subscription URL (`/api/calendar?event=<id>`) for
@@ -83,3 +99,4 @@ saves to the browser only.
 - `run-plan.js`, `plans/` – personal run plans with pace + heart-rate estimates
 - `api/state.js`, `api/auth.js` – storage + passcode check
 - `api/calendar.js` – calendar feed (`.ics`)
+- `api/intervals.js` – sends planned runs to Intervals.icu (→ Garmin)

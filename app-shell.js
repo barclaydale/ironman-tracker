@@ -93,6 +93,7 @@ async function pushState() {
     shell.savedAt = new Date();
     shell.error = '';
     pushCalendar();
+    syncWorkouts();
   } catch (e) {
     shell.error = e.message;
   } finally {
@@ -159,6 +160,29 @@ function openCalendarModal() {
     ],
   );
   document.getElementById('cal-url').addEventListener('focus', (e) => e.target.select());
+}
+// ── Garmin via Intervals.icu ──
+// Sends the next two weeks of runs (current paces) to Intervals.icu, which puts
+// the next 7 days on the watch. Runs automatically when something in that window
+// changed (paces, moves, a new day); ⚙ → Send workouts to Garmin forces it.
+const IV_SENT_KEY = LS + 'intervals-sent';
+const IV_DAYS = 14;
+async function syncWorkouts(force) {
+  if (!RUN_PLAN) return;
+  if (shell.mode !== 'cloud' || shell.locked) {
+    if (force) shellToast(shell.mode === 'cloud' ? 'Unlock editing to send workouts' : 'Garmin sync needs the online (Vercel) site');
+    return;
+  }
+  const { events, remove } = rpIntervalsEvents(localDate(), IV_DAYS);
+  const hash = hashStr(JSON.stringify([events, remove]));
+  if (!force && localStorage.getItem(IV_SENT_KEY) === hash) return;
+  try {
+    const r = await api('intervals', { method: 'POST', body: JSON.stringify({ events, remove }) });
+    localStorage.setItem(IV_SENT_KEY, hash);
+    if (force) shellToast(`Sent ${r.upserted} run${r.upserted === 1 ? '' : 's'} to Intervals.icu → Garmin`);
+  } catch (e) {
+    if (force) shellToast('Garmin sync failed: ' + e.message);
+  }
 }
 async function pushEvents() {
   await api('state', { method: 'PUT', body: JSON.stringify({ events: EVENTS }) });
@@ -246,6 +270,7 @@ async function bootShell() {
     } else if (doc.state) applyEventState(doc.state);
     // Date/type edits move sessions without a state save, so check the feed copy too
     pushCalendar();
+    syncWorkouts();
   } catch (e) {
     shell.error = e.message;
   }
