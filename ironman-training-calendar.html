@@ -1668,6 +1668,51 @@
         flex-shrink: 0;
       }
 
+      /* ── Personal run plan: repeat blocks + pace table (run-plan.js) ── */
+      .rp-rep {
+        border-left: 2px solid var(--border2);
+        padding-left: 8px;
+        margin: 4px 0;
+      }
+      .rp-rep-x {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .rp-paces {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--s2);
+      }
+      .rp-paces-h {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .rp-paces-g {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 12px;
+        font-size: 13px;
+      }
+      .rp-paces-g b {
+        font-family: var(--mono);
+        font-weight: 600;
+        text-align: right;
+      }
+      .rp-paces-n {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--dim);
+        line-height: 1.5;
+      }
+
       /* ── Detail HTML styles ── */
       .chip {
         display: inline-block;
@@ -3111,6 +3156,8 @@
       </div>
     </div>
 
+    <script src="plans/marathon-2027-03-14.js"></script>
+    <script src="run-plan.js"></script>
     <script>
       // ── Events ──
       // Every event shares this page. IMFL 2026 carries the full coached plan;
@@ -3185,6 +3232,8 @@
       const GOAL_FMT = goalFormat(EVENT.type, EVENT.goalFmt);
       const GOAL = normalizeGoal(EVENT.goal, GOAL_FMT);
       const GOAL_TEXT = GOAL ? GOAL + (GOAL_FMT === 'hm' ? ' hrs' : ' min') : '';
+      // A personal plan from plans/*.js for this race, if there is one (run-plan.js)
+      const RUN_PLAN = findRunPlan();
       // IMFL keeps its original storage keys so existing browser data still loads
       function lsPrefixFor(id) {
         return id === 'imfl-2026' ? 'imfl-' : `ev-${id}-`;
@@ -6305,7 +6354,7 @@
           unit: 'mi',
         },
       ];
-      const PLAN = IS_IMFL ? IMFL_PLAN : genericPlan();
+      const PLAN = IS_IMFL ? IMFL_PLAN : RUN_PLAN ? buildRunPlan(RUN_PLAN) : genericPlan();
 
       let completions = JSON.parse(
         localStorage.getItem(LS + 'completions') || '{}',
@@ -6347,7 +6396,7 @@
         { swim: 77884, bike: 1773.5, run: 355.1 }, // wk 23
         { swim: 80000, bike: 1800.0, run: 358.5 }, // wk 24
       ];
-      const PACE_TARGETS = IS_IMFL ? IMFL_PACE_TARGETS : [null];
+      const PACE_TARGETS = IS_IMFL ? IMFL_PACE_TARGETS : RUN_PLAN ? runPlanTargets() : [null];
       function currentPaceWeek() {
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -7786,7 +7835,7 @@
           weeks: [22, 23, 24, 'race'],
         },
       ];
-      const PHASE_CONFIG = IS_IMFL ? IMFL_PHASE_CONFIG : genericPhases();
+      const PHASE_CONFIG = IS_IMFL ? IMFL_PHASE_CONFIG : RUN_PLAN ? runPlanPhases(RUN_PLAN) : genericPhases();
 
       function getWeekSessions(wk) {
         const wkStartStr = addDays(EVENT.startDate, (wk - 1) * 7);

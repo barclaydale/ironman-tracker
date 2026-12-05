@@ -37,6 +37,19 @@ Set **Goal time** on the event (✎ in the sidebar, or ✎ Edit on the Goal box)
 `hh:mm` for races of an hour or more and `mm:ss` for shorter ones (e.g. 5K, 1K swim);
 **Other** events pick the format. The goal shows in a box beside Race Projections.
 
+## Personal run plans
+
+A file in `plans/` attaches a full plan to the running event with the same race
+date (`plans/marathon-2027-03-14.js` → the 3/14/2027 marathon). Set that event's
+**Training starts** to the plan's start date so the weeks line up.
+
+Each run lists its segments (time or distance at an effort: easy, steady,
+marathon pace, threshold, 5K …). `run-plan.js` turns them into the known
+number, an estimate of the other one and a target average HR, using paces from
+a fitness level that moves from the plan's starting fitness to the goal by
+three weeks out. Logged runs (distance + time) shift it up or down; workouts
+count more than easy runs.
+
 ## Calendar feed
 
 **⚙ → Calendar link** copies a subscription URL (`/api/calendar?event=<id>`) for
@@ -60,5 +73,6 @@ saves to the browser only.
 - `ironman-training-calendar.html` – the app (IMFL 2026 coached plan + event layer)
 - `app-shell.js` – event sidebar, cloud sync, passcode lock, ⚙ menu, import
 - `training-export.js` – Export button (JSON + PDF report + Excel)
+- `run-plan.js`, `plans/` – personal run plans with pace + heart-rate estimates
 - `api/state.js`, `api/auth.js` – storage + passcode check
 - `api/calendar.js` – calendar feed (`.ics`)
