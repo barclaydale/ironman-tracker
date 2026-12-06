@@ -1381,6 +1381,8 @@
           transform 0.1s;
         position: relative;
         user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
       }
       .session-card:hover {
         border-color: var(--border2);
@@ -8173,16 +8175,40 @@
       }
 
       // ── Touch drag-and-drop (iOS Safari) ──
+      // Press and hold to pick a card up; moving before then is a normal scroll
+      // and a quick tap is a normal click (opens the session).
+      const TD_HOLD_MS = 350, TD_SLOP = 8;
       let tdId = null, tdGhost = null, tdStartX = 0, tdStartY = 0,
-          tdActive = false, tdLastCol = null;
+          tdActive = false, tdLastCol = null, tdTimer = null;
 
       function onTouchDragStart(ev, sid) {
         if (ev.target.closest('button')) return; // card buttons (CrossFit complete) get a normal tap
-        ev.preventDefault(); // Block iOS scroll takeover so drag always gets events
+        if (ev.touches.length > 1) return tdCleanup();
+        tdCleanup();
         tdId = sid;
-        tdActive = false;
         tdStartX = ev.touches[0].clientX;
         tdStartY = ev.touches[0].clientY;
+        tdTimer = setTimeout(tdLift, TD_HOLD_MS);
+      }
+
+      function tdLift() {
+        tdTimer = null;
+        const card = tdId && document.getElementById('card-' + tdId);
+        if (!card) return tdCleanup();
+        tdActive = true;
+        if (navigator.vibrate) navigator.vibrate(15);
+        tdGhost = card.cloneNode(true);
+        tdGhost.removeAttribute('id');
+        tdGhost.style.cssText = 'position:fixed;pointer-events:none;opacity:0.85;z-index:9999;width:' +
+          card.offsetWidth + 'px;transform:scale(1.05);box-shadow:0 8px 24px rgba(0,0,0,0.5);border-radius:8px';
+        document.body.appendChild(tdGhost);
+        tdPlaceGhost(tdStartX, tdStartY);
+        card.style.opacity = '0.25';
+      }
+
+      function tdPlaceGhost(x, y) {
+        tdGhost.style.left = (x - tdGhost.offsetWidth / 2) + 'px';
+        tdGhost.style.top = (y - tdGhost.offsetHeight / 2) + 'px';
       }
 
       function tdCommitDrop(dateStr) {
@@ -8195,6 +8221,7 @@
       }
 
       function tdCleanup() {
+        if (tdTimer) { clearTimeout(tdTimer); tdTimer = null; }
         if (tdGhost) { tdGhost.remove(); tdGhost = null; }
         if (tdLastCol) { tdLastCol.classList.remove('drag-over'); tdLastCol = null; }
         const card = tdId && document.getElementById('card-' + tdId);
@@ -8206,25 +8233,13 @@
       document.addEventListener('touchmove', function (ev) {
         if (!tdId) return;
         const t = ev.touches[0];
-        const dx = t.clientX - tdStartX, dy = t.clientY - tdStartY;
-
-        if (!tdActive && Math.sqrt(dx * dx + dy * dy) > 10) {
-          tdActive = true;
-          const card = document.getElementById('card-' + tdId);
-          if (!card) { tdId = null; return; }
-          tdGhost = card.cloneNode(true);
-          tdGhost.removeAttribute('id');
-          tdGhost.style.cssText = 'position:fixed;pointer-events:none;opacity:0.8;z-index:9999;width:' +
-            card.offsetWidth + 'px;transform:scale(1.05);box-shadow:0 8px 24px rgba(0,0,0,0.5);border-radius:8px';
-          document.body.appendChild(tdGhost);
-          card.style.opacity = '0.25';
+        if (!tdActive) {
+          // Moved before the hold finished: it's a scroll, let the page have it
+          if (Math.hypot(t.clientX - tdStartX, t.clientY - tdStartY) > TD_SLOP) tdCleanup();
+          return;
         }
-
-        if (!tdActive) return;
         ev.preventDefault();
-
-        tdGhost.style.left = (t.clientX - tdGhost.offsetWidth / 2) + 'px';
-        tdGhost.style.top  = (t.clientY - tdGhost.offsetHeight / 2) + 'px';
+        tdPlaceGhost(t.clientX, t.clientY);
 
         tdGhost.style.visibility = 'hidden';
         const el = document.elementFromPoint(t.clientX, t.clientY);
@@ -8239,21 +8254,23 @@
       document.addEventListener('touchend', function (ev) {
         if (!tdId) return;
         if (tdActive) {
+          ev.preventDefault(); // no click → don't open the session after a drag/hold
           const t = ev.changedTouches[0];
           if (tdGhost) tdGhost.style.visibility = 'hidden';
           const el = document.elementFromPoint(t.clientX, t.clientY);
           if (tdGhost) tdGhost.style.visibility = '';
           const col = el && el.closest('[data-date]');
           if (col) tdCommitDrop(col.dataset.date);
-        } else {
-          // No drag movement — treat as a tap and open the modal manually
-          // (click won't fire because we called preventDefault on touchstart)
-          openModal(tdId);
         }
+        // A quick tap falls through to the card's normal click
         tdCleanup();
-      });
+      }, { passive: false });
 
       document.addEventListener('touchcancel', tdCleanup);
+      // Long-press would otherwise open the browser's context menu / callout
+      document.addEventListener('contextmenu', (ev) => {
+        if (ev.target.closest && ev.target.closest('.session-card')) ev.preventDefault();
+      });
 
       // A week is complete once its last day has passed. (Not currentPaceWeek(),
       // which stops at the final training week, so that week never finished.)
