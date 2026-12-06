@@ -247,49 +247,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-09",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nFirst weeks back under a bar after IMFL: pick weights you could lift 8–10 times and do 6. Build from there.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nFirst weeks back under a bar after IMFL: pick weights you could lift 8–10 times and do 6. Build from there.",
    "tp": 4094014191,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -330,54 +337,64 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -563,49 +580,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-16",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nFirst weeks back under a bar after IMFL: pick weights you could lift 8–10 times and do 6. Build from there.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nFirst weeks back under a bar after IMFL: pick weights you could lift 8–10 times and do 6. Build from there.",
    "tp": 4094014206,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -648,54 +672,64 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -912,49 +946,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-23",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.",
    "tp": 4094014194,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -995,54 +1036,64 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -1206,49 +1257,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-30",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.",
    "tp": 4094014196,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -1291,54 +1349,64 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -1534,49 +1602,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-06",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.",
    "tp": 4094014198,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -1622,59 +1697,70 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "bound",
      "name": "Bounding",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -1895,49 +1981,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-13",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.",
    "tp": 4094014200,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -1980,59 +2073,70 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "bound",
      "name": "Bounding",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -2206,43 +2310,49 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-21",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 20,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nRecovery week: lighter and shorter. Move well, leave fresh.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nRecovery week: lighter and shorter. Move well, leave fresh.",
    "tp": 4094014202,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "2 × 5 · ~70% — recovery week",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "2 × 5 · ~70% — recovery week",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -2407,49 +2517,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-27",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.",
    "tp": 4094014204,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -2495,59 +2612,70 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "bound",
      "name": "Bounding",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -2733,49 +2861,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-03",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 30,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.",
    "tp": 4094014207,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "3 × 8–10",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -2818,59 +2953,70 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "bound",
      "name": "Bounding",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -3071,49 +3217,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-10",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 20,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.",
    "tp": 4094014209,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "2 × 8",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -3159,54 +3312,64 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -3389,49 +3552,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-17",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 20,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.",
    "tp": 4094014211,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "2 × 8",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -3474,54 +3644,64 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -3742,49 +3922,56 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-24",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 20,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.",
    "tp": 4094014213,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hip-thrust",
      "name": "Hip thrust",
      "sets": "2 × 8",
+     "g": "Glutes",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -3825,54 +4012,64 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     {
      "k": "pogo",
      "name": "Pogo hops",
-     "sets": "2 × 20"
+     "sets": "2 × 20",
+     "g": "Plyos"
     },
     {
      "k": "a-skip",
      "name": "A-skips",
-     "sets": "2 × 20 m"
+     "sets": "2 × 20 m",
+     "g": "Plyos"
     },
     {
      "k": "sl-hop",
      "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Plyos"
     },
     {
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     },
     {
      "k": "glute-march",
      "name": "Glute-bridge march",
-     "sets": "2 × 10 / side"
+     "sets": "2 × 10 / side",
+     "g": "Glutes"
     },
     {
      "k": "hollow",
      "name": "Hollow rocks",
-     "sets": "2 × 15"
+     "sets": "2 × 15",
+     "g": "Core"
     }
    ]
   },
@@ -4073,43 +4270,49 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-03-03",
    "t": "str",
-   "title": "Strength: squat · hinge · core + calves (later today)",
+   "title": "Strength: squat · hinge · core + calves",
    "min": 20,
-   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nTaper: just enough to keep the pattern. Light, smooth, done in 15 minutes.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nTaper: just enough to keep the pattern. Light, smooth, done in 15 minutes.",
    "tp": 4094014215,
    "lifts": [
     {
      "k": "squat",
      "name": "Back squat — or DB Bulgarian split squat (each side)",
      "sets": "2 × 4 · light, ~70%",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "hinge",
      "name": "Deadlift — or DB Romanian deadlift",
      "sets": "2 × 4 · light, ~70%",
+     "g": "Strength",
      "load": true
     },
     {
      "k": "dead-bug",
      "name": "Dead bugs",
-     "sets": "2 × 8 / side"
+     "sets": "2 × 8 / side",
+     "g": "Core"
     },
     {
      "k": "plank",
      "name": "Plank",
-     "sets": "2 × 30–45s"
+     "sets": "2 × 30–45s",
+     "g": "Core"
     },
     {
      "k": "calf-straight",
-     "name": "Straight-leg calf raise",
+     "name": "Straight-leg calf raise (DB in one hand)",
      "sets": "3 × 8–10 / side · 2s up, 3s down",
+     "g": "Calves",
      "load": true
     },
     {
      "k": "calf-bent",
      "name": "Bent-knee calf raise (soleus)",
-     "sets": "3 × 8–10 / side",
+     "sets": "3 × 8–10 / side · knee slightly bent, slow",
+     "g": "Calves",
      "load": true
     }
    ]
@@ -4151,28 +4354,33 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     }
    ]
   },
@@ -4340,28 +4548,33 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "k": "tib-raise",
      "name": "Tibialis raises",
      "sets": "2 × 15",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "sl-balance",
      "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
+     "sets": "2 × 30s / side",
+     "g": "Prehab"
     },
     {
      "k": "spanish-squat",
      "name": "Spanish squat or wall-sit hold",
      "sets": "3 × 30–45s",
+     "g": "Prehab",
      "load": true
     },
     {
      "k": "band-walk",
      "name": "Banded side steps",
-     "sets": "2 × 15 / side"
+     "sets": "2 × 15 / side",
+     "g": "Prehab"
     },
     {
      "k": "short-foot",
      "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
+     "sets": "2 × 10",
+     "g": "Prehab"
     }
    ]
   },

@@ -575,9 +575,20 @@ function rpRunDetail(s) {
     `<div class="rp-paces"><div class="rp-paces-h">${frozen ? 'Your paces when you logged this' : 'Your paces for this day'}</div><div class="rp-paces-g">${rpPaceTable(vdot)}</div><div class="rp-paces-n">${frozen ? 'Saved with your log, so they stay as they were. Clear the log to see today’s paces.' : rpCalNote()}</div></div>`
   );
 }
+// Lifts as rows with a subheading (Strength, Plyos, Prehab …) wherever the group changes
+function rpLiftRows(lifts, row) {
+  let g = null;
+  return lifts
+    .map((l) => {
+      const head = l.g && l.g !== g ? `<div class="rp-grp">${esc(l.g)}</div>` : '';
+      g = l.g || g;
+      return head + row(l);
+    })
+    .join('');
+}
 function rpTextDetail(src) {
   const lifts = src.lifts
-    ? `<div class="t-block"><div class="t-lbl">EXERCISES</div><div class="t-body">${src.lifts.map((l) => `<div class="i-row"><span class="i-desc">${esc(l.name)}</span><span class="i-rest">${esc(l.sets)}</span></div>`).join('')}</div></div>`
+    ? `<div class="t-block"><div class="t-lbl">EXERCISES</div><div class="t-body">${rpLiftRows(src.lifts, (l) => `<div class="i-row"><span class="i-desc">${esc(l.name)}</span><span class="i-rest">${esc(l.sets)}</span></div>`)}</div></div>`
     : '';
   return (src.min ? `<span class="chip">${src.min} min</span>` : '') + lifts + `<div class="t-block"><div class="t-body">${rpParas(src.coach)}</div></div>`;
 }
@@ -594,13 +605,11 @@ function rpLastLoads(beforeDate, exceptId) {
 function rpLiftFormHTML(s) {
   const last = rpLastLoads(effectiveDate(s), s.id);
   // Only the loaded lifts need a box; the full list is in the session above
-  const rows = s.lifts
-    .filter((l) => l.load)
-    .map(
-      (l) =>
+  const rows = rpLiftRows(
+    s.lifts.filter((l) => l.load),
+    (l) =>
         `<div class="rp-lift"><span><b>${esc(l.name)}</b><small>${esc(l.sets)}</small></span><span><input class="log-input sec-input" type="number" inputmode="decimal" min="0" step="2.5" id="lift-${l.k}" value="${last[l.k] != null ? last[l.k] : ''}" placeholder="lb"><span class="log-unit">lb</span></span></div>`,
-    )
-    .join('');
+  );
   const hint =
     '<div class="rp-lift-hint">' +
     (Object.keys(last).length ? 'Filled in from last time — change any you went up on. ' : '') +
