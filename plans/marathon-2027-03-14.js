@@ -170,63 +170,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-08",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2026-12-08",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -304,11 +247,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-09",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nFirst weeks back under a bar after IMFL: pick weights you could lift 8–10 times and do 6. Build from there.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014191,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -348,6 +319,67 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "Easy by feel · RPE 3–5"
+  },
+  {
+   "d": "2026-12-10",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2026-12-10",
@@ -459,63 +491,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-15",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2026-12-15",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -588,11 +563,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-16",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nFirst weeks back under a bar after IMFL: pick weights you could lift 8–10 times and do 6. Build from there.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014206,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 6 · ~75–80% effort — find your working weights",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -634,6 +637,67 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ],
    "sub": "Easy on hills · ego aside on pace",
    "rng": "40–60 min"
+  },
+  {
+   "d": "2026-12-17",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2026-12-17",
@@ -780,63 +844,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-22",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2026-12-22",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -905,11 +912,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-23",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014194,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -949,6 +984,67 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "Very easy recovery"
+  },
+  {
+   "d": "2026-12-24",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2026-12-24",
@@ -1053,63 +1149,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-29",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2026-12-29",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -1167,11 +1206,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2026-12-30",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014196,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -1213,6 +1280,67 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ],
    "sub": "Easy on hills · ego aside on pace",
    "rng": "40–60 min"
+  },
+  {
+   "d": "2026-12-31",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2026-12-31",
@@ -1334,68 +1462,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-05",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "bound",
-     "name": "Bounding",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2027-01-05",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -1468,11 +1534,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-06",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014198,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -1517,6 +1611,72 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "Easy → steady if fresh"
+  },
+  {
+   "d": "2027-01-07",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "bound",
+     "name": "Bounding",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2027-01-07",
@@ -1648,68 +1808,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-12",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "bound",
-     "name": "Bounding",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2027-01-12",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -1797,11 +1895,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-13",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014200,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -1843,6 +1969,72 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ],
    "sub": "Easy on hills · ego aside on pace",
    "rng": "40–60 min"
+  },
+  {
+   "d": "2027-01-14",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "bound",
+     "name": "Bounding",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2027-01-14",
@@ -1930,42 +2122,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-19",
-   "t": "str",
-   "title": "Prehab",
-   "min": 10,
-   "coach": "Prehab only — no plyos this week. Keep it easy and controlled; the goal is to keep the tissues ticking over while the legs absorb the work.",
-   "lifts": [
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    }
-   ]
-  },
-  {
-   "d": "2027-01-19",
    "t": "ar",
    "title": "Rest day · walk + roll & stretch",
    "min": 25,
@@ -2050,11 +2206,33 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-21",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 20,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nRecovery week: lighter and shorter. Move well, leave fresh.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014202,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "2 × 5 · ~70% — recovery week",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "2 × 5 · ~70% — recovery week",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -2172,68 +2350,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-26",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "bound",
-     "name": "Bounding",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2027-01-26",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -2291,11 +2407,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-01-27",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014204,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -2340,6 +2484,72 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "Easy → steady if fresh"
+  },
+  {
+   "d": "2027-01-28",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "bound",
+     "name": "Bounding",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2027-01-28",
@@ -2451,68 +2661,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-02",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "bound",
-     "name": "Bounding",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2027-02-02",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -2585,11 +2733,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-03",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 30,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nHeavy but crisp: 4–6 reps you could do 1–2 more of. Rest ~2 min between sets so HR settles. Add weight when every rep looks the same.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014207,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "3 × 4–6 · ~80–90% effort (1–2 good reps left)",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "3 × 8–10",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -2631,6 +2807,72 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ],
    "sub": "Easy on hills · ego aside on pace",
    "rng": "40–60 min"
+  },
+  {
+   "d": "2027-02-04",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 25,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "bound",
+     "name": "Bounding",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2027-02-04",
@@ -2757,68 +2999,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-09",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "bound",
-     "name": "Bounding",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2027-02-09",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -2891,11 +3071,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-10",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 20,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014209,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "2 × 8",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -2940,6 +3148,67 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "Easy → steady if fresh"
+  },
+  {
+   "d": "2027-02-11",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 20,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2027-02-11",
@@ -3052,68 +3321,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-16",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "bound",
-     "name": "Bounding",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2027-02-16",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -3182,11 +3389,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-17",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 20,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014211,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "2 × 8",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -3228,6 +3463,67 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ],
    "sub": "Easy on hills · ego aside on pace",
    "rng": "40–60 min"
+  },
+  {
+   "d": "2027-02-18",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 20,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2027-02-18",
@@ -3359,68 +3655,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-23",
-   "t": "str",
-   "title": "Runner strength & plyos",
-   "min": 20,
-   "coach": "Right after the Tuesday run. Plyos first while you are fresh: quick, light, springy contacts — stop a set when they get heavy. If Monday's class had lots of box jumps or double-unders, halve the plyos today.\n\nThen the prehab: slow and controlled. Add weight to the loaded lifts when the last reps feel easy.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side"
-    },
-    {
-     "k": "bound",
-     "name": "Bounding",
-     "sets": "2 × 20 m"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    },
-    {
-     "k": "sl-rdl",
-     "name": "Single-leg Romanian deadlift",
-     "sets": "2 × 8 / side",
-     "load": true
-    }
-   ]
-  },
-  {
-   "d": "2027-02-23",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -3508,11 +3742,39 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-02-24",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 20,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nMaintenance from here to race day: same lifts, fewer sets, a bit lighter. Keep the movement quality, but no soreness — if you feel it the next day, go lighter next week.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014213,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "2 × 4–5 · ~75–80%, nothing grinding",
+     "load": true
+    },
+    {
+     "k": "hip-thrust",
+     "name": "Hip thrust",
+     "sets": "2 × 8",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -3552,6 +3814,67 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "Easy by feel · RPE 3–5"
+  },
+  {
+   "d": "2027-02-25",
+   "t": "str",
+   "title": "Runner plyos, prehab, glutes & core",
+   "min": 20,
+   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "lifts": [
+    {
+     "k": "pogo",
+     "name": "Pogo hops",
+     "sets": "2 × 20"
+    },
+    {
+     "k": "a-skip",
+     "name": "A-skips",
+     "sets": "2 × 20 m"
+    },
+    {
+     "k": "sl-hop",
+     "name": "Single-leg hops in place",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    },
+    {
+     "k": "glute-march",
+     "name": "Glute-bridge march",
+     "sets": "2 × 10 / side"
+    },
+    {
+     "k": "hollow",
+     "name": "Hollow rocks",
+     "sets": "2 × 15"
+    }
+   ]
   },
   {
    "d": "2027-02-25",
@@ -3683,42 +4006,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-03-02",
-   "t": "str",
-   "title": "Prehab (post-run)",
-   "min": 10,
-   "coach": "Prehab only — no plyos this week. Keep it easy and controlled; the goal is to keep the tissues ticking over while the legs absorb the work.",
-   "lifts": [
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10"
-    }
-   ]
-  },
-  {
-   "d": "2027-03-02",
    "t": "mob",
    "title": "Roll out + stretch",
    "min": 10,
@@ -3786,11 +4073,33 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   {
    "d": "2027-03-03",
    "t": "str",
-   "title": "Calf strength (post-run)",
-   "min": 8,
-   "coach": "Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
+   "title": "Strength: squat · hinge · core + calves (later today)",
+   "min": 20,
+   "coach": "Do this LATER in the day after today's key run (or tomorrow if you can't) — never before a quality run. Controlled and purposeful, not exhausting: HR should stay low.\n\nTaper: just enough to keep the pattern. Light, smooth, done in 15 minutes.\n\nCalves (from the plan): Post-Run Calf / Soleus Routine (5–8 min)\n\nStraight-Leg Calf Raises - can hold a DB in one hand\n3 × 8-10 each side\n2 sec up / 3 sec slow lower\n\nBent-Knee Calf Raises (Soleus) - can hold a DB in one hand\n3 × 8x10 each side\nKnee slightly bent, slow and controlled",
    "tp": 4094014215,
    "lifts": [
+    {
+     "k": "squat",
+     "name": "Back squat — or DB Bulgarian split squat (each side)",
+     "sets": "2 × 4 · light, ~70%",
+     "load": true
+    },
+    {
+     "k": "hinge",
+     "name": "Deadlift — or DB Romanian deadlift",
+     "sets": "2 × 4 · light, ~70%",
+     "load": true
+    },
+    {
+     "k": "dead-bug",
+     "name": "Dead bugs",
+     "sets": "2 × 8 / side"
+    },
+    {
+     "k": "plank",
+     "name": "Plank",
+     "sets": "2 × 30–45s"
+    },
     {
      "k": "calf-straight",
      "name": "Straight-leg calf raise",
@@ -3830,6 +4139,42 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
     ]
    ],
    "sub": "Easy by feel · RPE 3–5"
+  },
+  {
+   "d": "2027-03-04",
+   "t": "str",
+   "title": "Prehab (post-run)",
+   "min": 10,
+   "coach": "Prehab only — no plyos this week. Keep it easy and controlled; the goal is to keep the tissues ticking over while the legs absorb the work.",
+   "lifts": [
+    {
+     "k": "tib-raise",
+     "name": "Tibialis raises",
+     "sets": "2 × 15",
+     "load": true
+    },
+    {
+     "k": "sl-balance",
+     "name": "Single-leg balance (eyes closed or on a pillow)",
+     "sets": "2 × 30s / side"
+    },
+    {
+     "k": "spanish-squat",
+     "name": "Spanish squat or wall-sit hold",
+     "sets": "3 × 30–45s",
+     "load": true
+    },
+    {
+     "k": "band-walk",
+     "name": "Banded side steps",
+     "sets": "2 × 15 / side"
+    },
+    {
+     "k": "short-foot",
+     "name": "Short-foot / towel scrunches",
+     "sets": "2 × 10"
+    }
+   ]
   },
   {
    "d": "2027-03-04",
