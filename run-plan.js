@@ -394,29 +394,76 @@ function rpTagHTML(s) {
     ? '<span class="rp-tag key" title="Key session: log the main-set pace — it drives your race projection">&#x2605; KEY</span>'
     : '<span class="rp-tag hr" title="Log your average heart rate — tracks aerobic fitness">&#x2665; HR</span>';
 }
-function rpMeasureInputsHTML(s) {
-  const m = s.measure || {}; // every run gets the HR box; key sessions add main-set pace
-  const repHr = m.tier === 'key' && RP_HR_EFFORTS.includes(m.effort);
-  const pace =
-    m.tier === 'key'
-      ? `<div class="rp-m-row"><label for="m-mpace">Avg pace of ${esc(m.label)}</label><span><input class="log-input time-input" type="number" inputmode="numeric" min="0" id="m-mpace" placeholder="Min"><span class="log-unit">:</span><input class="log-input sec-input" type="number" inputmode="numeric" min="0" max="59" id="m-mpace-sec" placeholder="Sec"><span class="log-unit">/mi</span></span></div>` +
-        (repHr
-          ? `<div class="rp-m-row"><label for="m-mhr">Avg heart rate of ${esc(m.label)}</label><span><input class="log-input sec-input" type="number" inputmode="numeric" min="60" max="220" id="m-mhr" placeholder="bpm"><span class="log-unit">bpm</span></span></div>`
-          : '')
-      : '';
+// The main set's planned total: { min } for time-based reps, { mi } for distance-based ones
+function rpMainPlanned(s) {
+  const m = s.measure || {};
+  // The block with the most reps at the key effort (so 2 × 30s strides don't count toward 5 × 1k)
+  const blocks = s.segs.map((b) => (Array.isArray(b) ? [b] : rpFlatten([b]))).filter((b) => b.some((x) => x[2] === m.effort));
+  const size = (b) => {
+    const k = b.filter((x) => x[2] === m.effort);
+    return k.length * 1000 + k.reduce((a, x) => a + (x[1] === 'sec' ? x[0] / 60 : x[1] === 'min' ? x[0] : x[1] === 'mi' ? x[0] * 8 : x[0] * 5), 0);
+  };
+  const best = blocks.sort((a, b) => size(b) - size(a))[0] || [];
+  const segs = best.filter((x) => x[2] === m.effort);
+  if (!segs.length) return {};
+  if (segs.every((x) => x[1] === 'min' || x[1] === 'sec')) return { min: segs.reduce((a, x) => a + (x[1] === 'sec' ? x[0] / 60 : x[0]), 0) };
+  if (segs.every((x) => x[1] === 'km' || x[1] === 'mi')) return { mi: segs.reduce((a, x) => a + (x[1] === 'mi' ? x[0] : x[0] / 1.609344), 0) };
+  return {};
+}
+function rpMainName(m) {
+  const t = m.label.replace(/^the /, '');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+// Log form for a planned run: a small table — whole run, plus the key set when there is
+// one — with distance, time and average HR, and the pace worked out as you type.
+function rpLogTableHTML(s, saveBtn) {
+  const m = s.measure || {};
+  const key = m.tier === 'key';
+  const num = (id, ph, cls, extra = '') =>
+    `<input class="log-input ${cls}" type="number" inputmode="${cls === 'rp-lt-dist' ? 'decimal' : 'numeric'}" min="0" id="${id}" placeholder="${ph}" oninput="rpLogPreview()" ${extra}>`;
+  const time = (id, min) => {
+    const v = min ? Math.round(min * 60) : 0;
+    return `<span class="rp-lt-time">${num(id, 'min', 'rp-lt-min', v ? `value="${Math.floor(v / 60)}"` : '')}<b>:</b>${num(id + '-sec', 'sec', 'rp-lt-sec', `max="59"${v ? ` value="${String(v % 60).padStart(2, '0')}"` : ''}`)}</span>`;
+  };
+  const dist = (id, mi) => num(id, 'mi', 'rp-lt-dist', `step="0.01"${mi ? ` value="${+mi.toFixed(2)}"` : ''}`);
+  const hr = (id) => num(id, 'bpm', 'rp-lt-hr', 'max="220"');
+  const row = (name, sub, cells, pid) =>
+    `<tr><th scope="row">${name}${sub ? `<small>${sub}</small>` : ''}<small class="rp-lt-pace" id="${pid}"></small></th>${cells}</tr>`;
+  let rows = row('Whole run', '', `<td>${dist('m-dist')}</td><td>${time('m-dur')}</td><td>${hr('m-hr')}</td>`, 'm-pace');
+  if (key) {
+    const plan = rpMainPlanned(s);
+    const hrCell = RP_HR_EFFORTS.includes(m.effort) ? hr('m-mhr') : '<span class="rp-lt-na" title="Too short for heart rate to settle">—</span>';
+    rows += row(esc(rpMainName(m)), esc(RP_EFFORTS[m.effort].label), `<td>${dist('m-mdist', plan.mi)}</td><td>${time('m-mdur', plan.min)}</td><td>${hrCell}</td>`, 'm-mpace');
+  }
   const race = m.race
     ? `<details class="rp-m-race"><summary>Raced a 5K / 10K / half instead?</summary><div class="rp-m-row"><select class="log-input" id="m-race-dist">${RP_RACES.map((r) => `<option value="${r.meters}">${r.label}</option>`).join('')}</select><input class="log-input" type="text" id="m-race-time" placeholder="h:mm:ss or mm:ss"></div></details>`
     : '';
-  return `<div class="rp-measure">${pace}<div class="rp-m-row"><label for="m-hr">Avg heart rate (whole run)</label><span><input class="log-input sec-input" type="number" inputmode="numeric" min="60" max="220" id="m-hr" placeholder="bpm"><span class="log-unit">bpm</span></span></div>${race}</div>`;
+  const hint = key ? `<div class="rp-lt-hint">Key set: from your watch laps (Garmin Connect → Laps). ${rpMainPlanned(s).min ? 'Time is filled in from the plan — add the distance.' : rpMainPlanned(s).mi ? 'Distance is filled in from the plan — add the time.' : ''}</div>` : '';
+  return `<table class="rp-lt"><thead><tr><th></th><th>Distance</th><th>Time</th><th>Avg HR</th></tr></thead><tbody>${rows}</tbody></table>${hint}${race}<div class="log-form-row" style="margin-top:10px">${saveBtn}</div>`;
+}
+function rpLtVal(id) {
+  return parseFloat(document.getElementById(id)?.value) || 0;
+}
+function rpLtSecs(id) {
+  return (parseInt(document.getElementById(id)?.value) || 0) * 60 + Math.min(59, parseInt(document.getElementById(id + '-sec')?.value) || 0);
+}
+// Shows each row's pace as you type
+function rpLogPreview() {
+  [['m-dist', 'm-dur', 'm-pace'], ['m-mdist', 'm-mdur', 'm-mpace']].forEach(([d, t, out]) => {
+    const el = document.getElementById(out);
+    if (!el) return;
+    const mi = rpLtVal(d), secs = rpLtSecs(t);
+    el.textContent = mi > 0 && secs > 0 ? rpMmss(secs / mi) + ' /mi' : '';
+  });
 }
 function rpHrInputHTML() {
   return `<div class="rp-measure"><div class="rp-m-row"><label for="m-hr">Avg heart rate (whole run)</label><span><input class="log-input sec-input" type="number" inputmode="numeric" min="60" max="220" id="m-hr" placeholder="bpm"><span class="log-unit">bpm</span></span></div></div>`;
 }
 function rpReadMeasure() {
   const out = {};
-  const min = parseInt(document.getElementById('m-mpace')?.value) || 0;
-  const sec = Math.min(59, parseInt(document.getElementById('m-mpace-sec')?.value) || 0);
-  if (min || sec) out.mainPace = min * 60 + sec;
+  const mi = rpLtVal('m-mdist'),
+    secs = rpLtSecs('m-mdur');
+  if (mi > 0 && secs > 0) Object.assign(out, { mainPace: Math.round(secs / mi), mainDist: +mi.toFixed(2), mainTime: secs });
   const hr = parseInt(document.getElementById('m-hr')?.value) || 0;
   if (hr >= 60 && hr <= 220) out.hr = hr;
   const mhr = parseInt(document.getElementById('m-mhr')?.value) || 0;
@@ -590,7 +637,7 @@ function rpRunDetail(s) {
   const why = !m
     ? ''
     : m.tier === 'key'
-      ? `<div class="rp-why">${rpTagHTML(s)} <span>Key session for your race projection. When you log it, add the <b>average pace${RP_HR_EFFORTS.includes(m.effort) ? ' and heart rate' : ''} of ${esc(m.label)}</b> (from your watch laps)${RP_HR_EFFORTS.includes(m.effort) ? ' — hitting the pace at a lower HR than usual counts as extra fitness' : ''}, and your whole-run average heart rate.${m.race ? ' Raced a 5K/10K/half instead? Log that result — it counts even more.' : ''}</span></div>`
+      ? `<div class="rp-why">${rpTagHTML(s)} <span>Key session for your race projection. When you log it, fill in the <b>${esc(m.label.replace(/^the /, ''))}</b> row too (from your watch laps)${RP_HR_EFFORTS.includes(m.effort) ? ' — hitting the pace at a lower HR than usual counts as extra fitness' : ''}.${m.race ? ' Raced a 5K/10K/half instead? Log that result — it counts even more.' : ''}</span></div>`
       : `<div class="rp-why">${rpTagHTML(s)} <span>Add your <b>average heart rate</b> when you log this one. Pace at a given heart rate on long runs tracks your aerobic fitness.</span></div>`;
   return (
     why +

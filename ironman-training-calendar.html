@@ -1836,6 +1836,108 @@
         align-items: center;
         gap: 4px;
       }
+      .rp-lt {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 13px;
+      }
+      .rp-lt thead th {
+        background: var(--s1);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-align: left;
+        padding: 7px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .rp-lt td,
+      .rp-lt tbody th {
+        padding: 8px;
+        vertical-align: middle;
+      }
+      .rp-lt tbody tr + tr > * {
+        border-top: 1px solid var(--border);
+      }
+      .rp-lt tbody th {
+        text-align: left;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.25;
+      }
+      .rp-lt tbody th small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .rp-lt tbody th .rp-lt-pace {
+        color: var(--red);
+        font-family: var(--mono);
+      }
+      .rp-lt .log-input {
+        width: 100%;
+        min-width: 0;
+        padding: 6px;
+        text-align: center;
+      }
+      .rp-lt .rp-lt-dist {
+        width: 64px;
+      }
+      .rp-lt .rp-lt-hr {
+        width: 56px;
+      }
+      .rp-lt-time {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .rp-lt-time b {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .rp-lt .rp-lt-min,
+      .rp-lt .rp-lt-sec {
+        width: 46px;
+      }
+      .rp-lt-na {
+        display: inline-block;
+        width: 56px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .rp-lt-hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 6px 2px 0;
+      }
+      @media (max-width: 420px) {
+        .rp-lt td,
+        .rp-lt tbody th {
+          padding: 7px 4px;
+        }
+        .rp-lt tbody th {
+          max-width: 84px;
+        }
+        .rp-lt .rp-lt-min,
+        .rp-lt .rp-lt-sec {
+          width: 38px;
+        }
+        .rp-lt .rp-lt-dist {
+          width: 52px;
+        }
+        .rp-lt .rp-lt-hr {
+          width: 48px;
+        }
+      }
+      .rp-m-race {
+        margin-top: 8px;
+      }
       .rp-m-race summary {
         font-size: 13px;
         color: var(--muted);
@@ -7685,11 +7787,13 @@
                 ? `<input class="log-input" type="number" id="m-dist" placeholder="Distance" step="0.1" min="0">${isSwimType ? swimUnitToggleHTML() : `<span class="log-unit">${esc(s.unit)}</span>`}`
                 : '';
               const saveBtn = `<button class="log-btn" onclick="logFromModal('${sid}','${esc(s.unit || '')}')">SAVE LOG</button>`;
-              const measure = RUN_PLAN && s.type === 'run' && s.segs ? rpMeasureInputsHTML(s) : '';
-              logForm = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="log-form-row">${hu}
+              logForm =
+                RUN_PLAN && s.type === 'run' && s.segs
+                  ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">${rpLogTableHTML(s, saveBtn)}</div>`
+                  : `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="log-form-row">${hu}
           ${durInputHTML('m-dur', s.type === 'run')}
-          ${measure ? '' : saveBtn}
-        </div>${measure ? measure + `<div class="log-form-row">${saveBtn}</div>` : ''}</div>`;
+          ${saveBtn}
+        </div></div>`;
             }
           }
           logDiv.innerHTML = logForm + actionBtn;
