@@ -209,6 +209,18 @@ function rpContinuous(segs) {
 function rpVdotForSpeed(effort, speed) {
   return rpBisect((v) => speed - rpSpeed(effort, v), 20, 85);
 }
+// Heart rate on a key set: hitting the pace below that effort's usual HR means you're
+// fitter than the pace alone says (and above it, less fit). Only for efforts long enough
+// for HR to settle; 3 bpm of slack for HR lag and zone error; capped, because the
+// zones are estimates. ~0.25 VDOT per bpm ≈ half of what the HR→pace table implies.
+const RP_HR_EFFORTS = ['steady', 'M', 'MHM', 'HM', 'T', '10k'];
+function rpRepHrAdj(effort, hr) {
+  if (!(hr >= 60) || !RP_HR_EFFORTS.includes(effort)) return 0;
+  const [lo, hi] = RP_EFFORTS[effort].hr;
+  if (hr < lo - 3) return Math.min(2, 0.25 * (lo - 3 - hr));
+  if (hr > hi + 3) return -Math.min(1.5, 0.25 * (hr - hi - 3));
+  return 0;
+}
 function rpEvidence() {
   const out = [];
   PLAN.forEach((s) => {
@@ -222,7 +234,15 @@ function rpEvidence() {
     }
     if (c.mainPace > 0 && m.effort) {
       const speed = (RP_MILE / (c.mainPace / 60)) * (RP_REP_ADJ[m.effort] || 1);
-      out.push({ date, v: rpVdotForSpeed(m.effort, speed), w: RP_SET_WEIGHT[m.effort] || 1.5, short: RP_SHORT.includes(m.effort), label: `${RP_EFFORTS[m.effort].label} ${rpFmtPace(RP_MILE / (c.mainPace / 60))}`, s });
+      const adj = rpRepHrAdj(m.effort, c.mainHr);
+      out.push({
+        date,
+        v: rpVdotForSpeed(m.effort, speed) + adj,
+        w: RP_SET_WEIGHT[m.effort] || 1.5,
+        short: RP_SHORT.includes(m.effort),
+        label: `${RP_EFFORTS[m.effort].label} ${rpFmtPace(RP_MILE / (c.mainPace / 60))}` + (c.mainHr ? ` at ${c.mainHr} bpm` + (adj ? ` (${adj > 0 ? 'easier' : 'harder'} than expected)` : '') : ''),
+        s,
+      });
     }
     const hrUsable = c.hr > 0 && c.distance > 0 && c.duration > 0 && rpContinuous(s.segs);
     if (hrUsable) {
@@ -376,9 +396,13 @@ function rpTagHTML(s) {
 }
 function rpMeasureInputsHTML(s) {
   const m = s.measure || {}; // every run gets the HR box; key sessions add main-set pace
+  const repHr = m.tier === 'key' && RP_HR_EFFORTS.includes(m.effort);
   const pace =
     m.tier === 'key'
-      ? `<div class="rp-m-row"><label for="m-mpace">Avg pace of ${esc(m.label)}</label><span><input class="log-input time-input" type="number" inputmode="numeric" min="0" id="m-mpace" placeholder="Min"><span class="log-unit">:</span><input class="log-input sec-input" type="number" inputmode="numeric" min="0" max="59" id="m-mpace-sec" placeholder="Sec"><span class="log-unit">/mi</span></span></div>`
+      ? `<div class="rp-m-row"><label for="m-mpace">Avg pace of ${esc(m.label)}</label><span><input class="log-input time-input" type="number" inputmode="numeric" min="0" id="m-mpace" placeholder="Min"><span class="log-unit">:</span><input class="log-input sec-input" type="number" inputmode="numeric" min="0" max="59" id="m-mpace-sec" placeholder="Sec"><span class="log-unit">/mi</span></span></div>` +
+        (repHr
+          ? `<div class="rp-m-row"><label for="m-mhr">Avg heart rate of ${esc(m.label)}</label><span><input class="log-input sec-input" type="number" inputmode="numeric" min="60" max="220" id="m-mhr" placeholder="bpm"><span class="log-unit">bpm</span></span></div>`
+          : '')
       : '';
   const race = m.race
     ? `<details class="rp-m-race"><summary>Raced a 5K / 10K / half instead?</summary><div class="rp-m-row"><select class="log-input" id="m-race-dist">${RP_RACES.map((r) => `<option value="${r.meters}">${r.label}</option>`).join('')}</select><input class="log-input" type="text" id="m-race-time" placeholder="h:mm:ss or mm:ss"></div></details>`
@@ -395,6 +419,8 @@ function rpReadMeasure() {
   if (min || sec) out.mainPace = min * 60 + sec;
   const hr = parseInt(document.getElementById('m-hr')?.value) || 0;
   if (hr >= 60 && hr <= 220) out.hr = hr;
+  const mhr = parseInt(document.getElementById('m-mhr')?.value) || 0;
+  if (mhr >= 60 && mhr <= 220) out.mainHr = mhr;
   const rt = (document.getElementById('m-race-time')?.value || '').trim();
   if (rt) {
     const parts = rt.split(':').map(Number);
@@ -406,7 +432,7 @@ function rpReadMeasure() {
 function rpMeasureText(c) {
   const bits = [];
   if (c.race) bits.push((RP_RACES.find((r) => r.meters === c.race.meters) || { label: 'Race' }).label + ' ' + fmtDur(c.race.minutes, 'run'));
-  if (c.mainPace) bits.push('set ' + Math.floor(c.mainPace / 60) + ':' + String(c.mainPace % 60).padStart(2, '0') + '/mi');
+  if (c.mainPace) bits.push('set ' + Math.floor(c.mainPace / 60) + ':' + String(c.mainPace % 60).padStart(2, '0') + '/mi' + (c.mainHr ? ' @ ' + c.mainHr : ''));
   if (c.hr) bits.push(c.hr + ' bpm');
   return bits.length ? ' &middot; ' + bits.join(' &middot; ') : '';
 }
@@ -564,7 +590,7 @@ function rpRunDetail(s) {
   const why = !m
     ? ''
     : m.tier === 'key'
-      ? `<div class="rp-why">${rpTagHTML(s)} <span>Key session for your race projection. When you log it, add the <b>average pace of ${esc(m.label)}</b> (from your watch laps) and your average heart rate.${m.race ? ' Raced a 5K/10K/half instead? Log that result — it counts even more.' : ''}</span></div>`
+      ? `<div class="rp-why">${rpTagHTML(s)} <span>Key session for your race projection. When you log it, add the <b>average pace${RP_HR_EFFORTS.includes(m.effort) ? ' and heart rate' : ''} of ${esc(m.label)}</b> (from your watch laps)${RP_HR_EFFORTS.includes(m.effort) ? ' — hitting the pace at a lower HR than usual counts as extra fitness' : ''}, and your whole-run average heart rate.${m.race ? ' Raced a 5K/10K/half instead? Log that result — it counts even more.' : ''}</span></div>`
       : `<div class="rp-why">${rpTagHTML(s)} <span>Add your <b>average heart rate</b> when you log this one. Pace at a given heart rate on long runs tracks your aerobic fitness.</span></div>`;
   return (
     why +
@@ -699,17 +725,56 @@ function rpWorkoutText(s) {
     } else if (unit === 'km') amount = rpStepAmount(0, amt);
     else if (unit === 'mi') amount = rpStepAmount(0, amt * 1.609344);
     else amount = rpStepAmount(unit === 'sec' ? amt / 60 : amt, null);
-    return `- ${amount} ${rpPaceRange(effort, vdot, hilly)}`;
+    return `- ${RP_CUES[effort] || 'Run'}${hilly ? ' hills' : ''} ${amount} ${rpPaceRange(effort, vdot, hilly)}`;
   };
-  const lines = [];
-  s.segs.forEach((seg) => {
-    if (Array.isArray(seg)) {
-      const l = step(seg);
-      if (l) lines.push(l);
-    } else lines.push('', `${seg.x}x`, ...seg.s.map(step).filter(Boolean), '');
+  // Warmup = the easy running before the first hard part, Cooldown = the easy running after
+  // the last one, Main set = everything between (each repeat block is its own "Main set Nx").
+  // In a run with a hard part, easy-mod counts as part of the main set (progressions).
+  const hard = (seg) => !Array.isArray(seg) || !RP_EFFORTS[seg[2]].m || seg[2] === 'steady';
+  const main = (seg) => hard(seg) || seg[2] === 'mod';
+  const first = s.segs.some(hard) ? s.segs.findIndex(main) : -1;
+  const last = s.segs.length - 1 - [...s.segs].reverse().findIndex(main);
+  const sections = [];
+  const section = (title) => sections.push({ title, steps: [] });
+  s.segs.forEach((seg, i) => {
+    const name = first < 0 ? null : i < first ? 'Warmup' : i > last ? 'Cooldown' : 'Main set';
+    if (!Array.isArray(seg)) {
+      section(`${name} ${seg.x}x`);
+      sections[sections.length - 1].steps.push(...seg.s.map(step).filter(Boolean));
+      section(null); // whatever follows a repeat starts a new section
+      return;
+    }
+    const cur = sections[sections.length - 1];
+    if (!cur || (cur.title !== name && !(cur.title === null && cur.steps.length === 0))) section(name);
+    const top = sections[sections.length - 1];
+    if (top.title === null) top.title = name;
+    const l = step(seg);
+    if (l) top.steps.push(l);
   });
-  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return sections
+    .filter((x) => x.steps.length)
+    .map((x) => (x.title ? x.title + '\n' : '') + x.steps.join('\n'))
+    .join('\n\n');
 }
+// Step names shown on the watch. No digits: Intervals.icu reads the text before the first
+// duration as the name, and "10K" could be taken for a distance.
+const RP_CUES = {
+  shuffle: 'Walk',
+  jog: 'Jog',
+  rec: 'Recovery',
+  easy: 'Easy',
+  mod: 'Easy mod',
+  steady: 'Steady',
+  float: 'Float',
+  M: 'Marathon pace',
+  MHM: 'Marathon to half',
+  HM: 'Half marathon pace',
+  T: 'Threshold',
+  '10k': 'Ten K pace',
+  '5k': 'Five K pace',
+  '3k': 'Three K pace',
+  mile: 'Mile pace',
+};
 // Runs in [from, from+days): upsert what's scheduled there, remove deleted
 // sessions and ones dragged out of the window
 function rpIntervalsEvents(from, days) {
