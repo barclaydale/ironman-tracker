@@ -1555,7 +1555,7 @@
         align-items: flex-start;
         justify-content: center;
         padding: 20px;
-        overflow-y: auto;
+        overflow: hidden;
         backdrop-filter: blur(3px);
       }
       .modal-overlay.hidden {
@@ -1569,6 +1569,30 @@
         max-width: 700px;
         overflow: hidden;
         margin: auto;
+        /* Fits the screen: header and log form stay put, only the workout scrolls */
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px);
+      }
+      .modal-card > .modal-header,
+      .modal-card > #modal-log {
+        flex: none;
+      }
+      /* A tall log form (strength lifts) would squeeze the workout: then the card scrolls
+         as one, with the header pinned */
+      .modal-card.log-tall {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .modal-card.log-tall > .modal-header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      .modal-card.log-tall > .modal-body {
+        flex: none;
+        overflow: visible;
       }
       .modal-header {
         padding: 16px 20px;
@@ -1605,7 +1629,9 @@
       .modal-body {
         padding: 20px;
         overflow-y: auto;
-        max-height: 75vh;
+        flex: 1 1 auto;
+        min-height: 0;
+        overscroll-behavior: contain;
       }
       .modal-body::-webkit-scrollbar {
         width: 5px;
@@ -1903,7 +1929,11 @@
       }
       .rp-lt .rp-lt-min,
       .rp-lt .rp-lt-sec {
-        width: 46px;
+        width: 54px;
+      }
+      .rp-lt-time .log-unit {
+        margin-left: 4px;
+        white-space: nowrap;
       }
       .rp-lt-na {
         display: inline-block;
@@ -1926,7 +1956,8 @@
         }
         .rp-lt .rp-lt-min,
         .rp-lt .rp-lt-sec {
-          width: 38px;
+          width: 42px;
+          padding: 6px 2px;
         }
         .rp-lt .rp-lt-dist {
           width: 52px;
@@ -2729,6 +2760,10 @@
         }
         .modal-overlay {
           padding: 8px;
+        }
+        .modal-card {
+          max-height: calc(100vh - 16px);
+          max-height: calc(100dvh - 16px);
         }
         .chart-modal-box {
           width: 100vw;
@@ -7799,6 +7834,17 @@
           logDiv.innerHTML = logForm + actionBtn;
         }
         document.getElementById('modal-overlay').classList.remove('hidden');
+        fitModal();
+      }
+
+      // Header and log form stay on screen and the workout scrolls between them, unless the
+      // form is so tall the workout would get a sliver — then the whole card scrolls.
+      function fitModal() {
+        const card = document.querySelector('#modal-overlay .modal-card');
+        card.classList.remove('log-tall');
+        card.scrollTop = 0;
+        document.getElementById('modal-body').scrollTop = 0;
+        if (document.getElementById('modal-log').offsetHeight > card.clientHeight * 0.45) card.classList.add('log-tall');
       }
 
       function deleteSession(sid) {
@@ -8065,6 +8111,7 @@
     </div>${hrBox ? hrBox + `<div class="log-form-row">${saveBtn}</div>` : ''}</div>`;
         }
         document.getElementById('modal-overlay').classList.remove('hidden');
+        fitModal();
       }
 
       function logCustom(wid) {
