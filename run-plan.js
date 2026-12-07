@@ -803,8 +803,9 @@ function rpWorkoutText(s) {
     .map((x) => (x.title ? x.title + '\n' : '') + x.steps.join('\n'))
     .join('\n\n');
 }
-// Step names shown on the watch. No digits: Intervals.icu reads the text before the first
-// duration as the name, and "10K" could be taken for a distance.
+// Step names shown on the watch. Intervals.icu reads the text before the first duration as
+// the name. Distances there are "km"/"mi"/"m", so "3K" stays text (check the step chart in
+// Intervals.icu if this ever changes).
 const RP_CUES = {
   shuffle: 'Walk',
   jog: 'Jog',
@@ -817,9 +818,9 @@ const RP_CUES = {
   MHM: 'Marathon to half',
   HM: 'Half marathon pace',
   T: 'Threshold',
-  '10k': 'Ten K pace',
-  '5k': 'Five K pace',
-  '3k': 'Three K pace',
+  '10k': '10K pace',
+  '5k': '5K pace',
+  '3k': '3K pace',
   mile: 'Mile pace',
 };
 // Runs in [from, from+days): upsert what's scheduled there, remove deleted
