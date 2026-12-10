@@ -332,7 +332,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -667,7 +667,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -1031,7 +1031,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -1344,7 +1344,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -1692,7 +1692,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -2068,7 +2068,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -2607,7 +2607,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -2948,7 +2948,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 25,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -3307,7 +3307,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 20,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -3639,7 +3639,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 20,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
@@ -4007,7 +4007,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "str",
    "title": "Runner plyos, prehab, glutes & core",
    "min": 20,
-   "coach": "The day after the key workout. Plyos first while you're fresh: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
+   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
    "lifts": [
     {
      "k": "pogo",
