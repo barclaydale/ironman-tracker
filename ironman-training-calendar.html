@@ -992,39 +992,70 @@
         flex-shrink: 0;
         flex-wrap: wrap;
       }
-      .chart-type-grp,
       .chart-disc-grp {
         display: flex;
         gap: 5px;
       }
-      .chart-type-btn {
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        padding: 4px 12px;
-        border-radius: 99px;
-        border: 1px solid var(--border2);
-        background: transparent;
-        color: var(--dim);
-        cursor: pointer;
-        transition: all 0.15s;
-        white-space: nowrap;
+      .chart-disc-grp[hidden] {
+        display: none !important;
       }
-      .chart-type-btn.sel {
+      /* Bottom bar: step through the charts within thumb reach */
+      .chart-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .chart-nav-btn {
+        width: 56px;
+        height: 48px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        border: 1px solid var(--border2);
+        background: var(--s2);
+        color: var(--text);
+        font-size: 30px;
+        line-height: 1;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .chart-nav-btn:hover {
+        border-color: var(--red);
+      }
+      .chart-nav-btn:active {
         background: var(--red);
         border-color: var(--red);
         color: #fff;
       }
-      .chart-disc-grp[hidden],
-      .chart-ctrl-sep[hidden] {
-        display: none !important;
+      .chart-nav-mid {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
       }
-      .chart-ctrl-sep {
-        width: 1px;
-        height: 18px;
+      .chart-nav-name {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+      }
+      .chart-nav-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .chart-nav-dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
         background: var(--border2);
-        flex-shrink: 0;
+      }
+      .chart-nav-dots span.on {
+        background: var(--red);
       }
       .chart-disc-btn {
         font-size: 11px;
@@ -2776,22 +2807,6 @@
         .chart-ctrl-bar {
           padding: 8px 12px;
           gap: 8px;
-        }
-        .chart-type-grp {
-          width: 100%;
-          min-width: 0;
-          overflow-x: auto;
-          scrollbar-width: none;
-          -webkit-overflow-scrolling: touch;
-        }
-        .chart-type-grp::-webkit-scrollbar {
-          display: none;
-        }
-        .chart-type-btn {
-          flex-shrink: 0;
-        }
-        .chart-ctrl-sep {
-          display: none;
         }
         /* Breakdown: ring on top, legend below */
         #donut-body {
@@ -8648,40 +8663,53 @@
         if (ov && ov.style.display !== 'none') drawChart();
       }
       function openChartModal() {
-        document.getElementById('ctype-fitness').hidden = !RUN_PLAN; // personal run plans only
         ['swim', 'bike', 'run', 'total'].forEach((d) => {
           if (!CHART_DISCS.includes(d)) document.getElementById('cdisc-' + d).style.display = 'none';
         });
         // a single discipline has nothing to toggle
         if (CHART_DISCS.length === 1) {
           document.querySelector('.chart-disc-grp').hidden = true;
-          document.querySelector('.chart-ctrl-sep').hidden = true;
         }
         document.getElementById('chart-overlay').style.display = 'flex';
-        requestAnimationFrame(drawChart);
+        setChartType(chartType);
       }
       function closeChartModal() {
         document.getElementById('chart-overlay').style.display = 'none';
         chartMouseLeave();
       }
-      function setChartType(type, btn) {
+      // Charts in the order the ‹ › buttons step through (Fitness: personal run plans only)
+      const CHART_ORDER = ['volume', 'cumulative', 'time', 'pacing', 'speed', 'fitness', 'breakdown-dist', 'breakdown-time'].filter(
+        (t) => t !== 'fitness' || RUN_PLAN,
+      );
+      function shiftChart(dir) {
+        const n = CHART_ORDER.length;
+        setChartType(CHART_ORDER[(CHART_ORDER.indexOf(chartType) + dir + n) % n]);
+      }
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('chart-overlay').style.display === 'none') return;
+        if (e.key === 'ArrowLeft') shiftChart(-1);
+        else if (e.key === 'ArrowRight') shiftChart(1);
+        else if (e.key === 'Escape') closeChartModal();
+      });
+      function setChartType(type) {
         chartType = type;
         document.getElementById('chart-modal-lbl').textContent =
           CHART_TITLES[type];
-        document
-          .querySelectorAll('.chart-type-btn')
-          .forEach((b) => b.classList.remove('sel'));
-        btn.classList.add('sel');
-        btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        const at = CHART_ORDER.indexOf(type);
+        document.getElementById('chart-nav-name').textContent = `${at + 1} of ${CHART_ORDER.length}`;
+        document.getElementById('chart-nav-dots').innerHTML = CHART_ORDER.map(
+          (t, i) => `<span${i === at ? ' class="on"' : ''}></span>`,
+        ).join('');
 
         const isBreakdown = type === 'breakdown-dist' || type === 'breakdown-time';
         document.getElementById('chart-canvas').style.display = isBreakdown ? 'none' : '';
         document.getElementById('chart-tooltip').style.display = isBreakdown ? 'none' : '';
         document.getElementById('donut-body').style.display = isBreakdown ? 'flex' : 'none';
         const discGrp = document.querySelector('.chart-disc-grp');
-        const sep = document.querySelector('.chart-ctrl-sep');
-        if (discGrp) discGrp.style.display = isBreakdown || type === 'fitness' ? 'none' : '';
-        if (sep) sep.style.display = isBreakdown || type === 'fitness' ? 'none' : '';
+        const noToggles = isBreakdown || type === 'fitness' || CHART_DISCS.length === 1;
+        if (discGrp) discGrp.style.display = noToggles ? 'none' : '';
+        // the bar only holds the discipline toggles now
+        document.querySelector('.chart-ctrl-bar').style.display = noToggles ? 'none' : '';
 
         const totBtn = document.getElementById('cdisc-total');
         if (totBtn)
@@ -9879,59 +9907,6 @@
           </button>
         </div>
         <div class="chart-ctrl-bar">
-          <div class="chart-type-grp">
-            <button
-              class="chart-type-btn sel"
-              onclick="setChartType('volume', this)"
-            >
-              Volume by Week
-            </button>
-            <button
-              class="chart-type-btn"
-              onclick="setChartType('cumulative', this)"
-            >
-              Cumulative Volume
-            </button>
-            <button
-              class="chart-type-btn"
-              onclick="setChartType('time', this)"
-            >
-              Time by Week
-            </button>
-            <button
-              class="chart-type-btn"
-              onclick="setChartType('pacing', this)"
-            >
-              Pacing
-            </button>
-            <button
-              class="chart-type-btn"
-              onclick="setChartType('speed', this)"
-            >
-              Speed by Week
-            </button>
-            <button
-              class="chart-type-btn"
-              id="ctype-fitness"
-              hidden
-              onclick="setChartType('fitness', this)"
-            >
-              Fitness by Week
-            </button>
-            <button
-              class="chart-type-btn"
-              onclick="setChartType('breakdown-dist', this)"
-            >
-              Dist Breakdown
-            </button>
-            <button
-              class="chart-type-btn"
-              onclick="setChartType('breakdown-time', this)"
-            >
-              Time Breakdown
-            </button>
-          </div>
-          <div class="chart-ctrl-sep"></div>
           <div class="chart-disc-grp">
             <button
               class="chart-disc-btn on"
@@ -9977,6 +9952,14 @@
           ></canvas>
           <div class="chart-tooltip" id="chart-tooltip"></div>
           <div id="donut-body"></div>
+        </div>
+        <div class="chart-nav">
+          <button class="chart-nav-btn" onclick="shiftChart(-1)" aria-label="Previous chart">&#8249;</button>
+          <div class="chart-nav-mid">
+            <div class="chart-nav-name" id="chart-nav-name"></div>
+            <div class="chart-nav-dots" id="chart-nav-dots"></div>
+          </div>
+          <button class="chart-nav-btn" onclick="shiftChart(1)" aria-label="Next chart">&#8250;</button>
         </div>
       </div>
     </div>
