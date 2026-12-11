@@ -71,25 +71,43 @@ function saveEventsLocal() {
 }
 
 // ── Sync ──
+// The dirty flag holds a fresh token per edit, so a save that finishes only clears
+// it when nothing changed while it was on its way (a slow phone connection could
+// otherwise mark a newer, unsent edit as saved, and a reload would drop it).
+function markDirty() {
+  localStorage.setItem(DIRTY_KEY, Date.now() + '-' + Math.random().toString(36).slice(2));
+}
 window.cloudQueueSync = () => {
-  localStorage.setItem(DIRTY_KEY, '1');
+  markDirty();
   if (shell.mode === 'cloud' && !shell.locked) {
     clearTimeout(shell.timer);
     shell.timer = setTimeout(pushState, 800);
-  }
+  } else if (shell.mode === 'cloud') askUnlockToSave();
   renderSyncStatus();
 };
+// A locked device used to keep edits to itself with only a small dot to show for it,
+// so ask for the passcode the first time something is saved (once per page load).
+let unlockAsked = false;
+function askUnlockToSave() {
+  if (unlockAsked) return;
+  unlockAsked = true;
+  unlock(
+    'This device is in view-only mode, so that change is only saved on this device. Enter the edit passcode to save it to the cloud (it\'s remembered here after that).',
+  ).then((ok) => ok || shellToast('Not saved to the cloud — unlock (☰ menu) to save'));
+}
 async function pushState() {
   clearTimeout(shell.timer);
   shell.timer = null;
   shell.saving = true;
   renderSyncStatus();
+  const sent = localStorage.getItem(DIRTY_KEY);
   try {
     await api('state?event=' + encodeURIComponent(EVENT.id), {
       method: 'PUT',
       body: JSON.stringify({ state: eventState() }),
     });
-    localStorage.removeItem(DIRTY_KEY);
+    if (localStorage.getItem(DIRTY_KEY) === sent) localStorage.removeItem(DIRTY_KEY);
+    else if (!shell.timer) shell.timer = setTimeout(pushState, 800); // newer edit still to send
     shell.savedAt = new Date();
     shell.error = '';
     pushCalendar();
@@ -270,6 +288,7 @@ async function bootShell() {
     if (localStorage.getItem(DIRTY_KEY)) {
       // Unsynced edits made on this device win over the cloud copy
       if (!shell.locked) await pushState();
+      else askUnlockToSave();
     } else if (doc.state) applyEventState(doc.state);
     // Date/type edits move sessions without a state save, so check the feed copy too
     pushCalendar();
@@ -281,11 +300,11 @@ async function bootShell() {
 }
 
 // ── Passcode lock ──
-function unlock() {
+function unlock(why) {
   return new Promise((resolve) => {
     const m = shellModal(
-      'Unlock editing',
-      `<p class="shell-msg">Enter the edit passcode (the <code>EDIT_PASSCODE</code> set in Vercel). It's remembered on this device.</p>
+      why ? 'Unlock to save' : 'Unlock editing',
+      `<p class="shell-msg">${why ? esc(why) : "Enter the edit passcode (the <code>EDIT_PASSCODE</code> set in Vercel). It's remembered on this device."}</p>
        <input class="proj-inp" id="sh-pass" type="password" autocomplete="current-password" style="margin-top:12px" />
        <div class="shell-err" id="sh-err"></div>`,
       [
