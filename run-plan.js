@@ -662,7 +662,8 @@ function rpLiftFormHTML(s) {
     (l) =>
         `<div class="rp-lift"><span><b>${esc(l.name)}</b><small>${esc(l.sets)}</small></span><span><input class="log-input sec-input" type="number" inputmode="decimal" min="0" step="2.5" id="lift-${l.k}" value="${last[l.k] != null ? last[l.k] : ''}" placeholder="lb"><span class="log-unit">lb</span></span></div>`,
   );
-  const hint =
+  // Nothing to weigh (e.g. a band/bodyweight circuit): just the button
+  const hint = !rows ? '' :
     '<div class="rp-lift-hint">' +
     (Object.keys(last).length ? 'Filled in from last time — change any you went up on. ' : '') +
     'Leave blank or 0 for bodyweight.</div>';
