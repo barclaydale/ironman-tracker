@@ -455,13 +455,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "tp": 4094014092,
    "segs": [
     [
-     55.0,
+     55,
      "min",
      "easy",
      1
     ],
     [
-     55.0,
+     55,
      "min",
      "mod",
      1
@@ -492,7 +492,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
-   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
    "lifts": [
     {
      "k": "hf-hold",
@@ -523,6 +523,28 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
      "sets": "3 × 10",
      "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "pt",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
     }
    ]
   },
@@ -618,6 +640,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-16",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-16",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -681,11 +742,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
   },
   {
-   "d": "2026-12-16",
+   "d": "2026-12-17",
    "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
    "lifts": [
     {
      "k": "hf-hold",
@@ -698,24 +760,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "name": "Supine banded march (mini band around feet)",
      "sets": "10 / side",
      "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
     }
    ]
   },
@@ -820,17 +864,10 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-18",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2026-12-18",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
-   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
    "lifts": [
     {
      "k": "hf-hold",
@@ -865,6 +902,35 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ]
   },
   {
+   "d": "2026-12-18",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
+  },
+  {
+   "d": "2026-12-19",
+   "t": "pt",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    }
+   ]
+  },
+  {
    "d": "2026-12-19",
    "t": "run",
    "title": "Upper Z2 Steady time",
@@ -894,6 +960,28 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
+  },
+  {
+   "d": "2026-12-20",
+   "t": "pt",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    }
+   ]
   },
   {
    "d": "2026-12-20",
@@ -959,7 +1047,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
-   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
    "lifts": [
     {
      "k": "hf-hold",
@@ -990,6 +1078,28 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
      "sets": "3 × 10",
      "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "t": "pt",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
     }
    ]
   },
@@ -1101,6 +1211,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-23",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-23",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -1164,11 +1313,12 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
   },
   {
-   "d": "2026-12-23",
+   "d": "2026-12-24",
    "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
    "lifts": [
     {
      "k": "hf-hold",
@@ -1181,24 +1331,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "name": "Supine banded march (mini band around feet)",
      "sets": "10 / side",
      "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
     }
    ]
   },
@@ -1301,17 +1433,10 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-25",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2026-12-25",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
-   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
    "lifts": [
     {
      "k": "hf-hold",
@@ -1346,6 +1471,35 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    ]
   },
   {
+   "d": "2026-12-25",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
+  },
+  {
+   "d": "2026-12-26",
+   "t": "pt",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    }
+   ]
+  },
+  {
    "d": "2026-12-26",
    "t": "run",
    "title": "Aerobic Build + Strides",
@@ -1370,6 +1524,28 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
+  },
+  {
+   "d": "2026-12-27",
+   "t": "pt",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    }
+   ]
   },
   {
    "d": "2026-12-27",
@@ -1529,6 +1705,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-30",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Now 3 rounds with longer holds. Move to a heavier band once 10 reps feel easy.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-30",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -1590,45 +1805,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2026-12-30",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Now 3 rounds with longer holds. Move to a heavier band once 10 reps feel easy.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2026-12-31",
@@ -1731,13 +1907,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-01",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-01-01",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -1774,6 +1943,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-01-01",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-01-02",
@@ -1991,6 +2167,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-06",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Now 3 rounds with longer holds. Move to a heavier band once 10 reps feel easy.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-06",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -2052,45 +2267,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-01-06",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Now 3 rounds with longer holds. Move to a heavier band once 10 reps feel easy.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-01-07",
@@ -2202,13 +2378,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-08",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-01-08",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -2245,6 +2414,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-01-08",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-01-09",
@@ -2487,6 +2663,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-13",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Now 3 rounds with longer holds. Move to a heavier band once 10 reps feel easy.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-13",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -2548,45 +2763,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-01-13",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Now 3 rounds with longer holds. Move to a heavier band once 10 reps feel easy.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-01-14",
@@ -2695,13 +2871,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-15",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-01-15",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -2738,6 +2907,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-01-15",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-01-16",
@@ -2777,13 +2953,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "tp": 4094014123,
    "segs": [
     [
-     70.0,
+     70,
      "min",
      "easy",
      1
     ],
     [
-     70.0,
+     70,
      "min",
      "mod",
      1
@@ -2897,13 +3073,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-20",
-   "t": "mob",
-   "title": "Roll out + stretch",
-   "min": 10,
-   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-01-20",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -2940,6 +3109,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-01-20",
+   "t": "mob",
+   "title": "Roll out + stretch",
+   "min": 10,
+   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
   },
   {
    "d": "2027-01-21",
@@ -3029,13 +3205,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-22",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-01-22",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -3072,6 +3241,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-01-22",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-01-23",
@@ -3257,6 +3433,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-27",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-27",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -3318,45 +3533,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-01-27",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-01-28",
@@ -3468,13 +3644,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-01-29",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-01-29",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -3511,6 +3680,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-01-29",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-01-30",
@@ -3718,6 +3894,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-03",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-02-03",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -3779,45 +3994,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-02-03",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-02-04",
@@ -3926,13 +4102,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-05",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-02-05",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -3969,6 +4138,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-02-05",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-02-06",
@@ -4191,6 +4367,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-10",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-02-10",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 20,
@@ -4252,45 +4467,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-02-10",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-02-11",
@@ -4396,13 +4572,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-12",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-02-12",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -4439,6 +4608,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-02-12",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-02-13",
@@ -4643,6 +4819,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-17",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-02-17",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 20,
@@ -4704,45 +4919,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-02-17",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-02-18",
@@ -4845,13 +5021,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-19",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-02-19",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -4888,6 +5057,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-02-19",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-02-20",
@@ -5130,6 +5306,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-24",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-02-24",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 20,
@@ -5191,45 +5406,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-02-24",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-02-25",
@@ -5330,13 +5506,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-02-26",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-02-26",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -5373,6 +5542,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-02-26",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-02-27",
@@ -5595,6 +5771,45 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-03-03",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 8–10s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2027-03-03",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 20,
@@ -5649,45 +5864,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    "title": "Roll out + stretch",
    "min": 10,
    "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-03-03",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "3 rounds, ~15 min. Keep progressing every week or two: longer holds, a heavier band or light ankle weights. Once it all feels easy, hanging knee raises are the next step.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 8–10s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
   },
   {
    "d": "2027-03-04",
@@ -5758,13 +5934,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-03-05",
-   "t": "ar",
-   "title": "Rest day · walk + roll & stretch",
-   "min": 25,
-   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
-  },
-  {
-   "d": "2027-03-05",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 15,
@@ -5801,6 +5970,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Speed (last)"
     }
    ]
+  },
+  {
+   "d": "2027-03-05",
+   "t": "ar",
+   "title": "Rest day · walk + roll & stretch",
+   "min": 25,
+   "coach": "No running today.\n\nOptional: 20–30 min easy walk.\n\nThen the full roll & stretch (15 min): foam roll calves, quads, hamstrings, glutes, IT band/outer quad and upper back (60s each); stretch calves, couch stretch, pigeon or figure-4, hamstrings (45s/side each). This is the day your legs absorb the week's work."
   },
   {
    "d": "2027-03-06",
@@ -6044,13 +6220,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2027-03-10",
-   "t": "mob",
-   "title": "Roll out + stretch",
-   "min": 10,
-   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2027-03-10",
    "t": "pt",
    "title": "Hip flexor circuit",
    "min": 8,
@@ -6081,6 +6250,13 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "g": "Glutes"
     }
    ]
+  },
+  {
+   "d": "2027-03-10",
+   "t": "mob",
+   "title": "Roll out + stretch",
+   "min": 10,
+   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
   },
   {
    "d": "2027-03-11",
