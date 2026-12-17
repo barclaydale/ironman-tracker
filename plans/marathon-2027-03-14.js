@@ -576,6 +576,74 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
   },
   {
    "d": "2026-12-16",
+   "t": "pt",
+   "title": "Hip flexor circuit",
+   "min": 15,
+   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-knee-drive",
+     "name": "Standing banded knee drive — knee past hip height, hold 2s",
+     "sets": "8–10 / side",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "sl-bridge",
+     "name": "Single-leg glute bridge",
+     "sets": "10 / side",
+     "g": "Glutes"
+    },
+    {
+     "k": "wall-switch",
+     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
+     "sets": "3 × 10",
+     "g": "Speed (last)"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "t": "mob",
+   "title": "Roll out + stretch",
+   "min": 10,
+   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
+  },
+  {
+   "d": "2026-12-17",
+   "t": "pt",
+   "title": "Hip flexor primer",
+   "min": 4,
+   "primer": true,
+   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
+   "lifts": [
+    {
+     "k": "hf-hold",
+     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
+     "sets": "5 / side · hold 5–8s",
+     "g": "Hip flexor"
+    },
+    {
+     "k": "hf-band-march",
+     "name": "Supine banded march (mini band around feet)",
+     "sets": "10 / side",
+     "g": "Hip flexor"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-17",
    "t": "run",
    "title": "4x1200",
    "known": {
@@ -639,46 +707,7 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
    }
   },
   {
-   "d": "2026-12-16",
-   "t": "pt",
-   "title": "Hip flexor circuit",
-   "min": 15,
-   "coach": "2 rounds, ~15 min. Weeks 1–2: learn to feel it in the hip crease. On the days in between there’s a short primer before your run.\n\nStart with your RIGHT side. If the left is clearly stronger, give the right an extra set.\n\nYou should feel it deep in the hip crease, not the front of the thigh. If the quad takes over, shorten the range or use a lighter band. Pain stays at 2–3/10 or less and shouldn't make the quad pain worse afterwards.\n\nLifting the thigh above 90° with the knee bent puts the work on the iliopsoas rather than the quad.\n\nOn run days, one light round of the hold and the banded march makes a good warm-up before you head out.\n\nExpect 4–6 weeks before it feels different. Show this to your PT and let them adjust it.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 5–8s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-knee-drive",
-     "name": "Standing banded knee drive — knee past hip height, hold 2s",
-     "sets": "8–10 / side",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "sl-bridge",
-     "name": "Single-leg glute bridge",
-     "sets": "10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "wall-switch",
-     "name": "Wall knee-drive switches (PT drill) — only once the quad pain has settled",
-     "sets": "3 × 10",
-     "g": "Speed (last)"
-    }
-   ]
-  },
-  {
-   "d": "2026-12-16",
+   "d": "2026-12-17",
    "t": "str",
    "title": "Strength: squat · hinge · core + calves",
    "min": 30,
@@ -731,127 +760,6 @@ window.RUN_PLANS = (window.RUN_PLANS || []).concat({
      "sets": "3 × 8–10 / side · knee slightly bent, slow",
      "g": "Calves",
      "load": true
-    }
-   ]
-  },
-  {
-   "d": "2026-12-16",
-   "t": "mob",
-   "title": "Roll out + stretch",
-   "min": 10,
-   "coach": "Foam roll (~6 min): calves 60s/side · quads 45s/side · glutes 45s/side · upper back 60s.\nStretch (~4 min): standing calf stretch, knee straight then bent, 30s each/side · couch stretch 45s/side · figure-4 glute 30s/side.\n\nDo it right after you get back, before you shower — it's 10 minutes."
-  },
-  {
-   "d": "2026-12-17",
-   "t": "pt",
-   "title": "Hip flexor primer",
-   "min": 4,
-   "primer": true,
-   "coach": "Right before today's run: one easy round to switch the hip flexor on. It's a wake-up dose, not a workout, so keep it light. Right side first.\n\nFeel it in the hip crease, not the front of the thigh.\n\nSkip it if the quad or hip is sorer this morning than yesterday. If that happens twice, drop the primers and stick to the Mon/Wed/Fri circuit.\n\nThis runs for the first two weeks. After Dec 27 it's optional, as a pre-run warm-up.",
-   "lifts": [
-    {
-     "k": "hf-hold",
-     "name": "Seated hip flexion hold — thigh above 90°, foot off the floor",
-     "sets": "5 / side · hold 5–8s",
-     "g": "Hip flexor"
-    },
-    {
-     "k": "hf-band-march",
-     "name": "Supine banded march (mini band around feet)",
-     "sets": "10 / side",
-     "g": "Hip flexor"
-    }
-   ]
-  },
-  {
-   "d": "2026-12-17",
-   "t": "run",
-   "title": "Ethiopian Hilly Easy Run",
-   "known": {
-    "min": 50
-   },
-   "coach": "40-60min Ethiopian-Style Easy Hilly Run - road or trails - pick a challenging route and put the ego aside on avg pace.\n\nIf on treadmill could aim to accumulate 25mins of uphill split however you like, keep it to ~6-7/10 and 4-8%\n\nThis run is about relaxed aerobic volume on rolling or hilly terrain, done with a smooth, natural rhythm rather than chasing pace or numbers. The goal is to build aerobic fitness, leg strength, and durability while staying well within an easy-mod effort ~3-5/10 RPE\n\nLet the effort rise slightly on the climbs and naturally come back down on the descents, no forcing pace uphill and no hammering downhill. Focus on light, quick steps, tall posture, and relaxed arms.\n\nThis is not a workout. It should feel comfortable and sustainable the entire way. These runs are a staple for building long-term aerobic strength and resilient legs, and they pair well between harder training days.\n\nIdeally you feel better after you finish a run like this than when you started.\n\nIf you are feeling super good at the end you can add in 4x15sec strides - fast and relaxed getting quicker as you go along in the 4",
-   "steps": "",
-   "tp": 4094014164,
-   "segs": [
-    [
-     50,
-     "min",
-     "easy",
-     1
-    ]
-   ],
-   "sub": "Easy on hills · ego aside on pace",
-   "rng": "40–60 min"
-  },
-  {
-   "d": "2026-12-17",
-   "t": "str",
-   "title": "Runner plyos, prehab, glutes & core",
-   "min": 25,
-   "coach": "The day after the key workout. Do it after today's easy run (right after, or later in the day). Start with plyos: quick, light, springy contacts — stop a set when they get heavy.\n\nThen prehab, glutes and core: slow and controlled. Add weight to the loaded lifts when the last reps feel easy. Keep it easy enough that Saturday's run feels normal.",
-   "lifts": [
-    {
-     "k": "pogo",
-     "name": "Pogo hops",
-     "sets": "2 × 20",
-     "g": "Plyos"
-    },
-    {
-     "k": "a-skip",
-     "name": "A-skips",
-     "sets": "2 × 20 m",
-     "g": "Plyos"
-    },
-    {
-     "k": "sl-hop",
-     "name": "Single-leg hops in place",
-     "sets": "2 × 10 / side",
-     "g": "Plyos"
-    },
-    {
-     "k": "tib-raise",
-     "name": "Tibialis raises",
-     "sets": "2 × 15",
-     "g": "Prehab",
-     "load": true
-    },
-    {
-     "k": "sl-balance",
-     "name": "Single-leg balance (eyes closed or on a pillow)",
-     "sets": "2 × 30s / side",
-     "g": "Prehab"
-    },
-    {
-     "k": "spanish-squat",
-     "name": "Spanish squat or wall-sit hold",
-     "sets": "3 × 30–45s",
-     "g": "Prehab",
-     "load": true
-    },
-    {
-     "k": "band-walk",
-     "name": "Banded side steps",
-     "sets": "2 × 15 / side",
-     "g": "Prehab"
-    },
-    {
-     "k": "short-foot",
-     "name": "Short-foot / towel scrunches",
-     "sets": "2 × 10",
-     "g": "Prehab"
-    },
-    {
-     "k": "glute-march",
-     "name": "Glute-bridge march",
-     "sets": "2 × 10 / side",
-     "g": "Glutes"
-    },
-    {
-     "k": "hollow",
-     "name": "Hollow rocks",
-     "sets": "2 × 15",
-     "g": "Core"
     }
    ]
   },
