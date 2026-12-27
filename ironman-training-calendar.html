@@ -6802,7 +6802,84 @@
         { swim: 77884, bike: 1773.5, run: 355.1 }, // wk 23
         { swim: 80000, bike: 1800.0, run: 358.5 }, // wk 24
       ];
-      const PACE_TARGETS = IS_IMFL ? IMFL_PACE_TARGETS : RUN_PLAN ? runPlanTargets() : [null];
+      // The plan targets in use: the base plan minus sessions excused for injury.
+      // Updated in place by refreshTargets(), so every reader of the global sees it.
+      const PACE_TARGETS = [null];
+      // Excused (injury) sessions per calendar week, for the charts: { wk: count }
+      let EXCUSED_BY_WEEK = {};
+      // A session's planned volume by sport (swim yds, bike/run mi). Run-plan runs
+      // use the same estimate as runPlanTargets(); IMFL sessions use targetDistance,
+      // else the distance or duration written in the session's summary.
+      function plannedVolume(s) {
+        const v = { swim: 0, bike: 0, run: 0 };
+        if (RUN_PLAN && !IS_IMFL) {
+          if (s.type === 'run' && s.segs) v.run = rpEstimate(s).meters / RP_MILE;
+          else if (s.type === 'run') v.run = +s.targetDistance || 0;
+          return v;
+        }
+        const txt = (String(s.summary1 || '') + ' ' + (String(s.detail || '').match(/<span class="chip">[^<]*<\/span>/g) || []).join(' ')).replace(/,/g, '');
+        const num = (re) => {
+          const m = txt.match(re);
+          return m ? (m[2] ? (+m[1] + +m[2]) / 2 : +m[1]) : 0;
+        };
+        const hrs = (re) => {
+          const m = txt.match(re);
+          if (!m) return 0;
+          const [h, mm] = m[1].split(':');
+          return +h + (+mm || 0) / 60;
+        };
+        const td = +s.targetDistance || 0;
+        const runMi = () => num(/([\d.]+)\s*mi run/) || num(/(\d+)[- ]?min run/) / 10; // ~10 min/mi
+        if (s.type === 'swim') v.swim = td || num(/~?([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*yds/) || (s.targetDuration || 0) * 40;
+        else if (s.type === 'run') v.run = td || num(/~?([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*mi\b/) || (s.targetDuration || 0) / 10;
+        else if (s.type === 'bike') v.bike = td || num(/~?([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*mi\b/) || ((s.targetDuration || 0) / 60) * 16;
+        else if (s.type === 'brick') {
+          v.bike = num(/([\d.]+)\s*mi bike/) || hrs(/([\d:.]+)\s*hrs?\s*bike/) * 16 || (num(/(\d+)\s*min bike/) / 60) * 16 || num(/~?([\d.]+)\s*mi\b/);
+          v.run = runMi();
+          if (!v.bike && !v.run) v.bike = ((s.targetDuration || 0) / 60) * 16;
+        } else if (s.type === 'swimrun') {
+          v.swim = td || num(/~?([\d.]+)\s*yds/);
+          v.run = runMi();
+        }
+        return v;
+      }
+      // Recompute PACE_TARGETS from the base plan and the sessions excused for
+      // injury. Each excused session takes its share of its week's planned
+      // volume (by sport) out of that week and every later cumulative target,
+      // so resting never shows as falling behind and isn't added back later.
+      function refreshTargets() {
+        const base = IS_IMFL ? IMFL_PACE_TARGETS : RUN_PLAN ? runPlanTargets() : [null];
+        const SPORTS = ['swim', 'bike', 'run'];
+        const planned = {}, excused = {};
+        EXCUSED_BY_WEEK = {};
+        PLAN.forEach((s) => {
+          if (deletedSessions.has(s.id) || typeof s.week !== 'number') return;
+          const v = plannedVolume(s);
+          const p = (planned[s.week] = planned[s.week] || { swim: 0, bike: 0, run: 0 });
+          SPORTS.forEach((sp) => (p[sp] += v[sp]));
+          if (!isExcused(s.id)) return;
+          const e = (excused[s.week] = excused[s.week] || { swim: 0, bike: 0, run: 0 });
+          SPORTS.forEach((sp) => (e[sp] += v[sp]));
+          const ew = effectiveWeek(s);
+          EXCUSED_BY_WEEK[ew] = (EXCUSED_BY_WEEK[ew] || 0) + 1;
+        });
+        const cut = { swim: 0, bike: 0, run: 0 };
+        const rows = base.map((row, w) => {
+          if (!row) return row;
+          const prev = base[w - 1] || { swim: 0, bike: 0, run: 0 };
+          const out = { ...row };
+          SPORTS.forEach((sp) => {
+            const p = planned[w]?.[sp] || 0,
+              e = excused[w]?.[sp] || 0;
+            if (p > 0 && e > 0) cut[sp] += Math.max(0, row[sp] - prev[sp]) * Math.min(1, e / p);
+            if (cut[sp] > 0) out[sp] = sp === 'swim' ? Math.round(row[sp] - cut[sp]) : +(row[sp] - cut[sp]).toFixed(1);
+          });
+          return out;
+        });
+        PACE_TARGETS.length = 0;
+        rows.forEach((r) => PACE_TARGETS.push(r));
+      }
+      refreshTargets();
       function currentPaceWeek() {
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -7240,7 +7317,8 @@
           }
         });
         const totalMi = swimYds / 1760 + bikeMi + runMi;
-        const planTotal = activePlan().length;
+        // Injured and swapped sessions drop out of the total (a swap's workout counts instead)
+        const planTotal = activePlan().filter((s) => !isOutOfTotal(s.id)).length;
         const customTotal = Object.values(customWorkouts).length;
         const total = planTotal + customTotal;
         const avg = (val, cnt, dec) =>
@@ -9011,6 +9089,10 @@
               minimumFractionDigits: 1,
               maximumFractionDigits: 1,
             });
+          const injuredNote = (p) =>
+            p.injured
+              ? `<br><span style="color:var(--muted);font-size:10px">🩹 ${p.injured} session${p.injured === 1 ? '' : 's'} excused for injury</span>`
+              : '';
           if (best.isFitness) {
             const hm = (m) => Math.floor(Math.round(m) / 60) + ':' + String(Math.round(m) % 60).padStart(2, '0');
             const lines = [`<span style="color:var(--muted)">Plan</span>  ${hm(best.plan)}`];
@@ -9053,7 +9135,7 @@
             const sublabel = best.planOnly
               ? `<span style="color:var(--muted);font-size:11px">planned</span>`
               : `<span style="color:var(--muted);font-size:11px">${label}</span>`;
-            html = `<b>Week ${best.wk}</b> ${sublabel}<br>${sections.join('<br>')}`;
+            html = `<b>Week ${best.wk}</b> ${sublabel}<br>${sections.join('<br>')}` + injuredNote(best);
           } else if (best.isTime) {
             const fmtHrs = (v) => {
               const h = Math.floor(v), m = Math.round((v - h) * 60);
@@ -9074,7 +9156,7 @@
               }
               lines.push(`<span style="color:${c};font-weight:700">${d.toUpperCase()}</span>  ${fmtHrs(v)}${status}`);
             });
-            html = `<b>Week ${best.wk}</b> <span style="color:var(--muted);font-size:11px">this week</span><br>${lines.join('<br>')}`;
+            html = `<b>Week ${best.wk}</b> <span style="color:var(--muted);font-size:11px">this week</span><br>${lines.join('<br>')}` + injuredNote(best);
           } else if (best.isTrend && best.discs) {
             const sections = [];
             ['swim', 'bike', 'run', 'total'].forEach((d) => {
@@ -9265,6 +9347,22 @@
           ctx.rotate(-Math.PI / 2);
           ctx.fillText(yLabel, 0, 0);
           ctx.restore();
+        }
+        // Grey band behind each week that has sessions excused for injury, so a
+        // dip reads as injury rather than slacking. Returns whether any were drawn.
+        function shadeInjuryWeeks(txFn, xMax) {
+          const wks = Object.keys(EXCUSED_BY_WEEK).map(Number).filter((wk) => wk >= 1 && wk <= xMax);
+          if (!wks.length) return false;
+          const half = CW / Math.max(xMax - 1, 1) / 2;
+          ctx.save();
+          ctx.fillStyle = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)';
+          wks.forEach((wk) => {
+            const x0 = Math.max(PL, txFn(wk) - half),
+              x1 = Math.min(PL + CW, txFn(wk) + half);
+            ctx.fillRect(x0, PT, x1 - x0, CH);
+          });
+          ctx.restore();
+          return true;
         }
 
         // ── MARATHON FITNESS BY WEEK (personal run plans) ──
@@ -9734,6 +9832,12 @@
           const txT = (wk) => PL + ((wk - 1) / Math.max(xMaxT - 1, 1)) * CW;
           const tyT = (v)  => PT + CH * (1 - v / niceMaxT);
           drawAxes(xMaxT, niceMaxT, 'Training Week', 'Hours (this week)');
+          if (shadeInjuryWeeks(txT, xMaxT)) {
+            ctx.fillStyle = noteC;
+            ctx.font = FS;
+            ctx.textAlign = 'right';
+            ctx.fillText('shaded = injury', W - PR, PT + 16);
+          }
           // target range bands — drawn before lines so lines sit on top
           discsT.forEach((d) => {
             if (!chartDiscs[d]) return;
@@ -9787,7 +9891,7 @@
           weeklyTime.forEach((r) => {
             const vals = {};
             discsT.forEach((d) => { if (chartDiscs[d]) vals[d] = r[d]; });
-            _scatterPts.push({ cx: txT(r.wk), cy: PT + CH / 2, wk: r.wk, isTime: true, vals, timeRanges: TIME_RANGES });
+            _scatterPts.push({ cx: txT(r.wk), cy: PT + CH / 2, wk: r.wk, isTime: true, vals, timeRanges: TIME_RANGES, injured: EXCUSED_BY_WEEK[r.wk] || 0 });
           });
           return;
         }
@@ -9837,11 +9941,12 @@
         const ty = (v) => PT + CH * (1 - v / niceMax);
 
         drawAxes(xMax, niceMax, 'Training Week', isVol ? 'Miles (this week)' : 'Cumulative miles');
+        const shaded = shadeInjuryWeeks(tx, xMax);
 
         ctx.fillStyle = noteC;
         ctx.font = FS;
         ctx.textAlign = 'left';
-        ctx.fillText('solid = actual · dashed = plan', PL + 6, PT + 16);
+        ctx.fillText('solid = actual · dashed = plan' + (shaded ? ' · shaded = injury' : ''), PL + 6, PT + 16);
 
         // plan lookup by week for hover
         const planMap = {};
@@ -9898,14 +10003,14 @@
             const pRow = planMap[r.wk];
             if (pRow) planVals[d] = pRow[d];
           });
-          _scatterPts.push({ cx: tx(r.wk), cy: PT + CH / 2, wk: r.wk, isVolume: true, vals, planVals });
+          _scatterPts.push({ cx: tx(r.wk), cy: PT + CH / 2, wk: r.wk, isVolume: true, vals, planVals, injured: EXCUSED_BY_WEEK[r.wk] || 0 });
         });
         // plan-only hover points for future weeks with no logged data
         planData.forEach((r) => {
           if (actWeeks.has(r.wk)) return;
           const planVals = {};
           discs.forEach((d) => { if (chartDiscs[d]) planVals[d] = r[d]; });
-          _scatterPts.push({ cx: tx(r.wk), cy: PT + CH / 2, wk: r.wk, isVolume: true, vals: {}, planVals, planOnly: true });
+          _scatterPts.push({ cx: tx(r.wk), cy: PT + CH / 2, wk: r.wk, isVolume: true, vals: {}, planVals, planOnly: true, injured: EXCUSED_BY_WEEK[r.wk] || 0 });
         });
       }
 
