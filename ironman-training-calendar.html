@@ -1476,6 +1476,218 @@
       .cf-done-btn:hover {
         background: rgba(74, 222, 128, 0.12);
       }
+      /* Missed session (injured / skipped / swapped): resolved but not done */
+      .session-card.missed {
+        background: transparent;
+        border-style: dashed;
+      }
+      .session-card.missed .sc-top {
+        opacity: 0.55;
+      }
+      .session-card.missed .sc-title {
+        color: var(--muted);
+        text-decoration: line-through;
+        text-decoration-color: var(--dim);
+      }
+      .miss-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .miss-tag {
+        font-family: var(--oswald);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 1px 6px;
+        border-radius: 99px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex-shrink: 0;
+        max-width: 100%;
+      }
+      .miss-note {
+        font-size: 11px;
+        color: var(--muted);
+        font-style: italic;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .mw-days .miss-tag {
+        font-size: 11px;
+      }
+      .mw-days .miss-note {
+        font-size: 12px;
+      }
+      .swap-for {
+        font-size: 10px;
+        color: #a78bfa;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-top: 1px;
+      }
+      .mw-days .swap-for {
+        font-size: 11px;
+      }
+      .custom-card.swap-linked {
+        border-left: 2px solid #a78bfa66;
+      }
+      /* "Didn't do it as planned?" in the session modal */
+      .miss-sec {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+      }
+      .miss-hd {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .miss-opts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .miss-opt {
+        background: var(--s2);
+        border: 1px solid var(--border2);
+        border-radius: 6px;
+        color: var(--text);
+        padding: 6px 4px;
+        cursor: pointer;
+        text-align: center;
+        font: inherit;
+        line-height: 1.15;
+      }
+      .miss-opt b {
+        display: block;
+        font-family: var(--oswald);
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .miss-opt small {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .miss-opt.sel {
+        border-color: var(--mc);
+        box-shadow: inset 0 0 0 1px var(--mc);
+        background: color-mix(in srgb, var(--mc) 14%, transparent);
+      }
+      .miss-opt.sel b {
+        color: var(--mc);
+      }
+      .miss-form {
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .miss-form[hidden] {
+        display: none;
+      }
+      .miss-types {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .miss-type {
+        background: none;
+        border: 1px solid var(--border2);
+        border-radius: 99px;
+        color: var(--muted);
+        font: 600 12px var(--body);
+        padding: 3px 10px;
+        cursor: pointer;
+      }
+      .miss-type.sel {
+        color: #a78bfa;
+        border-color: #a78bfa;
+        background: rgba(167, 139, 250, 0.12);
+      }
+      .miss-note-inp {
+        width: 100%;
+        font-family: var(--body);
+      }
+      @media (max-width: 700px) {
+        /* 16px keeps iOS Safari from zooming in when the note box is focused */
+        .miss-note-inp {
+          font-size: 16px;
+        }
+      }
+      .miss-status {
+        margin-top: 12px;
+        padding: 8px 10px;
+        border: 1px dashed var(--border2);
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+      }
+      .miss-status .miss-tag {
+        font-size: 12px;
+        padding: 2px 9px;
+      }
+      .miss-status-note {
+        font-size: 13px;
+        color: var(--muted);
+        font-style: italic;
+      }
+      .miss-status-sub {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .miss-undo {
+        background: none;
+        border: 1px solid var(--border2);
+        border-radius: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        cursor: pointer;
+        padding: 3px 10px;
+        margin-top: 2px;
+      }
+      .miss-undo:hover {
+        color: var(--text);
+        border-color: var(--muted);
+      }
+      .log-form .miss-row {
+        flex-wrap: wrap;
+      }
+      .log-form .miss-tag {
+        font-size: 12px;
+        padding: 2px 9px;
+      }
+      .log-form .miss-note {
+        white-space: normal;
+        font-size: 13px;
+      }
+      .miss-or {
+        display: block;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        margin-top: 12px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
       .sc-s1 {
         font-size: 11px;
         color: var(--muted);
@@ -7556,6 +7768,190 @@
           : s.detail || '<div class="sp-none">No details.</div>';
       }
 
+      // ── Missed-session display ──
+      // What can be done instead of a planned session ('ar' stands in for "Other")
+      const SWAP_TYPES = [
+        { type: 'bike', label: 'Bike' },
+        { type: 'swim', label: 'Swim' },
+        { type: 'run', label: 'Run' },
+        { type: 'str', label: 'Strength' },
+        { type: 'mob', label: 'Mobility' },
+        { type: 'ar', label: 'Other' },
+      ];
+      function swapTypeLabel(t) {
+        const o = SWAP_TYPES.find((x) => x.type === t);
+        if (o) return o.label;
+        const l = typeMeta(t).label;
+        return l[0] + l.slice(1).toLowerCase();
+      }
+      function swapWorkoutOf(rec) {
+        return rec && rec.swapId ? customWorkouts[rec.swapId] || null : null;
+      }
+      // "Bike · 8 mi · 30 min" (full) or "Bike 30 min" (short, for cards)
+      function swapSummary(rec, full) {
+        const w = swapWorkoutOf(rec);
+        if (!w) return '';
+        const parts = [swapTypeLabel(w.type)];
+        const unit = w.unit || typeMeta(w.type).unit;
+        if (full && w.distance && unit) parts.push(`${Number(w.distance).toLocaleString()} ${unit}`);
+        if (w.duration) parts.push(fmtDur(w.duration, w.type));
+        else if (!full && w.distance && unit) parts.push(`${Number(w.distance).toLocaleString()} ${unit}`);
+        return esc(parts.join(full ? ' · ' : ' '));
+      }
+      function missTagText(rec) {
+        const r = MISSED_REASONS[rec.reason] || { label: rec.reason };
+        if (rec.reason !== 'swap') return esc(r.label);
+        const sum = swapSummary(rec, false);
+        return esc(r.label) + (sum ? ' &rarr; ' + sum : '');
+      }
+      function missTagHTML(rec) {
+        const r = MISSED_REASONS[rec.reason] || { color: '#888' };
+        return `<span class="miss-tag" style="color:${r.color};background:${r.color}1f;border:1px solid ${r.color}55">${missTagText(rec)}</span>`;
+      }
+      // Card line: tag plus the note, if any
+      function missRowHTML(rec) {
+        return `<div class="miss-row">${missTagHTML(rec)}${rec.note ? `<span class="miss-note">${esc(rec.note)}</span>` : ''}</div>`;
+      }
+      function plannedTitle(sid) {
+        const s = PLAN.find((x) => x.id === sid);
+        return s ? s.title : 'planned session';
+      }
+      // True for plan sessions that can be marked missed from the modal
+      function canMarkMissed(s) {
+        return s && s.id !== 'race-day' && !deletedSessions.has(s.id) && !completions[s.id];
+      }
+
+      // Modal: status of a missed session, with Undo
+      function missStatusHTML(sid, rec) {
+        const w = swapWorkoutOf(rec);
+        const when = rec.at ? new Date(rec.at).toLocaleDateString() : '';
+        const sub =
+          rec.reason === 'swap'
+            ? w
+              ? `Did ${swapSummary(rec, true)} instead &mdash; logged as its own workout${when ? ' on ' + when : ''}.`
+              : 'Swapped for another workout.'
+            : rec.reason === 'injury'
+              ? `Rest was the right call &mdash; not counted against the plan.${when ? ' Marked ' + when + '.' : ''}`
+              : `Could have trained and didn't.${when ? ' Marked ' + when + '.' : ''}`;
+        return `<div class="miss-status">${missTagHTML(rec)}
+      ${rec.note ? `<div class="miss-status-note">&ldquo;${esc(rec.note)}&rdquo;</div>` : ''}
+      <div class="miss-status-sub">${sub}</div>
+      <button class="miss-undo" onclick="undoMissFromModal('${sid}')">&#x21BA; Undo</button></div>`;
+      }
+
+      // Modal: "Didn't do it as planned?" picker
+      let _missPick = { sid: '', reason: '', type: 'bike' };
+      function missFormHTML(sid) {
+        const s = PLAN.find((x) => x.id === sid);
+        _missPick = { sid, reason: '', type: s && s.type === 'bike' ? 'run' : 'bike' };
+        const opt = (r, sub) => {
+          const m = MISSED_REASONS[r];
+          return `<button type="button" class="miss-opt" data-r="${r}" style="--mc:${m.color}" onclick="pickMiss('${r}')"><b>${esc(m.label)}</b><small>${sub}</small></button>`;
+        };
+        return `<div class="miss-sec">
+      <div class="miss-hd">Didn&rsquo;t do it as planned?</div>
+      <div class="miss-opts">${opt('injury', 'rest was right')}${opt('skipped', 'could have')}${opt('swap', 'did something else')}</div>
+      <div class="miss-form" id="miss-form" hidden>
+        <div id="miss-swap" hidden>
+          <div class="miss-types">${SWAP_TYPES.map((t) => `<button type="button" class="miss-type${t.type === _missPick.type ? ' sel' : ''}" data-t="${t.type}" onclick="pickSwapType('${t.type}')">${t.label}</button>`).join('')}</div>
+          <div class="log-form-row" style="margin-top:7px">
+            <input class="log-input time-input" type="number" inputmode="decimal" min="0" id="miss-dur" placeholder="Min"><span class="log-unit">min</span>
+            <span id="miss-dist-wrap"></span>
+          </div>
+        </div>
+        <div class="log-form-row" style="flex-wrap:nowrap">
+          <input class="log-input miss-note-inp" type="text" id="miss-note" maxlength="140" placeholder="Note (optional)">
+          <button class="log-btn" onclick="saveMissFromModal('${sid}')">SAVE</button>
+        </div>
+      </div>
+    </div>`;
+      }
+      function missDistHTML(t) {
+        const unit = typeMeta(t).unit;
+        if (!unit || TIME_ONLY.includes(t)) return '';
+        return `<input class="log-input" type="number" inputmode="decimal" step="0.1" min="0" id="miss-dist" placeholder="Dist">${t === 'swim' ? swimUnitToggleHTML() : `<span class="log-unit">${esc(unit)}</span>`}`;
+      }
+      function pickMiss(reason) {
+        _missPick.reason = _missPick.reason === reason ? '' : reason;
+        document.querySelectorAll('#modal-log .miss-opt').forEach((b) => b.classList.toggle('sel', b.dataset.r === _missPick.reason));
+        const form = document.getElementById('miss-form');
+        form.hidden = !_missPick.reason;
+        document.getElementById('miss-swap').hidden = _missPick.reason !== 'swap';
+        if (_missPick.reason === 'swap') pickSwapType(_missPick.type);
+        const note = document.getElementById('miss-note');
+        if (note) note.placeholder = _missPick.reason === 'injury' ? 'Note (optional) — e.g. quad sore' : _missPick.reason === 'swap' ? 'Note (optional) — e.g. no time to run' : 'Note (optional) — e.g. rain';
+        refitModal();
+        if (_missPick.reason) form.scrollIntoView({ block: 'nearest' });
+      }
+      function pickSwapType(t) {
+        const prevDist = document.getElementById('miss-dist')?.value || '';
+        const keep = typeMeta(t).unit === typeMeta(_missPick.type).unit;
+        _missPick.type = t;
+        document.querySelectorAll('#modal-log .miss-type').forEach((b) => b.classList.toggle('sel', b.dataset.t === t));
+        document.getElementById('miss-dist-wrap').innerHTML = missDistHTML(t);
+        const d = document.getElementById('miss-dist');
+        if (d && keep) d.value = prevDist;
+      }
+      // Re-measure the modal without jumping back to the top
+      function refitModal() {
+        const card = document.querySelector('#modal-overlay .modal-card');
+        card.classList.remove('log-tall');
+        if (document.getElementById('modal-log').offsetHeight > card.clientHeight * 0.45) card.classList.add('log-tall');
+      }
+      function rerenderAfterMiss(sid) {
+        renderStats();
+        renderTodayTomorrow();
+        renderCalendar();
+        openModal(sid);
+        maybeRefreshChart();
+      }
+      function saveMissFromModal(sid) {
+        const reason = _missPick.reason;
+        if (!reason || _missPick.sid !== sid) return;
+        const note = (document.getElementById('miss-note')?.value || '').trim().slice(0, 140);
+        let swap;
+        if (reason === 'swap') {
+          const t = _missPick.type;
+          const duration = Math.max(0, parseFloat(document.getElementById('miss-dur')?.value) || 0);
+          const raw = Math.max(0, parseFloat(document.getElementById('miss-dist')?.value) || 0);
+          const distance = t === 'swim' ? toYds(raw) : raw;
+          if (!duration && !distance) {
+            const inp = document.getElementById('miss-dur');
+            inp.style.borderColor = 'var(--red)';
+            inp.focus();
+            return;
+          }
+          swap = { type: t, duration, distance };
+          if (t === 'ar') swap.title = 'Other (instead of ' + plannedTitle(sid) + ')';
+        }
+        setMissed(sid, reason, note, swap);
+        rerenderAfterMiss(sid);
+      }
+      // Missed session: the normal log form is tucked away until asked for
+      function showMissLog(btn) {
+        const box = btn.nextElementSibling;
+        btn.remove();
+        box.hidden = false;
+        refitModal();
+        box.scrollIntoView({ block: 'nearest' });
+      }
+      function undoMissFromModal(sid) {
+        clearMissed(sid);
+        rerenderAfterMiss(sid);
+      }
+      // From a swap's custom workout: undo the swap and show the planned session
+      function undoSwap(wid) {
+        const w = customWorkouts[wid];
+        if (!w || !w.swapFor) return;
+        const sid = w.swapFor;
+        if (missed[sid] && missed[sid].swapId === wid) clearMissed(sid);
+        else {
+          delete customWorkouts[wid];
+          saveCustom();
+        }
+        rerenderAfterMiss(sid);
+      }
+
       function sessionCardHTML(s, draggable = true) {
         if (s.id === 'race-day')
           return `
@@ -7570,8 +7966,12 @@
         }
         const c = completions[s.id];
         const done = !!c;
+        const miss = !done ? missedOf(s.id) : null;
         let subHTML = '';
-        if (!TIME_ONLY.includes(s.type)) {
+        if (miss) {
+          // Resolved without being done: the tag replaces the summary and any quick-log button
+          subHTML = missRowHTML(miss);
+        } else if (!TIME_ONLY.includes(s.type)) {
           if (done) {
             let resultText;
             if (s.type === 'brick') {
@@ -7596,7 +7996,7 @@
             : `<button class="cf-done-btn" onclick="event.stopPropagation();markCfDone('${s.id}')">&#x2713; Mark complete</button>`;
         }
         return `
-    <div class="session-card${done ? ' done' : ''}" id="card-${s.id}"
+    <div class="session-card${done ? ' done' : ''}${miss ? ' missed miss-' + miss.reason : ''}" id="card-${s.id}"
          ${draggable ? 'draggable="true"' : ''} data-id="${s.id}"
          onclick="openModal('${s.id}')"
          ondragstart="onDragStart(event,'${s.id}')"
@@ -7619,10 +8019,11 @@
                 : `${esc(String(w.duration || 0))} min`
             : '<span style="color:var(--dim)">Not logged &mdash; click to log</span>';
         return `
-    <div class="custom-card${w.done ? ' done' : ''}" onclick="openCustomModal('${w.id}')">
-      <button class="custom-del" onclick="event.stopPropagation();delCustom('${w.id}')" title="Delete">&#x2715;</button>
-      <div class="sc-top">${badge(w.type)}<span class="sc-title">${esc(w.title)}</span></div>
+    <div class="custom-card${w.done ? ' done' : ''}${w.swapFor ? ' swap-linked' : ''}" onclick="openCustomModal('${w.id}')">
+      <button class="custom-del" onclick="event.stopPropagation();${w.swapFor ? `undoSwap('${w.id}')` : `delCustom('${w.id}')`}" title="${w.swapFor ? 'Undo swap' : 'Delete'}">&#x2715;</button>
+      <div class="sc-top">${badge(w.type)}<span class="sc-title">${esc(w.swapFor ? swapTypeLabel(w.type) : w.title)}</span></div>
       <div class="sc-s1">${sub}</div>
+      ${w.swapFor ? `<div class="swap-for">&#x21B3; instead of ${esc(plannedTitle(w.swapFor))}</div>` : ''}
     </div>`;
       }
 
@@ -7713,9 +8114,12 @@
           return;
         }
         const done = completions[s.id];
+        const miss = !done ? missedOf(s.id) : null;
         const m = typeMeta(s.type);
         let formHTML = '';
-        if (showForm) {
+        if (miss) {
+          formHTML = `<div class="log-form">${missRowHTML(miss)}</div>`;
+        } else if (showForm) {
           if (done) {
             const doneText =
               s.type === 'brick'
@@ -7930,7 +8334,11 @@
         </div></div>`;
             }
           }
-          logDiv.innerHTML = logForm + actionBtn;
+          // Not done as planned: status + Undo above the log form (logging still replaces the
+          // miss), or the "Didn't do it as planned?" picker below it
+          const miss = isDeleted || s.id === 'race-day' ? null : missedOf(sid);
+          if (miss) logDiv.innerHTML = missStatusHTML(sid, miss) + (logForm ? `<button class="miss-or" onclick="showMissLog(this)">Did it after all? Log it &#x25BE;</button><div hidden>${logForm}</div>` : '') + actionBtn;
+          else logDiv.innerHTML = logForm + (canMarkMissed(s) ? missFormHTML(sid) : '') + actionBtn;
         }
         document.getElementById('modal-overlay').classList.remove('hidden');
         fitModal();
@@ -8183,10 +8591,12 @@
             weekday: 'short',
             month: 'short',
             day: 'numeric',
-          }) + ' · Custom';
-        document.getElementById('modal-body').innerHTML = w.note
-          ? `<p style="font-size:15px;color:#ccc;margin-bottom:8px">${esc(w.note)}</p>`
-          : '';
+          }) + (w.swapFor ? ' · Swapped in' : ' · Custom');
+        document.getElementById('modal-body').innerHTML =
+          (w.swapFor
+            ? `<p class="miss-status-sub" style="margin-bottom:8px">&#x21B3; Done instead of <a href="#" onclick="event.preventDefault();openModal('${w.swapFor}')" style="color:#a78bfa">${esc(plannedTitle(w.swapFor))}</a>${missed[w.swapFor] && missed[w.swapFor].note ? ` &mdash; <i>&ldquo;${esc(missed[w.swapFor].note)}&rdquo;</i>` : ''}</p>`
+            : '') +
+          (w.note ? `<p style="font-size:15px;color:#ccc;margin-bottom:8px">${esc(w.note)}</p>` : '');
         const logDiv = document.getElementById('modal-log');
         if (w.done) {
           const doneText =
@@ -8194,7 +8604,7 @@
               ? brickDoneText(w)
               : `${esc(String(w.distance || '')) || '&mdash;'} ${esc(w.unit || '')} &middot; ${w.duration ? fmtDur(w.duration, w.type) : '&mdash; min'}${w.hr ? ' &middot; ' + w.hr + ' bpm' : ''}`;
           logDiv.innerHTML = `<div class="completed-badge" style="margin-top:12px">&#x2713; ${doneText}</div>
-      <button onclick="clearCustomLog('${wid}')" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;margin-top:4px">Clear log</button>`;
+      ${w.swapFor ? `<button class="miss-undo" style="display:block;margin-top:8px" onclick="undoSwap('${wid}')">&#x21BA; Undo swap</button>` : `<button onclick="clearCustomLog('${wid}')" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;margin-top:4px">Clear log</button>`}`;
         } else if (w.type === 'brick') {
           logDiv.innerHTML = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">${brickFormHTML(`logCustomBrick('${wid}')`)}</div>`;
         } else {
@@ -8261,11 +8671,15 @@
         const tr = document.getElementById('sn-tomorrow');
         if (todaySession) {
           const done = !!completions[todaySession.id];
+          const miss = !done && missedOf(todaySession.id);
+          const mr = miss && MISSED_REASONS[miss.reason];
           te.innerHTML =
             `<span class="sn-label">Today</span>` +
             (done
               ? `<span class="completed-badge" style="font-size:11px;padding:2px 8px">&#x2713; Done</span>`
-              : badge(todaySession.type));
+              : mr
+                ? `<span class="miss-tag" style="color:${mr.color};background:${mr.color}1f;border:1px solid ${mr.color}55">${esc(mr.label)}</span>`
+                : badge(todaySession.type));
         } else te.innerHTML = '';
         if (tomSession) {
           tr.innerHTML =
