@@ -42,6 +42,7 @@ function eventState() {
     customWorkouts,
     deletedSessions: [...deletedSessions],
     projections,
+    missed,
   };
 }
 function writeLocalState(prefix, st) {
@@ -50,6 +51,7 @@ function writeLocalState(prefix, st) {
   localStorage.setItem(prefix + 'custom', JSON.stringify(st.customWorkouts || {}));
   localStorage.setItem(prefix + 'deleted', JSON.stringify(st.deletedSessions || []));
   if (st.projections) localStorage.setItem(prefix + 'projections', JSON.stringify(st.projections));
+  localStorage.setItem(prefix + 'missed', JSON.stringify(st.missed || {}));
 }
 function applyEventState(st) {
   completions = st.completions || {};
@@ -57,7 +59,9 @@ function applyEventState(st) {
   customWorkouts = st.customWorkouts || {};
   deletedSessions = new Set(st.deletedSessions || []);
   projections = st.projections || JSON.parse(JSON.stringify(PROJ_DEFAULTS));
+  missed = st.missed || {};
   writeLocalState(LS, st);
+  if (typeof refreshTargets === 'function') refreshTargets();
   if (RUN_PLAN) rpFreezeLogged();
   renderStats();
   renderTodayTomorrow();
@@ -624,6 +628,7 @@ function stateFromRaw(raw) {
     customWorkouts: raw.customWorkouts || {},
     deletedSessions: raw.deletedSessions || [],
     projections: raw.projections,
+    missed: raw.missed || {},
   };
 }
 // Checks the file and describes what uploading it would do, without changing anything

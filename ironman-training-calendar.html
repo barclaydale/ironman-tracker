@@ -6695,6 +6695,84 @@
       let deletedSessions = new Set(
         JSON.parse(localStorage.getItem(LS + 'deleted') || '[]'),
       );
+      // ── Missed sessions ──
+      // A planned session that wasn't done as planned, keyed by session id:
+      //   { reason: 'injury' | 'skipped' | 'swap', note?: string, at: ISO time,
+      //     swapId?: id of the customWorkouts entry done instead (reason 'swap') }
+      // injury  – resting was the right call: left out of the progress total and
+      //           the plan targets ("vs plan"), and never made up later.
+      // skipped – could have trained and didn't: counts as a miss, like an unlogged
+      //           past session, but recorded on purpose with a reason.
+      // swap    – trained, but something else (e.g. stationary bike for a run):
+      //           the plan session is replaced by the custom workout in the progress
+      //           total; the real activity counts in its own sport's volume; the
+      //           planned session's target still counts.
+      // A session is never both logged (completions) and missed.
+      let missed = JSON.parse(localStorage.getItem(LS + 'missed') || '{}');
+      const MISSED_REASONS = {
+        injury: { label: 'Injured', color: '#9CA3AF' },
+        skipped: { label: 'Skipped', color: '#F87171' },
+        swap: { label: 'Swapped', color: '#A78BFA' },
+      };
+      function missedOf(sid) {
+        return missed[sid] || null;
+      }
+      // Excused: drops out of the plan's targets ("vs plan", trends, chart plan line)
+      function isExcused(sid) {
+        return !!missed[sid] && missed[sid].reason === 'injury';
+      }
+      // Out of the progress total: excused, or replaced by the swapped-in workout
+      function isOutOfTotal(sid) {
+        return !!missed[sid] && (missed[sid].reason === 'injury' || missed[sid].reason === 'swap');
+      }
+      function saveMissed() {
+        localStorage.setItem(LS + 'missed', JSON.stringify(missed));
+        if (typeof refreshTargets === 'function') refreshTargets();
+        queueSync();
+      }
+      // Record a miss (clears any log for it). For 'swap', pass the workout done
+      // instead as swap: { type, title?, duration, distance?, unit? }; it's saved as
+      // a custom workout on the session's day.
+      function setMissed(sid, reason, note, swap) {
+        clearMissed(sid, true);
+        const rec = { reason, at: new Date().toISOString() };
+        if (note) rec.note = note;
+        if (reason === 'swap' && swap) {
+          const s = PLAN.find((x) => x.id === sid);
+          const id = 'swap-' + sid + '-' + Date.now().toString(36);
+          customWorkouts[id] = {
+            id,
+            date: s ? effectiveDate(s) : localDate(),
+            type: swap.type,
+            title: swap.title || (typeMeta(swap.type).label[0] + typeMeta(swap.type).label.slice(1).toLowerCase()) + ' (instead of ' + (s ? s.title : 'planned session') + ')',
+            unit: swap.unit || typeMeta(swap.type).unit || '',
+            distance: swap.distance || 0,
+            duration: swap.duration || 0,
+            done: true,
+            loggedAt: rec.at,
+            swapFor: sid,
+          };
+          rec.swapId = id;
+          saveCustom();
+        }
+        if (completions[sid]) {
+          delete completions[sid];
+          saveCompletions();
+        }
+        missed[sid] = rec;
+        saveMissed();
+      }
+      // Undo a miss; a swap's custom workout goes with it
+      function clearMissed(sid, quiet) {
+        const rec = missed[sid];
+        if (!rec) return;
+        if (rec.swapId && customWorkouts[rec.swapId]) {
+          delete customWorkouts[rec.swapId];
+          saveCustom();
+        }
+        delete missed[sid];
+        if (!quiet) saveMissed();
+      }
       // Cumulative plan volume at the end of each week (swim yds, bike/run mi)
       const IMFL_PACE_TARGETS = [
         null,
@@ -6791,6 +6869,12 @@
 
       function saveCompletions() {
         localStorage.setItem(LS + 'completions', JSON.stringify(completions));
+        // Logging a session undoes any miss recorded for it (a swap's workout goes too)
+        const nowLogged = Object.keys(missed).filter((sid) => completions[sid]);
+        if (nowLogged.length) {
+          nowLogged.forEach((sid) => clearMissed(sid, true));
+          saveMissed();
+        }
         queueSync();
       }
       function savePositions() {

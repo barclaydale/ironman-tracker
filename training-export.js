@@ -1194,6 +1194,7 @@ function exBuildJson(data) {
             positions,
             deletedSessions: [...deletedSessions],
             projections,
+            missed,
           },
           sessions: data.sessions.map(({ order, ...s }) => s),
           rows: data.rows,
