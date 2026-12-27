@@ -727,6 +727,77 @@ async function clearInjuryRange(m) {
   m.close();
   shellToast(`Cleared ${ids.length} ${MISSED_REASONS[v.reason].label} session${ids.length === 1 ? '' : 's'}`);
 }
+// ── Mark a day: one day's sessions at once, ticking which ones ──
+// Sessions not yet logged or marked start ticked; untick any you did. Logged and
+// already-marked sessions are listed but locked (change those from the session).
+function daySessionsFor(date) {
+  return PLAN.filter((s) => s.id !== 'race-day' && effectiveDate(s) === date && !deletedSessions.has(s.id));
+}
+function dayMarkable(date) {
+  return daySessionsFor(date).filter((s) => !completions[s.id] && !missed[s.id]);
+}
+function openDayMarkModal(date) {
+  const sessions = daySessionsFor(date);
+  const label = fmtEventDate(date, { weekday: 'short', month: 'short', day: 'numeric' });
+  let reason = 'injury';
+  const row = (s) => {
+    const rec = missed[s.id];
+    const locked = !!(completions[s.id] || rec);
+    const state = completions[s.id]
+      ? '<span class="dm-state done">&#x2713; Logged</span>'
+      : rec
+        ? `<span class="dm-state" style="color:${MISSED_REASONS[rec.reason].color}">${esc(MISSED_REASONS[rec.reason].label)}</span>`
+        : '';
+    return `<label class="dm-row${locked ? ' locked' : ''}">
+      <input type="checkbox" value="${esc(s.id)}" ${locked ? 'disabled' : 'checked'} />
+      ${badge(s.type)}
+      <span class="dm-title">${esc(s.title)}</span>${state}
+    </label>`;
+  };
+  const opt = (r, sub) =>
+    `<button type="button" class="miss-opt${r === reason ? ' sel' : ''}" data-r="${r}" style="--mc:${MISSED_REASONS[r].color}"><b>${esc(MISSED_REASONS[r].label)}</b><small>${sub}</small></button>`;
+  const m = shellModal(
+    'Mark ' + label,
+    `<p class="shell-msg">Tick the sessions you didn&rsquo;t do. To record doing something else instead, open that session and choose <b>Swapped</b>.</p>
+     <div class="dm-list">${sessions.map(row).join('')}</div>
+     <div class="miss-opts dm-opts" style="grid-template-columns:1fr 1fr">${opt('injury', 'rest was right')}${opt('skipped', 'could have')}</div>
+     <input class="proj-inp" id="dm-note" placeholder="Note (optional), e.g. quad" maxlength="140" autocomplete="off" style="margin-top:10px" />`,
+    [
+      { label: 'Cancel', onClick: () => m.close() },
+      { label: 'Mark', primary: true, id: 'dm-go', onClick: () => applyDayMark(m, reason) },
+    ],
+  );
+  const go = m.root.querySelector('#dm-go');
+  const boxes = [...m.root.querySelectorAll('.dm-row input:not(:disabled)')];
+  const update = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    go.disabled = !n;
+    go.textContent = n ? `Mark ${n} ${MISSED_REASONS[reason].label}` : 'Mark';
+  };
+  boxes.forEach((b) => b.addEventListener('change', update));
+  m.root.querySelectorAll('.dm-opts .miss-opt').forEach((b) =>
+    b.addEventListener('click', () => {
+      reason = b.dataset.r;
+      m.root.querySelectorAll('.dm-opts .miss-opt').forEach((x) => x.classList.toggle('sel', x === b));
+      update();
+    }),
+  );
+  update();
+}
+async function applyDayMark(m, reason) {
+  const ids = [...m.root.querySelectorAll('.dm-row input:checked:not(:disabled)')].map((b) => b.value);
+  if (!ids.length || !(await ensureEditable())) return;
+  const note = (m.root.querySelector('#dm-note').value || '').trim().slice(0, 140);
+  const at = new Date().toISOString();
+  ids.forEach((id) => {
+    if (completions[id] || missed[id]) return; // logged or marked meanwhile (e.g. on another device)
+    missed[id] = note ? { reason, note, at } : { reason, at };
+  });
+  saveMissed();
+  injuryRerender();
+  m.close();
+  shellToast(`Marked ${ids.length} session${ids.length === 1 ? '' : 's'} as ${MISSED_REASONS[reason].label}`);
+}
 async function readExportFile(file) {
   if (/\.zip$/i.test(file.name) || /zip/.test(file.type)) {
     await exLoadScript(EX_LIBS.jszip);

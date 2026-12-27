@@ -2439,6 +2439,59 @@
           color 0.12s,
           background 0.12s;
       }
+      .day-add-btn .day-mark-btn {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 3px 7px;
+        margin-right: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      /* Mark-day modal */
+      .dm-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .dm-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--s2);
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .dm-row input {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: var(--red);
+      }
+      .dm-row.locked {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .dm-title {
+        flex: 1;
+        min-width: 0;
+        font-weight: 600;
+      }
+      .dm-state {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+      .dm-state.done {
+        color: var(--cf);
+      }
       .add-btn:hover {
         border-color: var(--red);
         color: var(--red);
@@ -2878,12 +2931,21 @@
         right: 8px;
         bottom: auto;
         left: auto;
-        width: 34px;
+        width: auto;
         opacity: 1;
         pointer-events: auto;
       }
       .mw-days .add-btn {
         padding: 3px 0;
+        width: 34px;
+      }
+      .mw-days .add-btn.day-mark-btn {
+        width: auto;
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+      .mw-days .day-col:has(.day-mark-btn) .day-header {
+        padding-right: 120px;
       }
       .mw-days .session-card,
       .mw-days .custom-card {
@@ -9100,7 +9162,7 @@
           ${daySessions.map((s) => sessionCardHTML(s)).join('')}
           ${customDay.map((w) => customCardHTML(w)).join('')}
           ${isEmpty ? `<div class="drop-placeholder">${mobile ? 'Rest' : '+'}</div>` : ''}
-          <div class="day-add-btn"><button class="add-btn" onclick="openAddModal('${dateStr}')">+</button></div>
+          <div class="day-add-btn">${dateStr <= localDate(0) && typeof dayMarkable === 'function' && dayMarkable(dateStr).length ? `<button class="add-btn day-mark-btn" title="Mark sessions you didn't do" onclick="openDayMarkModal('${dateStr}')">Missed</button>` : ''}<button class="add-btn" onclick="openAddModal('${dateStr}')">+</button></div>
         </div>`;
       }
 
