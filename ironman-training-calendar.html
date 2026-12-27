@@ -6923,7 +6923,7 @@
       // A session is never both logged (completions) and missed.
       let missed = JSON.parse(localStorage.getItem(LS + 'missed') || '{}');
       const MISSED_REASONS = {
-        injury: { label: 'Injured', color: '#9CA3AF' },
+        injury: { label: 'Injured', color: '#8B93A1' },
         skipped: { label: 'Skipped', color: '#F87171' },
         swap: { label: 'Swapped', color: '#A78BFA' },
       };
@@ -7907,7 +7907,7 @@
         const sub =
           rec.reason === 'swap'
             ? w
-              ? `Did ${swapSummary(rec, true)} instead &mdash; logged as its own workout${when ? ' on ' + when : ''}.`
+              ? `Did ${swapSummary(rec, true)} instead &mdash; it counts as its own workout on this day.`
               : 'Swapped for another workout.'
             : rec.reason === 'injury'
               ? `Rest was the right call &mdash; not counted against the plan.${when ? ' Marked ' + when + '.' : ''}`
