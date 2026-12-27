@@ -265,7 +265,13 @@ function exWeekly(rows, sessions) {
     wk.longestRide = Math.max(0, ...wr.filter((r) => r.modality === 'bike').map((r) => r.distance || 0));
     wk.longestRun = Math.max(0, ...wr.filter((r) => r.modality === 'run').map((r) => r.distance || 0));
 
-    const planned = activePlan().filter((s) => effectiveWeek(s) === w);
+    const weekPlan = activePlan().filter((s) => effectiveWeek(s) === w);
+    const missedIn = (r) => weekPlan.filter((s) => missed[s.id]?.reason === r).length;
+    wk.injured = missedIn('injury');
+    wk.swapped = missedIn('swap');
+    wk.skipped = missedIn('skipped');
+    // Injured and swapped sessions aren't counted as planned (a swap's workout is an extra)
+    const planned = weekPlan.filter((s) => !isOutOfTotal(s.id));
     wk.planned = planned.length;
     wk.plannedDone = planned.filter((s) => completions[s.id]).length;
     wk.extra = sessions.filter((s) => s.week === w && s.source === 'custom').length;
@@ -308,7 +314,16 @@ function exInsights(rows, sessions, weeks) {
 
   // Adherence to the plan, counting only sessions already due
   const today = localDate(0);
-  const due = activePlan().filter((s) => effectiveDate(s) <= today);
+  const dueAll = activePlan().filter((s) => effectiveDate(s) <= today);
+  const due = dueAll.filter((s) => !isOutOfTotal(s.id));
+  const missedCount = (r) => dueAll.filter((s) => missed[s.id]?.reason === r).length;
+  const missedNote = [
+    [missedCount('injury'), 'excused for injury'],
+    [missedCount('swap'), 'swapped for another workout'],
+  ]
+    .filter(([n]) => n)
+    .map(([n, t]) => `${n} ${t}`)
+    .join(', ');
   const dueDone = due.filter((s) => completions[s.id]).length;
   if (due.length) {
     const pct = (dueDone / due.length) * 100;
@@ -322,6 +337,8 @@ function exInsights(rows, sessions, weeks) {
       value: `${exNum(pct)}%`,
       detail: `${dueDone} of ${due.length} planned sessions completed` +
         (deletedSessions.size ? ` (${deletedSessions.size} removed from the calendar)` : '') +
+        (missedNote ? `. Not counted as planned: ${missedNote}` : '') +
+        (missedCount('skipped') ? `. ${missedCount('skipped')} marked skipped (counted as missed)` : '') +
         (topSkip ? `. Most-missed type: ${EX_MOD_LABEL[topSkip[0]] || topSkip[0]} (${topSkip[1]}).` : '. Nothing missed.') +
         (() => {
           const n = sessions.filter((s) => s.source === 'custom').length;
@@ -1158,7 +1175,7 @@ function exBuildXlsx(data) {
   add(
     'Weekly',
     [
-      ['Week', 'Dates', 'Phase', 'Swim yds', 'Bike mi', 'Run mi', 'Swim min', 'Bike min', 'Run min', 'Other min', 'Total hrs', 'WoW %', 'Swim /100yd (min)', 'Bike mph', 'Run /mi (min)', 'Longest swim', 'Longest ride', 'Longest run', 'Cum swim', 'Cum bike', 'Cum run', 'Plan swim', 'Plan bike', 'Plan run', 'Planned', 'Planned done', 'Extra', 'Completion %'],
+      ['Week', 'Dates', 'Phase', 'Swim yds', 'Bike mi', 'Run mi', 'Swim min', 'Bike min', 'Run min', 'Other min', 'Total hrs', 'WoW %', 'Swim /100yd (min)', 'Bike mph', 'Run /mi (min)', 'Longest swim', 'Longest ride', 'Longest run', 'Cum swim', 'Cum bike', 'Cum run', 'Plan swim', 'Plan bike', 'Plan run', 'Planned', 'Planned done', 'Extra', 'Completion %', 'Injured', 'Swapped', 'Skipped'],
       ...weeks.map((w) => [
         w.week, w.dates, w.phase, w.swimYds, r1(w.bikeMi), r1(w.runMi), w.swimMin, w.bikeMin, w.runMin, w.otherMin,
         exHrs(w.totalMin), r1(w.wowPct), r1(w.swimPace, 3), r1(w.bikeMph, 2), r1(w.runPace, 3),
@@ -1166,9 +1183,10 @@ function exBuildXlsx(data) {
         w.cumSwim, r1(w.cumBike), r1(w.cumRun),
         w.target?.swim ?? null, w.target?.bike ?? null, w.target?.run ?? null,
         w.planned, w.plannedDone, w.extra, r1(w.completionPct),
+        w.injured, w.swapped, w.skipped,
       ]),
     ],
-    [6, 16, 13, ...Array(25).fill(11)],
+    [6, 16, 13, ...Array(28).fill(11)],
   );
   add('Insights', [['Insight', 'Value', 'Detail'], ...insights.map((i) => [i.title, i.value, i.detail])], [28, 26, 120]);
   add('Benchmarks', [['Benchmark', 'This build'], ...benchmarks], [28, 26]);
