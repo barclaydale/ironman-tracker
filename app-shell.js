@@ -600,6 +600,133 @@ function shellToast(text) {
   setTimeout(() => t.remove(), 4000);
 }
 
+
+// ── Log an injury / time off: mark every plan session in a date range at once ──
+// Sessions already logged or already marked stay as they are. Optionally brings
+// back sessions removed from the calendar in the range and marks them too.
+function injuryRangeScan(from, to, reason, restore) {
+  const r = { mark: [], restore: [], logged: 0, marked: 0, removed: 0, clear: [] };
+  if (!from || !to || from > to) return r;
+  PLAN.forEach((s) => {
+    if (s.id === 'race-day' || s.type === 'race') return;
+    const d = effectiveDate(s);
+    if (d < from || d > to) return;
+    const m = missed[s.id];
+    if (m && m.reason === reason) r.clear.push(s.id);
+    const del = deletedSessions.has(s.id);
+    if (del && !restore) return void r.removed++;
+    if (completions[s.id]) return void r.logged++;
+    if (m) return void r.marked++;
+    r.mark.push(s.id);
+    if (del) r.restore.push(s.id);
+  });
+  return r;
+}
+function openInjuryModal() {
+  const reasons = ['injury', 'skipped'];
+  const m = shellModal(
+    'Log injury / time off',
+    `<p class="shell-msg">Mark every planned session in a date range at once. Sessions you already logged or marked stay as they are.</p>
+    <div class="ev-form" style="margin-top:12px">
+      <label>From<input class="proj-inp" id="inj-from" type="date" value="${localDate(-7)}" /></label>
+      <label>To<input class="proj-inp" id="inj-to" type="date" value="${localDate(0)}" /></label>
+      <label>Reason<select class="proj-inp" id="inj-reason">${reasons
+        .map((k) => `<option value="${k}">${esc(MISSED_REASONS[k].label)}</option>`)
+        .join('')}</select></label>
+      <label>Note<input class="proj-inp" id="inj-note" placeholder="quad" autocomplete="off" /></label>
+      <label class="wide" style="flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer">
+        <input type="checkbox" id="inj-restore" checked style="width:18px;height:18px;margin:0;flex:none" />
+        Also bring back sessions removed from the calendar in these dates</label>
+    </div>
+    <div class="set-preview" id="inj-preview" aria-live="polite"></div>
+    <button class="proj-update-btn" id="inj-clear" hidden style="margin-top:10px;width:100%;padding:8px 10px"></button>`,
+    [
+      { label: 'Cancel', onClick: () => m.close() },
+      { label: 'Mark sessions', id: 'inj-apply', primary: true, onClick: () => applyInjuryRange(m) },
+    ],
+  );
+  const $ = (id) => document.getElementById(id);
+  const clearBtn = $('inj-clear');
+  clearBtn.onclick = () => clearInjuryRange(m);
+  const update = () => {
+    const v = injuryValues();
+    const r = injuryRangeScan(v.from, v.to, v.reason, v.restore);
+    const lbl = MISSED_REASONS[v.reason].label;
+    const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+    let html;
+    if (!v.from || !v.to) html = 'Pick both dates.';
+    else if (v.from > v.to) html = '<span class="set-warn">The From date is after the To date.</span>';
+    else {
+      html = r.mark.length
+        ? `<strong>${n(r.mark.length, 'session')}</strong> will be marked ${esc(lbl)}` +
+          (r.restore.length ? ` (${r.restore.length} brought back from removed)` : '') + '.'
+        : 'No sessions to mark in these dates.';
+      const stay = [];
+      if (r.logged) stay.push(`${r.logged} already logged`);
+      if (r.marked) stay.push(`${r.marked} already marked`);
+      if (stay.length) html += ` ${stay.join(' and ')} stay${r.logged + r.marked === 1 ? 's' : ''} as ${r.logged + r.marked === 1 ? 'it is' : 'they are'}.`;
+      if (r.removed) html += ` ${n(r.removed, 'removed session')} stay${r.removed === 1 ? 's' : ''} removed.`;
+    }
+    $('inj-preview').innerHTML = html;
+    $('inj-apply').disabled = !r.mark.length;
+    $('inj-apply').textContent = r.mark.length ? `Mark ${n(r.mark.length, 'session')}` : 'Mark sessions';
+    clearBtn.hidden = !r.clear.length;
+    clearBtn.textContent = `Clear ${r.clear.length} marked session${r.clear.length === 1 ? '' : 's'} in this range`;
+  };
+  ['inj-from', 'inj-to', 'inj-reason', 'inj-restore', 'inj-note'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+  update();
+}
+function injuryValues() {
+  const $ = (id) => document.getElementById(id);
+  return {
+    from: $('inj-from').value,
+    to: $('inj-to').value,
+    reason: $('inj-reason').value,
+    note: $('inj-note').value.trim(),
+    restore: $('inj-restore').checked,
+  };
+}
+function injuryRerender() {
+  renderStats();
+  renderTodayTomorrow();
+  renderCalendar();
+  maybeRefreshChart();
+}
+async function applyInjuryRange(m) {
+  if (!(await ensureEditable())) return;
+  const v = injuryValues();
+  const r = injuryRangeScan(v.from, v.to, v.reason, v.restore);
+  if (!r.mark.length) return;
+  const at = new Date().toISOString();
+  r.mark.forEach((id) => {
+    const rec = { reason: v.reason, at };
+    if (v.note) rec.note = v.note;
+    missed[id] = rec;
+  });
+  if (r.restore.length) {
+    r.restore.forEach((id) => deletedSessions.delete(id));
+    saveDeleted();
+  }
+  saveMissed();
+  injuryRerender();
+  m.close();
+  const k = r.mark.length;
+  shellToast(`Marked ${k} session${k === 1 ? '' : 's'} as ${MISSED_REASONS[v.reason].label}`);
+}
+async function clearInjuryRange(m) {
+  if (!(await ensureEditable())) return;
+  const v = injuryValues();
+  const ids = injuryRangeScan(v.from, v.to, v.reason, v.restore).clear;
+  if (!ids.length) return;
+  ids.forEach((id) => clearMissed(id, true));
+  saveMissed();
+  injuryRerender();
+  m.close();
+  shellToast(`Cleared ${ids.length} ${MISSED_REASONS[v.reason].label} session${ids.length === 1 ? '' : 's'}`);
+}
 async function readExportFile(file) {
   if (/\.zip$/i.test(file.name) || /zip/.test(file.type)) {
     await exLoadScript(EX_LIBS.jszip);
